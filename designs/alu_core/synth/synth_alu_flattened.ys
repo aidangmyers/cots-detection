@@ -1,0 +1,31 @@
+# =============================================================================
+# Script      : synth/synth_alu_flattened.ys
+# Project     : TDP-ALU-GEN-001 (Rev 1.0) - alu_core_top
+# Description : Flattened gate-level Yosys synthesis with ABC mapping to
+#               generic 1-bit standard cells ($_AND_, $_NAND_, $_OR_, $_NOR_,
+#               $_XOR_, $_XNOR_, $_NOT_, $_MUX_, $_SDFFE_PN0P_, etc.) for
+#               structural analysis, gate-count benchmarking, and post-synth
+#               Verilator gate-level simulation.
+# Usage       : yosys -s synth/synth_alu_flattened.ys
+# =============================================================================
+
+read_verilog -sv -DSYNTHESIS -Irtl rtl/alu_arith_unit.sv
+read_verilog -sv -DSYNTHESIS -Irtl rtl/alu_logic_cmp.sv
+read_verilog -sv -DSYNTHESIS -Irtl rtl/alu_shifter.sv
+read_verilog -sv -DSYNTHESIS -Irtl rtl/alu_bitmanip.sv
+read_verilog -sv -DSYNTHESIS -Irtl rtl/alu_flag_gen.sv
+read_verilog -sv -DSYNTHESIS -Irtl rtl/alu_core_top.sv
+
+hierarchy -check -top alu_core_top
+
+synth -top alu_core_top -flatten
+simplemap
+abc -g AND,NAND,OR,NOR,XOR,XNOR,MUX
+opt_clean -purge
+
+check -assert
+stat
+
+# Export structural generic std_cell Verilog netlist (-noexpr) & JSON
+write_verilog -noattr -noexpr build/netlist/alu_core_top_flat.v
+write_json build/netlist/alu_core_top_flat.json

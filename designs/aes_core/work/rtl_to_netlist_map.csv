@@ -1,0 +1,69 @@
+category,rtl_signal,match_type,netlist_wire,driver_cell
+port,key_in[127:0],name_match,key_in,PORT/BUS
+port,key_len[1:0],name_match,key_len,PORT/BUS
+port,zeroize,name_match,zeroize,PORT/BUS
+port,scan_en,name_match,scan_en,PORT/BUS
+port,enc_dec,name_match,enc_dec,PORT/BUS
+port,key_valid,name_match,key_valid,PORT/BUS
+port,data_in[127:0],name_match,data_in,PORT/BUS
+port,data_in_valid,name_match,data_in_valid,PORT/BUS
+port,data_out_ready,name_match,data_out_ready,PORT/BUS
+port,key_exp_done,name_match,key_exp_done,\$_DFF_PN0_
+port,data_out[127:0],name_match,data_out,PORT/BUS
+ctrl_reg,u_ctrl.state_q,name_match,\u_ctrl.state_q,PORT/BUS
+ctrl_reg,u_ctrl.scan_en_d,name_match,\u_ctrl.scan_en_d,\$_DFF_PN0_
+ctrl_reg,u_ctrl.key_exp_done_q,NOT_NAMED (absorbed or enumerated),,
+ctrl_reg,u_ctrl.key_len_q,name_match,key_len_r,PORT/BUS
+ctrl_reg,u_ctrl.enc_dec_q,name_match,enc_dec_r,\$_DFF_PN0_
+ctrl_reg,u_ctrl.round_cnt_q,name_match,round_cnt,PORT/BUS
+ctrl_comb,u_ctrl.scan_scrub,NOT_NAMED (absorbed or enumerated),,
+ctrl_comb,scrub_en,NOT_NAMED (absorbed or enumerated),,
+ctrl_comb,key_load,NOT_NAMED (absorbed or enumerated),,
+ctrl_comb,key_exp_en,NOT_NAMED (absorbed or enumerated),,
+ctrl_comb,key_exp_last,NOT_NAMED (absorbed or enumerated),,
+ctrl_comb,data_load,NOT_NAMED (absorbed or enumerated),,
+ctrl_comb,out_clear,NOT_NAMED (absorbed or enumerated),,
+ctrl_comb,rf_we,NOT_NAMED (absorbed or enumerated),,
+ctrl_comb,rf_waddr,NOT_NAMED (absorbed or enumerated),,
+ctrl_comb,rf_re,NOT_NAMED (absorbed or enumerated),,
+ctrl_comb,rf_raddr,NOT_NAMED (absorbed or enumerated),,
+kexp_reg,u_key_exp.kw0..kw3,name_match,\u_key_exp.kw0,PORT/BUS
+kexp_reg,u_key_exp.kw0..kw3,name_match,\u_key_exp.kw1,PORT/BUS
+kexp_reg,u_key_exp.kw0..kw3,name_match,\u_key_exp.kw2,PORT/BUS
+kexp_reg,u_key_exp.kw0..kw3,name_match,\u_key_exp.kw3,PORT/BUS
+kexp_reg,u_key_exp.kw4..kw7,name_match,\u_key_exp.kw6,PORT/BUS
+kexp_reg,u_key_exp.kw4..kw7,name_match,\u_key_exp.kw7,PORT/BUS
+kexp_reg,u_key_exp.rcon,name_match,\u_key_exp.rcon,PORT/BUS
+kexp_reg,u_key_exp.phase_192,name_match,\u_key_exp.phase_192,PORT/BUS
+kexp_comb,kexp_sbox_en,NOT_NAMED (absorbed or enumerated),,
+key_rf,u_key_rf.rk_mem[11..14],name_match,\u_key_rf.rk_mem[11],PORT/BUS
+key_rf,u_key_rf.rk_mem[11..14],name_match,\u_key_rf.rk_mem[12],PORT/BUS
+key_rf,u_key_rf.rk_mem[11..14],name_match,\u_key_rf.rk_mem[13],PORT/BUS
+key_rf,u_key_rf.rk_mem[11..14],name_match,\u_key_rf.rk_mem[14],PORT/BUS
+key_rf,u_key_rf.rk_mem[0..10],name_match,\u_key_rf.rk_mem[0],PORT/BUS
+key_rf,u_key_rf.rk_mem[0..10],name_match,\u_key_rf.rk_mem[10],PORT/BUS
+key_rf,u_key_rf.rk_mem[0..10],name_match,\u_key_rf.rk_mem[1],PORT/BUS
+key_rf,u_key_rf.rk_mem[0..10],name_match,\u_key_rf.rk_mem[2],PORT/BUS
+key_rf,u_key_rf.rk_mem[0..10],name_match,\u_key_rf.rk_mem[3],PORT/BUS
+key_rf,u_key_rf.rk_mem[0..10],name_match,\u_key_rf.rk_mem[4],PORT/BUS
+key_rf,u_key_rf.rk_mem[0..10],name_match,\u_key_rf.rk_mem[5],PORT/BUS
+key_rf,u_key_rf.rk_mem[0..10],name_match,\u_key_rf.rk_mem[6],PORT/BUS
+key_rf,u_key_rf.rk_mem[0..10],name_match,\u_key_rf.rk_mem[7],PORT/BUS
+key_rf,u_key_rf.rk_mem[0..10],name_match,\u_key_rf.rk_mem[8],PORT/BUS
+key_rf,u_key_rf.rk_mem[0..10],name_match,\u_key_rf.rk_mem[9],PORT/BUS
+key_rf,rf_rdata,NOT_NAMED (absorbed or enumerated),,
+dp_reg,u_round_dp.data_in_buf,name_match,\u_round_dp.data_in_buf,PORT/BUS
+dp_reg,u_round_dp.state_reg,name_match,\u_round_dp.state_reg,PORT/BUS
+dp_reg,u_round_dp.data_out_reg,name_match,\u_round_dp.data_out_reg,PORT/BUS
+dp_comb,u_round_dp.sbox_is_inv,NOT_NAMED (absorbed or enumerated),,
+dp_comb,u_round_dp.in_round_exec,NOT_NAMED (absorbed or enumerated),,
+dp_comb,u_round_dp.sbox_in_bus,NOT_NAMED (absorbed or enumerated),,
+dp_comb,u_round_dp.sbox_out_bus,NOT_NAMED (absorbed or enumerated),,
+dp_comb,u_round_dp.mix_out,NOT_NAMED (absorbed or enumerated),,
+sbox_comb,gen_sbox[*].u_sbox.inv_in,NOT_NAMED (absorbed or enumerated),,
+sbox_comb,gen_sbox[*].u_sbox.inv_out,NOT_NAMED (absorbed or enumerated),,
+structural_dff,u_ctrl.scan_en_d (inferred),structural_cone,\u_ctrl.scan_en_d,\$_DFF_PN0_
+structural_comb,u_ctrl.scan_scrub (inferred),structural_cone,_34914_,\$_AND_
+structural_comb,key_len == 2'b11 decode (inferred),structural_cone,_08460_,\$_OR_
+structural_comb,zeroize -> scrub_en cone,structural_cone,_34915_,\$_NOR_
+structural_cone,key_in[127:0] first-level sinks,structural_cone,"192 nets (e.g. _08462_, _08477_, _08491_, _08506_, _08521_)",MIXED

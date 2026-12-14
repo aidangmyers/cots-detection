@@ -1,0 +1,940 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.63 (git sha1 3bc26ff4d055adfbba8b424508ab4a36405ffc0b, g++ 15.2.1 -O2 -flto=auto -ffat-lto-objects -fexceptions -fstack-protector-strong -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -O3)
+
+-- Executing script file `synth/synth_default.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/dsp_input_stage.v
+Parsing Verilog input from `rtl/dsp_input_stage.v' to AST representation.
+Generating RTLIL representation for module `\dsp_input_stage'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/dsp_pre_adder.v
+Parsing Verilog input from `rtl/dsp_pre_adder.v' to AST representation.
+Generating RTLIL representation for module `\dsp_pre_adder'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/dsp_multiplier.v
+Parsing Verilog input from `rtl/dsp_multiplier.v' to AST representation.
+Generating RTLIL representation for module `\dsp_multiplier'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/dsp_alu_simd.v
+Parsing Verilog input from `rtl/dsp_alu_simd.v' to AST representation.
+Generating RTLIL representation for module `\dsp_alu_simd'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/dsp_post_proc.v
+Parsing Verilog input from `rtl/dsp_post_proc.v' to AST representation.
+Generating RTLIL representation for module `\dsp_post_proc'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/dsp_core_top.v
+Parsing Verilog input from `rtl/dsp_core_top.v' to AST representation.
+Generating RTLIL representation for module `\dsp_core_top'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \dsp_core_top
+Used module:     \dsp_post_proc
+Used module:     \dsp_alu_simd
+Used module:     \dsp_multiplier
+Used module:     \dsp_pre_adder
+Used module:     \dsp_input_stage
+Parameter \REG_P_EN = 1
+Parameter \ROUND_SHIFT = 0
+Parameter \PATTERN_VAL = 48'000000000000000000000000000000000000000000000000
+Parameter \PATTERN_MASK = 48'000000000000000000000000000000000000000000000000
+Parameter \SYNC_RESET = 1
+
+7.2. Executing AST frontend in derive mode using pre-parsed AST for module `\dsp_post_proc'.
+Parameter \REG_P_EN = 1
+Parameter \ROUND_SHIFT = 0
+Parameter \PATTERN_VAL = 48'000000000000000000000000000000000000000000000000
+Parameter \PATTERN_MASK = 48'000000000000000000000000000000000000000000000000
+Parameter \SYNC_RESET = 1
+Generating RTLIL representation for module `$paramod$201b22b8c34b964b112063a2b96cb4f17cdc4935\dsp_post_proc'.
+Parameter \ROUND_SHIFT = 0
+
+7.3. Executing AST frontend in derive mode using pre-parsed AST for module `\dsp_alu_simd'.
+Parameter \ROUND_SHIFT = 0
+Generating RTLIL representation for module `$paramod\dsp_alu_simd\ROUND_SHIFT=s32'00000000000000000000000000000000'.
+Parameter \USE_MULT = 64'0000000001000100010110010100111001000001010011010100100101000011
+Parameter \REG_M_EN = 1
+Parameter \SYNC_RESET = 1
+
+7.4. Executing AST frontend in derive mode using pre-parsed AST for module `\dsp_multiplier'.
+Parameter \USE_MULT = 64'0000000001000100010110010100111001000001010011010100100101000011
+Parameter \REG_M_EN = 1
+Parameter \SYNC_RESET = 1
+Generating RTLIL representation for module `$paramod$ffe018e29cdb6f85712fb9d5f4878413bf5afdda\dsp_multiplier'.
+Parameter \REG_AD_EN = 1
+Parameter \SYNC_RESET = 1
+
+7.5. Executing AST frontend in derive mode using pre-parsed AST for module `\dsp_pre_adder'.
+Parameter \REG_AD_EN = 1
+Parameter \SYNC_RESET = 1
+Generating RTLIL representation for module `$paramod$737858b1db2b2fb7c563630ea95083e27a63d1eb\dsp_pre_adder'.
+Parameter \DATA_A_WIDTH = 27
+Parameter \DATA_B_WIDTH = 18
+Parameter \DATA_C_WIDTH = 48
+Parameter \DATA_D_WIDTH = 27
+Parameter \REG_A_STAGES = 2
+Parameter \REG_B_STAGES = 2
+Parameter \REG_C_EN = 1
+Parameter \REG_D_EN = 1
+Parameter \A_INPUT_SRC = 64'0000000000000000010001000100100101010010010001010100001101010100
+Parameter \B_INPUT_SRC = 64'0000000000000000010001000100100101010010010001010100001101010100
+Parameter \SYNC_RESET = 1
+
+7.6. Executing AST frontend in derive mode using pre-parsed AST for module `\dsp_input_stage'.
+Parameter \DATA_A_WIDTH = 27
+Parameter \DATA_B_WIDTH = 18
+Parameter \DATA_C_WIDTH = 48
+Parameter \DATA_D_WIDTH = 27
+Parameter \REG_A_STAGES = 2
+Parameter \REG_B_STAGES = 2
+Parameter \REG_C_EN = 1
+Parameter \REG_D_EN = 1
+Parameter \A_INPUT_SRC = 64'0000000000000000010001000100100101010010010001010100001101010100
+Parameter \B_INPUT_SRC = 64'0000000000000000010001000100100101010010010001010100001101010100
+Parameter \SYNC_RESET = 1
+Generating RTLIL representation for module `$paramod$3c5cecd0fb901c4cd7d9104f310b463aa6b19e8f\dsp_input_stage'.
+
+7.7. Analyzing design hierarchy..
+Top module:  \dsp_core_top
+Used module:     $paramod$201b22b8c34b964b112063a2b96cb4f17cdc4935\dsp_post_proc
+Used module:     $paramod\dsp_alu_simd\ROUND_SHIFT=s32'00000000000000000000000000000000
+Used module:     $paramod$ffe018e29cdb6f85712fb9d5f4878413bf5afdda\dsp_multiplier
+Used module:     $paramod$737858b1db2b2fb7c563630ea95083e27a63d1eb\dsp_pre_adder
+Used module:     $paramod$3c5cecd0fb901c4cd7d9104f310b463aa6b19e8f\dsp_input_stage
+
+7.8. Analyzing design hierarchy..
+Top module:  \dsp_core_top
+Used module:     $paramod$201b22b8c34b964b112063a2b96cb4f17cdc4935\dsp_post_proc
+Used module:     $paramod\dsp_alu_simd\ROUND_SHIFT=s32'00000000000000000000000000000000
+Used module:     $paramod$ffe018e29cdb6f85712fb9d5f4878413bf5afdda\dsp_multiplier
+Used module:     $paramod$737858b1db2b2fb7c563630ea95083e27a63d1eb\dsp_pre_adder
+Used module:     $paramod$3c5cecd0fb901c4cd7d9104f310b463aa6b19e8f\dsp_input_stage
+Removing unused module `\dsp_post_proc'.
+Removing unused module `\dsp_alu_simd'.
+Removing unused module `\dsp_multiplier'.
+Removing unused module `\dsp_pre_adder'.
+Removing unused module `\dsp_input_stage'.
+Removed 5 unused modules.
+
+8. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$3c5cecd0fb901c4cd7d9104f310b463aa6b19e8f\dsp_input_stage.
+Deleting now unused module $paramod$737858b1db2b2fb7c563630ea95083e27a63d1eb\dsp_pre_adder.
+Deleting now unused module $paramod$ffe018e29cdb6f85712fb9d5f4878413bf5afdda\dsp_multiplier.
+Deleting now unused module $paramod\dsp_alu_simd\ROUND_SHIFT=s32'00000000000000000000000000000000.
+Deleting now unused module $paramod$201b22b8c34b964b112063a2b96cb4f17cdc4935\dsp_post_proc.
+<suppressed ~5 debug messages>
+
+9. Executing PROC pass (convert processes to netlists).
+
+9.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 6 switch rules as full_case in process $flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:90$138 in module dsp_core_top.
+Marked 3 switch rules as full_case in process $flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:116$158 in module dsp_core_top.
+Marked 1 switch rules as full_case in process $flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:146$170 in module dsp_core_top.
+Removed 1 dead cases from process $flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:55$174 in module dsp_core_top.
+Marked 1 switch rules as full_case in process $flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:55$174 in module dsp_core_top.
+Removed 1 dead cases from process $flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:66$175 in module dsp_core_top.
+Marked 1 switch rules as full_case in process $flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:66$175 in module dsp_core_top.
+Marked 1 switch rules as full_case in process $flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:77$176 in module dsp_core_top.
+Removed 1 dead cases from process $flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:95$177 in module dsp_core_top.
+Marked 1 switch rules as full_case in process $flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:95$177 in module dsp_core_top.
+Marked 1 switch rules as full_case in process $flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:115$180 in module dsp_core_top.
+Marked 1 switch rules as full_case in process $flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:192$222 in module dsp_core_top.
+Marked 2 switch rules as full_case in process $flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:212$233 in module dsp_core_top.
+Marked 1 switch rules as full_case in process $flatten\u_multiplier.$proc$rtl/dsp_multiplier.v:53$242 in module dsp_core_top.
+Marked 1 switch rules as full_case in process $flatten\u_pre_adder.$proc$rtl/dsp_pre_adder.v:35$249 in module dsp_core_top.
+Marked 1 switch rules as full_case in process $flatten\u_pre_adder.$proc$rtl/dsp_pre_adder.v:49$253 in module dsp_core_top.
+Marked 1 switch rules as full_case in process $flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:128$256 in module dsp_core_top.
+Marked 1 switch rules as full_case in process $flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:189$258 in module dsp_core_top.
+Marked 1 switch rules as full_case in process $flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:249$260 in module dsp_core_top.
+Marked 1 switch rules as full_case in process $flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:280$262 in module dsp_core_top.
+Marked 1 switch rules as full_case in process $proc$rtl/dsp_core_top.v:159$133 in module dsp_core_top.
+Removed a total of 3 dead cases.
+
+9.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 11 assignments to connections.
+
+9.4. Executing PROC_INIT pass (extract init attributes).
+
+9.5. Executing PROC_ARST pass (detect async resets in processes).
+
+9.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~36 debug messages>
+
+9.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:90$138'.
+     1/12: $flatten\u_post_proc.$6\udf_comb[0:0]
+     2/12: $flatten\u_post_proc.$6\ovf_comb[0:0]
+     3/12: $flatten\u_post_proc.$5\udf_comb[0:0]
+     4/12: $flatten\u_post_proc.$5\ovf_comb[0:0]
+     5/12: $flatten\u_post_proc.$4\udf_comb[0:0]
+     6/12: $flatten\u_post_proc.$4\ovf_comb[0:0]
+     7/12: $flatten\u_post_proc.$3\udf_comb[0:0]
+     8/12: $flatten\u_post_proc.$3\ovf_comb[0:0]
+     9/12: $flatten\u_post_proc.$2\udf_comb[0:0]
+    10/12: $flatten\u_post_proc.$2\ovf_comb[0:0]
+    11/12: $flatten\u_post_proc.$1\udf_comb[0:0]
+    12/12: $flatten\u_post_proc.$1\ovf_comb[0:0]
+Creating decoders for process `\dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:116$158'.
+     1/3: $flatten\u_post_proc.$3\p_next[47:0]
+     2/3: $flatten\u_post_proc.$2\p_next[47:0]
+     3/3: $flatten\u_post_proc.$1\p_next[47:0]
+Creating decoders for process `\dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:146$170'.
+     1/6: $flatten\u_post_proc.$0\gen_p_reg.pat_b_det_reg[0:0]
+     2/6: $flatten\u_post_proc.$0\gen_p_reg.pat_det_reg[0:0]
+     3/6: $flatten\u_post_proc.$0\gen_p_reg.udf_reg[0:0]
+     4/6: $flatten\u_post_proc.$0\gen_p_reg.ovf_reg[0:0]
+     5/6: $flatten\u_post_proc.$0\gen_p_reg.carry_out_reg[3:0]
+     6/6: $flatten\u_post_proc.$0\gen_p_reg.p_reg[47:0]
+Creating decoders for process `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:55$174'.
+     1/1: $flatten\u_alu_simd.$1\x_op[47:0]
+Creating decoders for process `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:66$175'.
+     1/1: $flatten\u_alu_simd.$1\y_op[47:0]
+Creating decoders for process `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:77$176'.
+     1/1: $flatten\u_alu_simd.$1\z_op[47:0]
+Creating decoders for process `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:95$177'.
+     1/1: $flatten\u_alu_simd.$1\alu_cin[0:0]
+Creating decoders for process `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:115$180'.
+     1/1: $flatten\u_alu_simd.$1\alumode_eff[3:0]
+Creating decoders for process `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:192$222'.
+     1/1: $flatten\u_alu_simd.$1\logic_res[47:0]
+Creating decoders for process `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:212$233'.
+     1/2: $flatten\u_alu_simd.$2\carry_out_comb[3:0]
+     2/2: $flatten\u_alu_simd.$1\carry_out_comb[3:0]
+Creating decoders for process `\dsp_core_top.$flatten\u_multiplier.$proc$rtl/dsp_multiplier.v:53$242'.
+     1/2: $flatten\u_multiplier.$0\gen_mult_active.gen_m_reg.mult_sign_reg[0:0]
+     2/2: $flatten\u_multiplier.$0\gen_mult_active.gen_m_reg.m_reg[44:0]
+Creating decoders for process `\dsp_core_top.$flatten\u_pre_adder.$proc$rtl/dsp_pre_adder.v:35$249'.
+     1/1: $flatten\u_pre_adder.$1\ad_comb[26:0]
+Creating decoders for process `\dsp_core_top.$flatten\u_pre_adder.$proc$rtl/dsp_pre_adder.v:49$253'.
+     1/1: $flatten\u_pre_adder.$0\gen_ad_reg.ad_reg[26:0]
+Creating decoders for process `\dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:128$256'.
+     1/2: $flatten\u_input_stage.$0\gen_a_reg2.a2_reg[26:0]
+     2/2: $flatten\u_input_stage.$0\gen_a_reg2.a1_reg[26:0]
+Creating decoders for process `\dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:189$258'.
+     1/2: $flatten\u_input_stage.$0\gen_b_reg2.b2_reg[17:0]
+     2/2: $flatten\u_input_stage.$0\gen_b_reg2.b1_reg[17:0]
+Creating decoders for process `\dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:249$260'.
+     1/1: $flatten\u_input_stage.$0\gen_c_reg.c_reg[47:0]
+Creating decoders for process `\dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:280$262'.
+     1/1: $flatten\u_input_stage.$0\gen_d_reg.d_reg[26:0]
+Creating decoders for process `\dsp_core_top.$proc$rtl/dsp_core_top.v:159$133'.
+     1/8: $0\gen_ctrl_reg.sat_en_q[0:0]
+     2/8: $0\gen_ctrl_reg.round_mode_q[1:0]
+     3/8: $0\gen_ctrl_reg.signed_mode_q[0:0]
+     4/8: $0\gen_ctrl_reg.simd_mode_q[1:0]
+     5/8: $0\gen_ctrl_reg.carryinsel_q[2:0]
+     6/8: $0\gen_ctrl_reg.alumode_q[3:0]
+     7/8: $0\gen_ctrl_reg.opmode_q[6:0]
+     8/8: $0\gen_ctrl_reg.inmode_q[4:0]
+
+9.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\dsp_core_top.\u_post_proc.ovf_comb' from process `\dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:90$138'.
+No latch inferred for signal `\dsp_core_top.\u_post_proc.udf_comb' from process `\dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:90$138'.
+No latch inferred for signal `\dsp_core_top.\u_post_proc.p_next' from process `\dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:116$158'.
+No latch inferred for signal `\dsp_core_top.\u_alu_simd.x_op' from process `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:55$174'.
+No latch inferred for signal `\dsp_core_top.\u_alu_simd.y_op' from process `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:66$175'.
+No latch inferred for signal `\dsp_core_top.\u_alu_simd.z_op' from process `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:77$176'.
+No latch inferred for signal `\dsp_core_top.\u_alu_simd.alu_cin' from process `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:95$177'.
+No latch inferred for signal `\dsp_core_top.\u_alu_simd.alumode_eff' from process `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:115$180'.
+No latch inferred for signal `\dsp_core_top.\u_alu_simd.logic_res' from process `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:192$222'.
+No latch inferred for signal `\dsp_core_top.\u_alu_simd.carry_out_comb' from process `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:212$233'.
+No latch inferred for signal `\dsp_core_top.\u_pre_adder.ad_comb' from process `\dsp_core_top.$flatten\u_pre_adder.$proc$rtl/dsp_pre_adder.v:35$249'.
+
+9.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\dsp_core_top.\u_post_proc.gen_p_reg.p_reg' using process `\dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:146$170'.
+  created $dff cell `$procdff$553' with positive edge clock.
+Creating register for signal `\dsp_core_top.\u_post_proc.gen_p_reg.carry_out_reg' using process `\dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:146$170'.
+  created $dff cell `$procdff$554' with positive edge clock.
+Creating register for signal `\dsp_core_top.\u_post_proc.gen_p_reg.ovf_reg' using process `\dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:146$170'.
+  created $dff cell `$procdff$555' with positive edge clock.
+Creating register for signal `\dsp_core_top.\u_post_proc.gen_p_reg.udf_reg' using process `\dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:146$170'.
+  created $dff cell `$procdff$556' with positive edge clock.
+Creating register for signal `\dsp_core_top.\u_post_proc.gen_p_reg.pat_det_reg' using process `\dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:146$170'.
+  created $dff cell `$procdff$557' with positive edge clock.
+Creating register for signal `\dsp_core_top.\u_post_proc.gen_p_reg.pat_b_det_reg' using process `\dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:146$170'.
+  created $dff cell `$procdff$558' with positive edge clock.
+Creating register for signal `\dsp_core_top.\u_multiplier.gen_mult_active.gen_m_reg.m_reg' using process `\dsp_core_top.$flatten\u_multiplier.$proc$rtl/dsp_multiplier.v:53$242'.
+  created $dff cell `$procdff$559' with positive edge clock.
+Creating register for signal `\dsp_core_top.\u_multiplier.gen_mult_active.gen_m_reg.mult_sign_reg' using process `\dsp_core_top.$flatten\u_multiplier.$proc$rtl/dsp_multiplier.v:53$242'.
+  created $dff cell `$procdff$560' with positive edge clock.
+Creating register for signal `\dsp_core_top.\u_pre_adder.gen_ad_reg.ad_reg' using process `\dsp_core_top.$flatten\u_pre_adder.$proc$rtl/dsp_pre_adder.v:49$253'.
+  created $dff cell `$procdff$561' with positive edge clock.
+Creating register for signal `\dsp_core_top.\u_input_stage.gen_a_reg2.a1_reg' using process `\dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:128$256'.
+  created $dff cell `$procdff$562' with positive edge clock.
+Creating register for signal `\dsp_core_top.\u_input_stage.gen_a_reg2.a2_reg' using process `\dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:128$256'.
+  created $dff cell `$procdff$563' with positive edge clock.
+Creating register for signal `\dsp_core_top.\u_input_stage.gen_b_reg2.b1_reg' using process `\dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:189$258'.
+  created $dff cell `$procdff$564' with positive edge clock.
+Creating register for signal `\dsp_core_top.\u_input_stage.gen_b_reg2.b2_reg' using process `\dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:189$258'.
+  created $dff cell `$procdff$565' with positive edge clock.
+Creating register for signal `\dsp_core_top.\u_input_stage.gen_c_reg.c_reg' using process `\dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:249$260'.
+  created $dff cell `$procdff$566' with positive edge clock.
+Creating register for signal `\dsp_core_top.\u_input_stage.gen_d_reg.d_reg' using process `\dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:280$262'.
+  created $dff cell `$procdff$567' with positive edge clock.
+Creating register for signal `\dsp_core_top.\gen_ctrl_reg.inmode_q' using process `\dsp_core_top.$proc$rtl/dsp_core_top.v:159$133'.
+  created $dff cell `$procdff$568' with positive edge clock.
+Creating register for signal `\dsp_core_top.\gen_ctrl_reg.opmode_q' using process `\dsp_core_top.$proc$rtl/dsp_core_top.v:159$133'.
+  created $dff cell `$procdff$569' with positive edge clock.
+Creating register for signal `\dsp_core_top.\gen_ctrl_reg.alumode_q' using process `\dsp_core_top.$proc$rtl/dsp_core_top.v:159$133'.
+  created $dff cell `$procdff$570' with positive edge clock.
+Creating register for signal `\dsp_core_top.\gen_ctrl_reg.carryinsel_q' using process `\dsp_core_top.$proc$rtl/dsp_core_top.v:159$133'.
+  created $dff cell `$procdff$571' with positive edge clock.
+Creating register for signal `\dsp_core_top.\gen_ctrl_reg.simd_mode_q' using process `\dsp_core_top.$proc$rtl/dsp_core_top.v:159$133'.
+  created $dff cell `$procdff$572' with positive edge clock.
+Creating register for signal `\dsp_core_top.\gen_ctrl_reg.signed_mode_q' using process `\dsp_core_top.$proc$rtl/dsp_core_top.v:159$133'.
+  created $dff cell `$procdff$573' with positive edge clock.
+Creating register for signal `\dsp_core_top.\gen_ctrl_reg.round_mode_q' using process `\dsp_core_top.$proc$rtl/dsp_core_top.v:159$133'.
+  created $dff cell `$procdff$574' with positive edge clock.
+Creating register for signal `\dsp_core_top.\gen_ctrl_reg.sat_en_q' using process `\dsp_core_top.$proc$rtl/dsp_core_top.v:159$133'.
+  created $dff cell `$procdff$575' with positive edge clock.
+
+9.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+9.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 6 empty switches in `\dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:90$138'.
+Removing empty process `dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:90$138'.
+Found and cleaned up 3 empty switches in `\dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:116$158'.
+Removing empty process `dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:116$158'.
+Found and cleaned up 2 empty switches in `\dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:146$170'.
+Removing empty process `dsp_core_top.$flatten\u_post_proc.$proc$rtl/dsp_post_proc.v:146$170'.
+Found and cleaned up 1 empty switch in `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:55$174'.
+Removing empty process `dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:55$174'.
+Found and cleaned up 1 empty switch in `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:66$175'.
+Removing empty process `dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:66$175'.
+Found and cleaned up 1 empty switch in `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:77$176'.
+Removing empty process `dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:77$176'.
+Found and cleaned up 1 empty switch in `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:95$177'.
+Removing empty process `dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:95$177'.
+Found and cleaned up 1 empty switch in `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:115$180'.
+Removing empty process `dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:115$180'.
+Found and cleaned up 1 empty switch in `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:192$222'.
+Removing empty process `dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:192$222'.
+Found and cleaned up 2 empty switches in `\dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:212$233'.
+Removing empty process `dsp_core_top.$flatten\u_alu_simd.$proc$rtl/dsp_alu_simd.v:212$233'.
+Found and cleaned up 2 empty switches in `\dsp_core_top.$flatten\u_multiplier.$proc$rtl/dsp_multiplier.v:53$242'.
+Removing empty process `dsp_core_top.$flatten\u_multiplier.$proc$rtl/dsp_multiplier.v:53$242'.
+Found and cleaned up 1 empty switch in `\dsp_core_top.$flatten\u_pre_adder.$proc$rtl/dsp_pre_adder.v:35$249'.
+Removing empty process `dsp_core_top.$flatten\u_pre_adder.$proc$rtl/dsp_pre_adder.v:35$249'.
+Found and cleaned up 2 empty switches in `\dsp_core_top.$flatten\u_pre_adder.$proc$rtl/dsp_pre_adder.v:49$253'.
+Removing empty process `dsp_core_top.$flatten\u_pre_adder.$proc$rtl/dsp_pre_adder.v:49$253'.
+Found and cleaned up 3 empty switches in `\dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:128$256'.
+Removing empty process `dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:128$256'.
+Found and cleaned up 3 empty switches in `\dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:189$258'.
+Removing empty process `dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:189$258'.
+Found and cleaned up 2 empty switches in `\dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:249$260'.
+Removing empty process `dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:249$260'.
+Found and cleaned up 2 empty switches in `\dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:280$262'.
+Removing empty process `dsp_core_top.$flatten\u_input_stage.$proc$rtl/dsp_input_stage.v:280$262'.
+Found and cleaned up 2 empty switches in `\dsp_core_top.$proc$rtl/dsp_core_top.v:159$133'.
+Removing empty process `dsp_core_top.$proc$rtl/dsp_core_top.v:159$133'.
+Cleaned up 36 empty switches.
+
+9.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dsp_core_top.
+<suppressed ~44 debug messages>
+
+10. Executing OPT pass (performing simple optimizations).
+
+10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dsp_core_top.
+
+10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dsp_core_top'.
+Computing hashes of 269 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Computing hashes of 247 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+<suppressed ~66 debug messages>
+Removed a total of 22 cells.
+
+10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dsp_core_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$460.
+    dead port 2/2 on $mux $procmux$383.
+    dead port 2/2 on $mux $procmux$377.
+    dead port 1/2 on $mux $procmux$375.
+    dead port 2/2 on $mux $procmux$362.
+    dead port 2/2 on $mux $procmux$356.
+    dead port 2/2 on $mux $procmux$350.
+    dead port 2/2 on $mux $procmux$348.
+    dead port 2/2 on $mux $procmux$341.
+    dead port 2/2 on $mux $procmux$339.
+    dead port 2/2 on $mux $procmux$332.
+    dead port 2/2 on $mux $procmux$330.
+    dead port 1/2 on $mux $procmux$328.
+    dead port 2/2 on $mux $procmux$320.
+    dead port 2/2 on $mux $procmux$318.
+    dead port 1/2 on $mux $procmux$316.
+    dead port 2/2 on $mux $procmux$308.
+    dead port 1/2 on $mux $procmux$306.
+    dead port 2/2 on $mux $procmux$299.
+    dead port 1/2 on $mux $procmux$297.
+    dead port 2/2 on $mux $procmux$290.
+    dead port 1/2 on $mux $procmux$288.
+    dead port 1/2 on $mux $procmux$285.
+    dead port 2/2 on $mux $procmux$279.
+    dead port 1/2 on $mux $procmux$277.
+    dead port 1/2 on $mux $procmux$274.
+Removed 26 multiplexer ports.
+<suppressed ~168 debug messages>
+
+10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dsp_core_top.
+    New ctrl vector for $pmux cell $procmux$423: { $procmux$426_CMP $procmux$425_CMP $auto$opt_reduce.cc:137:opt_pmux$579 }
+  Optimizing cells in module \dsp_core_top.
+Performed a total of 1 changes.
+
+10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dsp_core_top'.
+Computing hashes of 222 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Removed a total of 0 cells.
+
+10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$574 ($dff) from module dsp_core_top (D = $procmux$518_Y, Q = \gen_ctrl_reg.round_mode_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$580 ($sdff) from module dsp_core_top (D = \round_mode, Q = \gen_ctrl_reg.round_mode_q).
+Adding SRST signal on $procdff$571 ($dff) from module dsp_core_top (D = $procmux$533_Y, Q = \gen_ctrl_reg.carryinsel_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$582 ($sdff) from module dsp_core_top (D = \carryinsel, Q = \gen_ctrl_reg.carryinsel_q).
+Adding SRST signal on $procdff$575 ($dff) from module dsp_core_top (D = $procmux$513_Y, Q = \gen_ctrl_reg.sat_en_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$584 ($sdff) from module dsp_core_top (D = \sat_en, Q = \gen_ctrl_reg.sat_en_q).
+Adding SRST signal on $procdff$573 ($dff) from module dsp_core_top (D = $procmux$523_Y, Q = \gen_ctrl_reg.signed_mode_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$586 ($sdff) from module dsp_core_top (D = \signed_mode, Q = \gen_ctrl_reg.signed_mode_q).
+Adding SRST signal on $procdff$572 ($dff) from module dsp_core_top (D = $procmux$528_Y, Q = \gen_ctrl_reg.simd_mode_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$588 ($sdff) from module dsp_core_top (D = \simd_mode, Q = \gen_ctrl_reg.simd_mode_q).
+Adding SRST signal on $procdff$570 ($dff) from module dsp_core_top (D = $procmux$538_Y, Q = \gen_ctrl_reg.alumode_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$590 ($sdff) from module dsp_core_top (D = \alumode, Q = \gen_ctrl_reg.alumode_q).
+Adding SRST signal on $procdff$553 ($dff) from module dsp_core_top (D = $procmux$413_Y, Q = \u_post_proc.gen_p_reg.p_reg, rval = 48'000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$592 ($sdff) from module dsp_core_top (D = \u_post_proc.p_next, Q = \u_post_proc.gen_p_reg.p_reg).
+Adding SRST signal on $procdff$554 ($dff) from module dsp_core_top (D = $procmux$408_Y, Q = \u_post_proc.gen_p_reg.carry_out_reg, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$594 ($sdff) from module dsp_core_top (D = \u_alu_simd.carry_out_comb, Q = \u_post_proc.gen_p_reg.carry_out_reg).
+Adding SRST signal on $procdff$555 ($dff) from module dsp_core_top (D = $procmux$403_Y, Q = \u_post_proc.gen_p_reg.ovf_reg, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$596 ($sdff) from module dsp_core_top (D = \u_post_proc.ovf_comb, Q = \u_post_proc.gen_p_reg.ovf_reg).
+Adding SRST signal on $procdff$556 ($dff) from module dsp_core_top (D = $procmux$398_Y, Q = \u_post_proc.gen_p_reg.udf_reg, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$598 ($sdff) from module dsp_core_top (D = \u_post_proc.udf_comb, Q = \u_post_proc.gen_p_reg.udf_reg).
+Adding SRST signal on $procdff$557 ($dff) from module dsp_core_top (D = $procmux$393_Y, Q = \u_post_proc.gen_p_reg.pat_det_reg, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$600 ($sdff) from module dsp_core_top (D = $flatten\u_post_proc.$reduce_and$rtl/dsp_post_proc.v:130$164_Y, Q = \u_post_proc.gen_p_reg.pat_det_reg).
+Adding SRST signal on $procdff$558 ($dff) from module dsp_core_top (D = $procmux$388_Y, Q = \u_post_proc.gen_p_reg.pat_b_det_reg, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$602 ($sdff) from module dsp_core_top (D = $flatten\u_post_proc.$reduce_and$rtl/dsp_post_proc.v:131$168_Y, Q = \u_post_proc.gen_p_reg.pat_b_det_reg).
+Adding SRST signal on $procdff$559 ($dff) from module dsp_core_top (D = $procmux$470_Y, Q = \u_multiplier.gen_mult_active.gen_m_reg.m_reg, rval = 45'000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$604 ($sdff) from module dsp_core_top (D = $flatten\u_multiplier.$mul$rtl/dsp_multiplier.v:42$240_Y [44:0], Q = \u_multiplier.gen_mult_active.gen_m_reg.m_reg).
+Adding SRST signal on $procdff$569 ($dff) from module dsp_core_top (D = $procmux$543_Y, Q = \gen_ctrl_reg.opmode_q, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:337:slice$606 ($sdff) from module dsp_core_top (D = \opmode, Q = \gen_ctrl_reg.opmode_q).
+Adding SRST signal on $procdff$568 ($dff) from module dsp_core_top (D = $procmux$548_Y, Q = \gen_ctrl_reg.inmode_q, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$608 ($sdff) from module dsp_core_top (D = \inmode, Q = \gen_ctrl_reg.inmode_q).
+Adding SRST signal on $procdff$560 ($dff) from module dsp_core_top (D = $procmux$465_Y, Q = \u_multiplier.gen_mult_active.gen_m_reg.mult_sign_reg, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$610 ($sdff) from module dsp_core_top (D = $flatten\u_multiplier.$xor$rtl/dsp_multiplier.v:44$241_Y, Q = \u_multiplier.gen_mult_active.gen_m_reg.mult_sign_reg).
+Adding SRST signal on $procdff$566 ($dff) from module dsp_core_top (D = $procmux$503_Y, Q = \u_input_stage.gen_c_reg.c_reg, rval = 48'000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$612 ($sdff) from module dsp_core_top (D = \c_in, Q = \u_input_stage.gen_c_reg.c_reg).
+Adding SRST signal on $procdff$567 ($dff) from module dsp_core_top (D = $procmux$508_Y, Q = \u_input_stage.gen_d_reg.d_reg, rval = 27'000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$614 ($sdff) from module dsp_core_top (D = \d_in, Q = \u_input_stage.gen_d_reg.d_reg).
+Adding SRST signal on $procdff$561 ($dff) from module dsp_core_top (D = $procmux$478_Y, Q = \u_pre_adder.gen_ad_reg.ad_reg, rval = 27'000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$616 ($sdff) from module dsp_core_top (D = \u_pre_adder.ad_comb, Q = \u_pre_adder.gen_ad_reg.ad_reg).
+Adding SRST signal on $procdff$562 ($dff) from module dsp_core_top (D = $procmux$488_Y, Q = \u_input_stage.gen_a_reg2.a1_reg, rval = 27'000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$618 ($sdff) from module dsp_core_top (D = \a_in, Q = \u_input_stage.gen_a_reg2.a1_reg).
+Adding SRST signal on $procdff$563 ($dff) from module dsp_core_top (D = $procmux$483_Y, Q = \u_input_stage.gen_a_reg2.a2_reg, rval = 27'000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$620 ($sdff) from module dsp_core_top (D = \u_input_stage.gen_a_reg2.a1_reg, Q = \u_input_stage.gen_a_reg2.a2_reg).
+Adding SRST signal on $procdff$564 ($dff) from module dsp_core_top (D = $procmux$498_Y, Q = \u_input_stage.gen_b_reg2.b1_reg, rval = 18'000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$622 ($sdff) from module dsp_core_top (D = \b_in, Q = \u_input_stage.gen_b_reg2.b1_reg).
+Adding SRST signal on $procdff$565 ($dff) from module dsp_core_top (D = $procmux$493_Y, Q = \u_input_stage.gen_b_reg2.b2_reg, rval = 18'000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$624 ($sdff) from module dsp_core_top (D = \u_input_stage.gen_b_reg2.b1_reg, Q = \u_input_stage.gen_b_reg2.b2_reg).
+
+10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dsp_core_top..
+Removed 49 unused cells and 305 unused wires.
+<suppressed ~53 debug messages>
+
+10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dsp_core_top.
+
+10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dsp_core_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~74 debug messages>
+
+10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dsp_core_top.
+Performed a total of 0 changes.
+
+10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dsp_core_top'.
+Computing hashes of 173 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Removed a total of 0 cells.
+
+10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dsp_core_top..
+
+10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dsp_core_top.
+
+10.16. Finished fast OPT passes. (There is nothing left to do.)
+
+11. Executing FSM pass (extract and optimize FSM).
+
+11.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+11.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+11.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dsp_core_top..
+
+11.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+11.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+11.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+11.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+12. Executing OPT pass (performing simple optimizations).
+
+12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dsp_core_top.
+
+12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dsp_core_top'.
+Computing hashes of 173 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Removed a total of 0 cells.
+
+12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dsp_core_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~74 debug messages>
+
+12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dsp_core_top.
+Performed a total of 0 changes.
+
+12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dsp_core_top'.
+Computing hashes of 173 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Removed a total of 0 cells.
+
+12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dsp_core_top..
+
+12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dsp_core_top.
+
+12.9. Finished fast OPT passes. (There is nothing left to do.)
+
+13. Executing MEMORY pass.
+
+13.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+13.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+13.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+13.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+13.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+13.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dsp_core_top..
+
+13.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+13.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+13.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dsp_core_top..
+
+13.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+13.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+14. Executing OPT pass (performing simple optimizations).
+
+14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dsp_core_top.
+
+14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dsp_core_top'.
+Computing hashes of 173 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Removed a total of 0 cells.
+
+14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dsp_core_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~74 debug messages>
+
+14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dsp_core_top.
+Performed a total of 0 changes.
+
+14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dsp_core_top'.
+Computing hashes of 173 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Removed a total of 0 cells.
+
+14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dsp_core_top..
+
+14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dsp_core_top.
+
+14.9. Finished fast OPT passes. (There is nothing left to do.)
+
+15. Executing TECHMAP pass (map to technology primitives).
+
+15.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+15.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $mux.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=27:B_WIDTH=27:A_WIDTH=27:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=27:B_WIDTH=27:A_WIDTH=27:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=27:B_WIDTH=27:A_WIDTH=27:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=27:B_WIDTH=27:A_WIDTH=27:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=27:B_WIDTH=27:A_WIDTH=27:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=27:B_WIDTH=27:A_WIDTH=27:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $xor.
+Running "alumacc" on wrapper $extern:wrap:$mul:Y_WIDTH=47:B_WIDTH=19:A_WIDTH=28:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$mul:Y_WIDTH=47:B_WIDTH=19:A_WIDTH=28:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$mul:Y_WIDTH=47:B_WIDTH=19:A_WIDTH=28:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=48:B_WIDTH=48:A_WIDTH=48:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=48:B_WIDTH=48:A_WIDTH=48:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=48:B_WIDTH=48:A_WIDTH=48:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=14:B_WIDTH=14:A_WIDTH=14:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=14:B_WIDTH=14:A_WIDTH=14:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=14:B_WIDTH=14:A_WIDTH=14:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$564034d47f842498564a94f5f4d3e99b50f98674\_90_pmux for cells of type $pmux.
+Using template $paramod$6dcfb485d48edc7a8c731f70f67bf8058fe98911\_90_pmux for cells of type $pmux.
+Using template $paramod$2f3a439cae22ffbd36a2cdb81d38dd322fedfd08\_90_pmux for cells of type $pmux.
+Using template $paramod$aa21a8cfcdb2d038c61c16c25c37cdf209d597be\_90_pmux for cells of type $pmux.
+Using template $paramod$1587e68b9b4f04868a60e1ab540ea14edbfcb525\_90_pmux for cells of type $pmux.
+Using template $paramod$bf2533632d512eac76dd186c0da49367e29b8e98\_90_pmux for cells of type $pmux.
+Using template $paramod$091610cd349a68bd5539cffd7126f0d76e9bca00\_90_alu for cells of type $alu.
+Using template $paramod$88aad6f8473fb7e4e5fbfb8335ddebad03429eaa\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \u_multiplier.gen_mult_active.a_ext_s * \u_multiplier.gen_mult_active.b_ext_s (28x19 bits, signed)
+Using template $paramod$f02bbbf710bba6238f4bdfa41b3051acfe2064a8\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000101111 for cells of type $fa.
+Using template $paramod$86ddd617693f8aad0133a455d4259f73429c7e32\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001110 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000110000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000110000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011011 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000101111 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2923 debug messages>
+
+16. Executing OPT pass (performing simple optimizations).
+
+16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dsp_core_top.
+<suppressed ~3750 debug messages>
+
+16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dsp_core_top'.
+Computing hashes of 9403 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Computing hashes of 9042 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Computing hashes of 8887 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Computing hashes of 8769 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Computing hashes of 8717 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Computing hashes of 8668 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Computing hashes of 8620 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Computing hashes of 8596 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Computing hashes of 8570 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Computing hashes of 8544 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Computing hashes of 8531 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Computing hashes of 8529 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Computing hashes of 8527 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Computing hashes of 8526 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+<suppressed ~2631 debug messages>
+Removed a total of 877 cells.
+
+16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dsp_core_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dsp_core_top.
+Performed a total of 0 changes.
+
+16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dsp_core_top'.
+Computing hashes of 8526 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Removed a total of 0 cells.
+
+16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dsp_core_top..
+Removed 409 unused cells and 1965 unused wires.
+<suppressed ~413 debug messages>
+
+16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dsp_core_top.
+
+16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dsp_core_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dsp_core_top.
+Performed a total of 0 changes.
+
+16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dsp_core_top'.
+Computing hashes of 8117 cells of `\dsp_core_top'.
+Finding duplicate cells in `\dsp_core_top'.
+Removed a total of 0 cells.
+
+16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dsp_core_top..
+
+16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dsp_core_top.
+
+16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+17. Executing Liberty frontend: lib/std_cells.lib
+Imported 17 cell types from liberty file.
+
+18. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell DFF_X1 (noninv, pins=3, area=6.00) is a direct match for cell type $_DFF_P_.
+  cell DFFR_X1 (noninv, pins=4, area=7.00) is a direct match for cell type $_DFF_PN0_.
+  cell DFFS_X1 (noninv, pins=4, area=7.00) is a direct match for cell type $_DFF_PN1_.
+  cell DFFSR_X1 (noninv, pins=5, area=8.00) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \DFF_X1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \DFFR_X1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RN( R));
+    \DFFS_X1 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SN( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    unmapped dff cell: $_DFFSR_NNN_
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \DFFSR_X1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .RN( R), .SN( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+18.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\dsp_core_top':
+  mapped 317 $_DFF_P_ cells to \DFF_X1 cells.
+
+19. Executing ABC pass (technology mapping using ABC).
+
+19.1. Extracting gate netlist of module `\dsp_core_top' to `<abc-temp-dir>/input.blif'..
+Replacing 97 occurrences of constant undef bits with constant zero bits
+
+19.1.1. Executed ABC.
+Extracted 8429 gates and 8953 wires to a netlist network with 521 inputs and 317 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /home/amyers/Documents/research/cots-ai-detection/TDP-DSP-48E-001_Rev1.0/lib/std_cells.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.00 sec
+ABC: Warning: Templates are not defined.
+ABC: Liberty parser cannot read "time_unit".  Assuming   time_unit : "1ns".
+ABC: Liberty parser cannot read "capacitive_load_unit". Assuming   capacitive_load_unit(1, pf).
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFF_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFR_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFSR_X1".
+ABC: Library "generic_std_cells" from "/home/amyers/Documents/research/cots-ai-detection/TDP-DSP-48E-001_Rev1.0/lib/std_cells.lib" has 13 cells (4 skipped: 4 seq; 0 tri-state; 0 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.00 sec
+ABC: Memory =    0.02 MB. Time =     0.00 sec
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+19.1.2. Re-integrating ABC results.
+ABC RESULTS:           AND2_X1 cells:      253
+ABC RESULTS:          AOI21_X1 cells:      662
+ABC RESULTS:            INV_X1 cells:      608
+ABC RESULTS:           MUX2_X1 cells:      428
+ABC RESULTS:          NAND2_X1 cells:     1436
+ABC RESULTS:          NAND3_X1 cells:      194
+ABC RESULTS:           NOR2_X1 cells:      795
+ABC RESULTS:           NOR3_X1 cells:      101
+ABC RESULTS:          OAI21_X1 cells:      501
+ABC RESULTS:            OR2_X1 cells:       84
+ABC RESULTS:          XNOR2_X1 cells:     1127
+ABC RESULTS:           XOR2_X1 cells:      516
+ABC RESULTS:        internal signals:     8115
+ABC RESULTS:           input signals:      521
+ABC RESULTS:          output signals:      317
+Removing temp directory.
+Removing global temp directory.
+
+20. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dsp_core_top..
+Removed 5 unused cells and 2622 unused wires.
+<suppressed ~185 debug messages>
+
+21. Executing CHECK pass (checking for obvious problems).
+Checking module dsp_core_top...
+Found and reported 0 problems.
+
+22. Printing statistics.
+
+=== dsp_core_top ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     6763        - wires
+     7378        - wire bits
+       58        - public wires
+      673        - public wire bits
+       39        - ports
+      402        - port bits
+     7022    20641 cells
+      253      759   AND2_X1
+      662     1986   AOI21_X1
+      317     1902   DFF_X1
+      608      608   INV_X1
+      428     1712   MUX2_X1
+     1436     2872   NAND2_X1
+      194      582   NAND3_X1
+      795     1590   NOR2_X1
+      101      303   NOR3_X1
+      501     1503   OAI21_X1
+       84      252   OR2_X1
+     1127     4508   XNOR2_X1
+      516     2064   XOR2_X1
+
+   Chip area for module '\dsp_core_top': 20641.000000
+     of which used for sequential elements: 1902.000000 (9.21%)
+
+23. Executing Verilog backend.
+
+23.1. Executing BMUXMAP pass.
+
+23.2. Executing DEMUXMAP pass.
+Dumping module `\dsp_core_top'.
+
+24. Executing JSON backend.
+
+End of script. Logfile hash: 1302becd40, CPU: user 1.38s system 0.05s, MEM: 48.56 MB peak
+Yosys 0.63 (git sha1 3bc26ff4d055adfbba8b424508ab4a36405ffc0b, g++ 15.2.1 -O2 -flto=auto -ffat-lto-objects -fexceptions -fstack-protector-strong -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -O3)
+Time spent: 42% 1x abc (0 sec), 10% 2x write_verilog (0 sec), ...

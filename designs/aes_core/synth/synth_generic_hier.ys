@@ -1,0 +1,38 @@
+# ============================================================================
+# Yosys Generic Unmapped Hierarchical Synthesis Script for aes_top
+# Usage: yosys -s synth/synth_generic_hier.ys  (run from project root)
+# Output:
+#   build/netlist/aes_top_hier.v      - Hierarchical generic gate-level netlist
+#   build/reports/synth_hier_stat.txt - Per-module cell statistics report
+# ============================================================================
+
+# Read SystemVerilog RTL sources
+read_verilog -sv -Irtl \
+  rtl/aes_sbox.sv \
+  rtl/aes_key_rf.sv \
+  rtl/aes_key_exp.sv \
+  rtl/aes_round_dp.sv \
+  rtl/aes_ctrl.sv \
+  rtl/aes_top.sv
+
+# Elaborate top-level hierarchy
+hierarchy -check -top aes_top
+
+# Generic unmapped synthesis preserving sub-module boundaries
+synth -top aes_top
+
+# Legalize sequential elements per module
+dfflegalize -cell $_DFF_P_ 01 -cell $_DFF_PN0_ 0 -cell $_DFF_PN1_ 1
+
+# Generic gate mapping via ABC
+abc -g AND,NAND,OR,NOR,XOR,XNOR,MUX
+
+# Cleanup & verification
+opt_clean -purge
+check -assert
+
+# Emit hierarchical per-module statistics
+tee -o build/reports/synth_hier_stat.txt stat -top aes_top
+
+# Export hierarchical unmapped Verilog netlist
+write_verilog -noattr -noexpr -nodec build/netlist/aes_top_hier.v

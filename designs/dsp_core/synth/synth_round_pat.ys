@@ -1,0 +1,53 @@
+# ============================================================================
+# Yosys Synthesis Script - Low-Latency MAC + Rounding + Pattern + Cascade +
+#                          Narrow Operand Widths + Asynchronous Reset
+# ============================================================================
+read_verilog -DSYNTHESIS rtl/dsp_input_stage.v
+read_verilog -DSYNTHESIS rtl/dsp_pre_adder.v
+read_verilog -DSYNTHESIS rtl/dsp_multiplier.v
+read_verilog -DSYNTHESIS rtl/dsp_alu_simd.v
+read_verilog -DSYNTHESIS rtl/dsp_post_proc.v
+read_verilog -DSYNTHESIS rtl/dsp_core_top.v
+
+chparam -set DATA_A_WIDTH 16                    dsp_core_top
+chparam -set DATA_B_WIDTH 12                    dsp_core_top
+chparam -set DATA_C_WIDTH 32                    dsp_core_top
+chparam -set DATA_D_WIDTH 16                    dsp_core_top
+chparam -set REG_A_STAGES 1                     dsp_core_top
+chparam -set REG_B_STAGES 1                     dsp_core_top
+chparam -set REG_C_EN     1                     dsp_core_top
+chparam -set REG_D_EN     1                     dsp_core_top
+chparam -set REG_AD_EN    0                     dsp_core_top
+chparam -set REG_M_EN     1                     dsp_core_top
+chparam -set REG_P_EN     1                     dsp_core_top
+chparam -set REG_CTRL_EN  1                     dsp_core_top
+# 64'h0043415343414445 == {8'd0, "CASCADE"}
+chparam -set A_INPUT_SRC  64'h0043415343414445  dsp_core_top
+chparam -set B_INPUT_SRC  64'h0043415343414445  dsp_core_top
+chparam -set ROUND_SHIFT  8                     dsp_core_top
+chparam -set PATTERN_VAL  48'h000000001234      dsp_core_top
+chparam -set PATTERN_MASK 48'h00000000000F      dsp_core_top
+chparam -set SYNC_RESET   0                     dsp_core_top
+
+hierarchy -check -top dsp_core_top
+flatten
+
+proc
+opt
+fsm
+opt
+memory
+opt
+techmap
+opt
+
+read_liberty -lib lib/std_cells.lib
+dfflibmap -liberty lib/std_cells.lib
+abc -liberty lib/std_cells.lib
+opt_clean -purge
+
+check -assert
+stat -top dsp_core_top -liberty lib/std_cells.lib
+
+write_verilog -noattr build/synth/dsp_core_round_pat_synth.v
+write_json build/synth/dsp_core_round_pat_synth.json

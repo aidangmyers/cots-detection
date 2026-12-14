@@ -1,0 +1,40 @@
+# ============================================================================
+# Yosys Generic Unmapped Flattened Synthesis Script for aes_top
+# Usage: yosys -s synth/synth_generic_flat.ys  (run from project root)
+# Output:
+#   build/netlist/aes_top_flat.v      - Flattened generic gate-level netlist
+#   build/netlist/aes_top_flat.json   - Flattened JSON netlist (for analysis)
+#   build/reports/synth_flat_stat.txt - Cell/wire statistics report
+# ============================================================================
+
+# Read SystemVerilog RTL sources
+read_verilog -sv -Irtl \
+  rtl/aes_sbox.sv \
+  rtl/aes_key_rf.sv \
+  rtl/aes_key_exp.sv \
+  rtl/aes_round_dp.sv \
+  rtl/aes_ctrl.sv \
+  rtl/aes_top.sv
+
+# Elaborate top-level hierarchy
+hierarchy -check -top aes_top
+
+# High-level generic synthesis with full flattening
+synth -top aes_top -flatten
+
+# Legalize sequential elements to simple generic positive-edge async-reset DFFs
+dfflegalize -cell $_DFF_P_ 01 -cell $_DFF_PN0_ 0 -cell $_DFF_PN1_ 1
+
+# Technology-independent generic logic optimization & mapping via ABC
+abc -g AND,NAND,OR,NOR,XOR,XNOR,MUX
+
+# Final optimization & structural integrity verification
+opt_clean -purge
+check -assert
+
+# Emit synthesis statistics
+tee -o build/reports/synth_flat_stat.txt stat
+
+# Export flattened unmapped Verilog & JSON netlists (preserving vector top ports)
+write_verilog -noattr -noexpr -nodec build/netlist/aes_top_flat.v
+write_json build/netlist/aes_top_flat.json

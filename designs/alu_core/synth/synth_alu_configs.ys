@@ -1,0 +1,48 @@
+# =============================================================================
+# Script      : synth/synth_alu_configs.ys
+# Project     : TDP-ALU-GEN-001 (Rev 1.0) - alu_core_top
+# Description : Multi-configuration synthesis & area-scaling sweep exporting
+#               structural generic 1-bit std_cell netlists (-noexpr) across
+#               parameter presets (8-bit comb, 32-bit minimal scalar, 64-bit
+#               2-stage full SIMD).
+# Usage       : yosys -s synth/synth_alu_configs.ys
+# =============================================================================
+
+# --- Config A: 8-bit Combinational Minimal Scalar ---
+design -reset
+read_verilog -sv -DSYNTHESIS -Irtl rtl/alu_arith_unit.sv rtl/alu_logic_cmp.sv rtl/alu_shifter.sv rtl/alu_bitmanip.sv rtl/alu_flag_gen.sv rtl/alu_core_top.sv
+chparam -set DATA_WIDTH 8 -set PIPE_STAGES 0 -set ENABLE_BITMANIP 0 -set ENABLE_SIMD 0 -set ENABLE_SAT 0 alu_core_top
+hierarchy -check -top alu_core_top
+synth -top alu_core_top -flatten
+simplemap
+abc -g AND,NAND,OR,NOR,XOR,XNOR,MUX
+opt_clean -purge
+check -assert
+stat
+write_verilog -noattr -noexpr build/netlist/alu_core_top_w8_comb_min.v
+
+# --- Config B: 32-bit Minimal Scalar (1-stage, stripped BM/SIMD/SAT) ---
+design -reset
+read_verilog -sv -DSYNTHESIS -Irtl rtl/alu_arith_unit.sv rtl/alu_logic_cmp.sv rtl/alu_shifter.sv rtl/alu_bitmanip.sv rtl/alu_flag_gen.sv rtl/alu_core_top.sv
+chparam -set DATA_WIDTH 32 -set PIPE_STAGES 1 -set ENABLE_BITMANIP 0 -set ENABLE_SIMD 0 -set ENABLE_SAT 0 alu_core_top
+hierarchy -check -top alu_core_top
+synth -top alu_core_top -flatten
+simplemap
+abc -g AND,NAND,OR,NOR,XOR,XNOR,MUX
+opt_clean -purge
+check -assert
+stat
+write_verilog -noattr -noexpr build/netlist/alu_core_top_w32_scalar_min.v
+
+# --- Config C: 64-bit Full-Featured 2-Stage Pipeline ---
+design -reset
+read_verilog -sv -DSYNTHESIS -Irtl rtl/alu_arith_unit.sv rtl/alu_logic_cmp.sv rtl/alu_shifter.sv rtl/alu_bitmanip.sv rtl/alu_flag_gen.sv rtl/alu_core_top.sv
+chparam -set DATA_WIDTH 64 -set PIPE_STAGES 2 -set ENABLE_BITMANIP 1 -set ENABLE_SIMD 1 -set ENABLE_SAT 1 alu_core_top
+hierarchy -check -top alu_core_top
+synth -top alu_core_top -flatten
+simplemap
+abc -g AND,NAND,OR,NOR,XOR,XNOR,MUX
+opt_clean -purge
+check -assert
+stat
+write_verilog -noattr -noexpr build/netlist/alu_core_top_w64_pipe2_full.v

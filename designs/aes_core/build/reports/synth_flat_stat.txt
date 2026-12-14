@@ -1,0 +1,25 @@
+
+13. Printing statistics.
+
+=== aes_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    39032 wires
+    42096 wire bits
+       50 public wires
+     3114 public wire bits
+       17 ports
+      527 port bits
+    41702 cells
+     9585   $_AND_
+     2585   $_DFF_PN0_
+        3   $_DFF_PN1_
+     2610   $_MUX_
+    13839   $_NAND_
+      379   $_NOR_
+      813   $_NOT_
+     2064   $_OR_
+     8202   $_XNOR_
+     1622   $_XOR_
+

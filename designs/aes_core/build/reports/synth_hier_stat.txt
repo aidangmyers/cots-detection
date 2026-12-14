@@ -1,0 +1,161 @@
+
+13. Printing statistics.
+
+=== aes_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       36 wires
+      874 wire bits
+       36 public wires
+      874 public wire bits
+       17 ports
+      527 port bits
+        4 submodules
+        1   aes_ctrl
+        1   aes_key_exp
+        1   aes_key_rf
+        1   aes_round_dp
+
+=== aes_ctrl ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      194 wires
+      207 wire bits
+       29 public wires
+       42 public wire bits
+       28 ports
+       41 port bits
+      196 cells
+       56   $_AND_
+       12   $_DFF_PN0_
+        5   $_MUX_
+       72   $_NAND_
+       12   $_NOR_
+       11   $_NOT_
+       20   $_OR_
+        5   $_XNOR_
+        3   $_XOR_
+
+=== aes_round_dp ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     3481 wires
+     4561 wire bits
+       20 public wires
+     1100 public wire bits
+       14 ports
+      459 port bits
+     4102 cells
+      541   $_AND_
+      384   $_DFF_PN0_
+      346   $_MUX_
+     1582   $_NAND_
+       17   $_NOR_
+       63   $_NOT_
+      189   $_OR_
+      743   $_XNOR_
+      237   $_XOR_
+       16 submodules
+       16   aes_sbox
+
+=== aes_key_exp ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     6705 wires
+     7412 wire bits
+       24 public wires
+      731 public wire bits
+       14 ports
+      463 port bits
+     7110 cells
+     1631   $_AND_
+      266   $_DFF_PN0_
+        2   $_DFF_PN1_
+      372   $_MUX_
+     3056   $_NAND_
+       68   $_NOR_
+      102   $_NOT_
+     1154   $_OR_
+      256   $_XNOR_
+      203   $_XOR_
+
+=== aes_key_rf ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     9696 wires
+    11861 wire bits
+       24 public wires
+     2189 public wire bits
+        9 ports
+      269 port bits
+    11720 cells
+     1956   $_AND_
+     1920   $_DFF_PN0_
+     7814   $_NAND_
+       25   $_NOR_
+        5   $_NOT_
+
+=== aes_sbox ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1326 wires
+     1340 wire bits
+        3 public wires
+       17 public wire bits
+        3 ports
+       17 port bits
+     1331 cells
+      346   $_AND_
+       65   $_MUX_
+      286   $_NAND_
+       18   $_NOR_
+       51   $_NOT_
+       38   $_OR_
+      439   $_XNOR_
+       88   $_XOR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+    44424 aes_top
+      196 aes_ctrl
+     7110 aes_key_exp
+    11720 aes_key_rf
+     4102 aes_round_dp
+     1331   aes_sbox
+
+        +----------Count including submodules.
+        | 
+    41328 wires
+    46355 wire bits
+      181 public wires
+     5208 public wire bits
+      130 ports
+     2031 port bits
+        - memories
+        - memory bits
+        - processes
+    44424 cells
+     9720   $_AND_
+     2582   $_DFF_PN0_
+        2   $_DFF_PN1_
+     1763   $_MUX_
+    17100   $_NAND_
+      410   $_NOR_
+      997   $_NOT_
+     1971   $_OR_
+     8028   $_XNOR_
+     1851   $_XOR_
+        4 submodules
+        1   aes_ctrl
+        1   aes_key_exp
+        1   aes_key_rf
+        1   aes_round_dp
+

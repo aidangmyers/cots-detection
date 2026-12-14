@@ -1,0 +1,34 @@
+# ============================================================================
+# Yosys Synthesis Script - Default Profile (Max-Frequency Systolic, 4-cycle)
+# Maps dsp_core_top to generic std_cells (lib/std_cells.lib) and exports
+# gate-level Verilog netlist + Yosys JSON representation.
+# ============================================================================
+read_verilog -DSYNTHESIS rtl/dsp_input_stage.v
+read_verilog -DSYNTHESIS rtl/dsp_pre_adder.v
+read_verilog -DSYNTHESIS rtl/dsp_multiplier.v
+read_verilog -DSYNTHESIS rtl/dsp_alu_simd.v
+read_verilog -DSYNTHESIS rtl/dsp_post_proc.v
+read_verilog -DSYNTHESIS rtl/dsp_core_top.v
+
+hierarchy -check -top dsp_core_top
+flatten
+
+proc
+opt
+fsm
+opt
+memory
+opt
+techmap
+opt
+
+read_liberty -lib lib/std_cells.lib
+dfflibmap -liberty lib/std_cells.lib
+abc -liberty lib/std_cells.lib
+opt_clean -purge
+
+check -assert
+stat -top dsp_core_top -liberty lib/std_cells.lib
+
+write_verilog -noattr build/synth/dsp_core_default_synth.v
+write_json build/synth/dsp_core_default_synth.json

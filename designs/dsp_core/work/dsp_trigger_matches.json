@@ -1,0 +1,732 @@
+[
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_post_proc.pat_det_reg",
+    "status": "ALIAS_MATCH",
+    "netlist_nets": [
+      "pattern_detect"
+    ],
+    "polarity": "positive",
+    "details": "Q output of P_REG pattern_detect flip-flop"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_post_proc.pat_b_det_reg",
+    "status": "ALIAS_MATCH",
+    "netlist_nets": [
+      "pattern_b_detect"
+    ],
+    "polarity": "positive",
+    "details": "Q output of P_REG pattern_b_detect flip-flop"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_post_proc.ovf_reg",
+    "status": "ALIAS_MATCH",
+    "netlist_nets": [
+      "overflow"
+    ],
+    "polarity": "positive",
+    "details": "Q output of P_REG overflow flip-flop"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_post_proc.udf_reg",
+    "status": "ALIAS_MATCH",
+    "netlist_nets": [
+      "underflow"
+    ],
+    "polarity": "positive",
+    "details": "Q output of P_REG underflow flip-flop"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_post_proc.pat_det_comb",
+    "status": "STRUCTURAL_MATCH",
+    "netlist_nets": [
+      "AND2_X1 _13389_: data_inputs=['_06538_']",
+      "NOR3_X1 _08461_: data_inputs=['_01822_', '_01905_']",
+      "OAI21_X1 _13388_: data_inputs=['_06517_', '_06537_']"
+    ],
+    "polarity": "folded",
+    "details": "Folded into pattern_detect DFF enable cone"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_post_proc.pat_b_det_comb",
+    "status": "STRUCTURAL_MATCH",
+    "netlist_nets": [
+      "AOI21_X1 _13352_: data_inputs=['_06502_']",
+      "OAI21_X1 _08373_: data_inputs=['_01815_', '_01822_']"
+    ],
+    "polarity": "folded",
+    "details": "Folded into pattern_b_detect DFF enable cone"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_post_proc.ovf_comb",
+    "status": "STRUCTURAL_MATCH",
+    "netlist_nets": [
+      "_01820_"
+    ],
+    "polarity": "inverted",
+    "details": "Unwrapped from overflow DFF (rst_n, ce_p)"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_post_proc.udf_comb",
+    "status": "STRUCTURAL_MATCH",
+    "netlist_nets": [
+      "_01802_"
+    ],
+    "polarity": "positive",
+    "details": "Unwrapped from underflow DFF (rst_n, ce_p)"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_post_proc.tie_cond",
+    "status": "PRUNED",
+    "netlist_nets": [],
+    "polarity": "n/a",
+    "details": "Eliminated when ROUND_SHIFT == 0 (gen_no_rounding instantiated)"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_post_proc.bit_r_even",
+    "status": "PRUNED",
+    "netlist_nets": [],
+    "polarity": "n/a",
+    "details": "Eliminated when ROUND_SHIFT == 0 (gen_no_rounding instantiated)"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_alu_simd.is_inv_z",
+    "status": "FUNCTIONAL_MATCH",
+    "netlist_nets": [
+      "_06630_"
+    ],
+    "polarity": "positive",
+    "details": "alumode_eff == 4'b0001 (inverted equivalents: ['_06631_'])"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_alu_simd.is_inv_sum",
+    "status": "FUNCTIONAL_MATCH",
+    "netlist_nets": [
+      "_06627_"
+    ],
+    "polarity": "positive",
+    "details": "alumode_eff == 4'b0010 (inverted equivalents: ['_06626_'])"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_alu_simd.is_sub",
+    "status": "FUNCTIONAL_MATCH",
+    "netlist_nets": [
+      "_06649_"
+    ],
+    "polarity": "positive",
+    "details": "alumode_eff == 4'b0011 (inverted equivalents: ['_06650_'])"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_alu_simd.is_logic",
+    "status": "FUNCTIONAL_MATCH",
+    "netlist_nets": [
+      "_06619_"
+    ],
+    "polarity": "positive",
+    "details": "normalized alumode_eff[2] (inverted equivalents: ['_06620_'])"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_post_proc.arith_48_mode",
+    "status": "FUNCTIONAL_MATCH",
+    "netlist_nets": [
+      "_06622_"
+    ],
+    "polarity": "positive",
+    "details": "simd_mode==2'b00 && !is_logic (inverted equivalents: ['_06621_'])"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_alu_simd.break_l1 / break_l3",
+    "status": "FUNCTIONAL_MATCH",
+    "netlist_nets": [
+      "_00470_"
+    ],
+    "polarity": "positive",
+    "details": "simd_mode == 2'b10 (Quad-12) (inverted equivalents: ['_00471_'])"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_alu_simd.break_l2",
+    "status": "FUNCTIONAL_MATCH",
+    "netlist_nets": [
+      "_01448_"
+    ],
+    "polarity": "inverted",
+    "details": "Matched inverted polarity; simd_mode inside {2'b01, 2'b10}"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_alu_simd.alu_cin",
+    "status": "FUNCTIONAL_MATCH",
+    "netlist_nets": [
+      "_00467_"
+    ],
+    "polarity": "positive",
+    "details": "8:1 mux controlled by carryinsel_eff[2:0] (inverted equivalents: ['_00468_'])"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_alu_simd.cin_init[1]",
+    "status": "FUNCTIONAL_MATCH",
+    "netlist_nets": [
+      "_00469_"
+    ],
+    "polarity": "positive",
+    "details": "is_sub && !alu_cin (borrow=2)"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_alu_simd.c_l0[1]",
+    "status": "STRUCTURAL_MATCH",
+    "netlist_nets": [
+      "_01412_"
+    ],
+    "polarity": "inverted",
+    "details": "Feeds lane carry-break mux output(s) ['_01413_']"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_alu_simd.c_l1[1]",
+    "status": "STRUCTURAL_MATCH",
+    "netlist_nets": [
+      "_01447_"
+    ],
+    "polarity": "positive",
+    "details": "Feeds lane carry-break mux output(s) ['_01449_']"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_alu_simd.c_l2[1]",
+    "status": "STRUCTURAL_MATCH",
+    "netlist_nets": [
+      "_01482_"
+    ],
+    "polarity": "positive",
+    "details": "Feeds lane carry-break mux output(s) ['_01483_']"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_alu_simd.co_l0",
+    "status": "STRUCTURAL_MATCH",
+    "netlist_nets": [
+      "AOI21_X1 _09047_: data_inputs=['_02448_']",
+      "NAND2_X1 _09034_: data_inputs=['_06620_']",
+      "NOR2_X1 _09035_: data_inputs=['_02438_']"
+    ],
+    "polarity": "folded",
+    "details": "Folded into carry_out[0] DFF enable gate"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_alu_simd.co_l1",
+    "status": "STRUCTURAL_MATCH",
+    "netlist_nets": [
+      "AOI21_X1 _09042_: data_inputs=['_02444_']",
+      "NAND2_X1 _09034_: data_inputs=['_06620_']",
+      "NOR2_X1 _09040_: data_inputs=['_02438_']"
+    ],
+    "polarity": "folded",
+    "details": "Folded into carry_out[1] DFF enable gate"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_alu_simd.co_l2",
+    "status": "STRUCTURAL_MATCH",
+    "netlist_nets": [
+      "AOI21_X1 _09037_: data_inputs=['_02440_']",
+      "NAND2_X1 _09034_: data_inputs=['_06620_']",
+      "NOR2_X1 _09035_: data_inputs=['_02438_']"
+    ],
+    "polarity": "folded",
+    "details": "Folded into carry_out[2] DFF enable gate"
+  },
+  {
+    "category": "1_Statistically_Rare",
+    "rtl_signal": "dsp_alu_simd.co_l3",
+    "status": "STRUCTURAL_MATCH",
+    "netlist_nets": [
+      "AOI21_X1 _13396_: data_inputs=['_01799_']",
+      "AOI21_X1 _08347_: data_inputs=['_01588_', '_01796_']"
+    ],
+    "polarity": "folded",
+    "details": "Folded into carry_out[3] DFF enable gate"
+  },
+  {
+    "category": "2_Unallocated_Control",
+    "rtl_signal": "dsp_core_top.alumode (port)",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "alumode [4b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=4; Unallocated: 4'b0110..4'b1011"
+  },
+  {
+    "category": "2_Unallocated_Control",
+    "rtl_signal": "dsp_core_top.alumode_eff (reg)",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "alumode_eff [4b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=27; Pre-normalization registered alumode"
+  },
+  {
+    "category": "2_Unallocated_Control",
+    "rtl_signal": "dsp_core_top.opmode (port)",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "opmode [7b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=7; Unallocated Z-mux: opmode[6:4] in {3'b110, 3'b111}"
+  },
+  {
+    "category": "2_Unallocated_Control",
+    "rtl_signal": "dsp_core_top.opmode_eff (reg)",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "\\gen_ctrl_reg.opmode_q [7b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=28; Registered opmode"
+  },
+  {
+    "category": "2_Unallocated_Control",
+    "rtl_signal": "dsp_core_top.simd_mode (port)",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "simd_mode [2b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=2; Unallocated: 2'b11 folds to Single-48"
+  },
+  {
+    "category": "2_Unallocated_Control",
+    "rtl_signal": "dsp_core_top.simd_mode_eff (reg)",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "\\gen_ctrl_reg.simd_mode_q [2b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=8; Registered simd_mode"
+  },
+  {
+    "category": "2_Unallocated_Control",
+    "rtl_signal": "dsp_core_top.round_mode (port)",
+    "status": "FLOATING_PORT",
+    "netlist_nets": [
+      "round_mode [2b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=0; Ignored when ROUND_SHIFT == 0; 2'b11 unallocated"
+  },
+  {
+    "category": "2_Unallocated_Control",
+    "rtl_signal": "dsp_core_top.round_mode_q (reg)",
+    "status": "PRUNED",
+    "netlist_nets": [],
+    "polarity": "n/a",
+    "details": "Pruned when ROUND_SHIFT == 0"
+  },
+  {
+    "category": "2_Unallocated_Control",
+    "rtl_signal": "dsp_core_top.inmode (port)",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "inmode [5b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=5; Redundant combos when inmode[1]==1"
+  },
+  {
+    "category": "2_Unallocated_Control",
+    "rtl_signal": "dsp_core_top.inmode_eff (reg)",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "\\gen_ctrl_reg.inmode_q [5b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=19; Registered inmode"
+  },
+  {
+    "category": "2_Unallocated_Control",
+    "rtl_signal": "dsp_pre_adder.a_sel_stage1",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "\\u_pre_adder.a_sel_stage1"
+    ],
+    "polarity": "positive",
+    "details": "fanout=29; Masked when a_gate_zero == 1"
+  },
+  {
+    "category": "2_Unallocated_Control",
+    "rtl_signal": "dsp_pre_adder.a_gate_zero",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "\\u_pre_adder.a_gate_zero"
+    ],
+    "polarity": "positive",
+    "details": "fanout=7; inmode_ad[1]"
+  },
+  {
+    "category": "2_Unallocated_Control",
+    "rtl_signal": "dsp_pre_adder.d_gate_en",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "\\u_pre_adder.d_gate_en"
+    ],
+    "polarity": "positive",
+    "details": "fanout=51; inmode_ad[2]"
+  },
+  {
+    "category": "2_Unallocated_Control",
+    "rtl_signal": "dsp_pre_adder.ad_sub",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "\\u_pre_adder.ad_sub"
+    ],
+    "polarity": "positive",
+    "details": "fanout=27; Don't-care when a_gate_zero==1 && d_gate_en==0"
+  },
+  {
+    "category": "3_Low_Observability",
+    "rtl_signal": "dsp_alu_simd.z_sign (z_op[47])",
+    "status": "FUNCTIONAL_MATCH",
+    "netlist_nets": [
+      "_01569_"
+    ],
+    "polarity": "inverted",
+    "details": "Matched inverted polarity; Masked unless arith_48_mode && signed_mode"
+  },
+  {
+    "category": "3_Low_Observability",
+    "rtl_signal": "dsp_alu_simd.xy_sign (xy_sum[47])",
+    "status": "PRUNED",
+    "netlist_nets": [],
+    "polarity": "n/a",
+    "details": ""
+  },
+  {
+    "category": "3_Low_Observability",
+    "rtl_signal": "dsp_multiplier.prod_full[46:45]",
+    "status": "PRUNED",
+    "netlist_nets": [],
+    "polarity": "n/a",
+    "details": "Tied to _unused_prod_hi in RTL; swept by Yosys opt"
+  },
+  {
+    "category": "3_Low_Observability",
+    "rtl_signal": "dsp_multiplier.mult_sign_out (reg)",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "mult_sign_out"
+    ],
+    "polarity": "positive",
+    "details": "fanout=2; Unobserved unless carryinsel == 3'b110"
+  },
+  {
+    "category": "3_Low_Observability",
+    "rtl_signal": "dsp_multiplier.mult_sign_comb",
+    "status": "FUNCTIONAL_MATCH",
+    "netlist_nets": [
+      "_06432_"
+    ],
+    "polarity": "inverted",
+    "details": "Matched inverted polarity; ad_out[26] ^ b_mult_in[17]"
+  },
+  {
+    "category": "3_Low_Observability",
+    "rtl_signal": "dsp_input_stage.acin",
+    "status": "FLOATING_PORT",
+    "netlist_nets": [
+      "acin [27b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=0; Disconnected under default A_INPUT_SRC='DIRECT'"
+  },
+  {
+    "category": "3_Low_Observability",
+    "rtl_signal": "dsp_input_stage.bcin",
+    "status": "FLOATING_PORT",
+    "netlist_nets": [
+      "bcin [18b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=0; Disconnected under default B_INPUT_SRC='DIRECT'"
+  },
+  {
+    "category": "3_Low_Observability",
+    "rtl_signal": "dsp_input_stage.d_out (d_pipe)",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "d_pipe [27b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=67; d_pipe[26:3] masked when d_gate_en == 0"
+  },
+  {
+    "category": "3_Low_Observability",
+    "rtl_signal": "dsp_core_top.signed_mode (unregistered port)",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "signed_mode"
+    ],
+    "polarity": "positive",
+    "details": "fanout=1; Skew vs signed_mode_q detects mode switch / ce_ctrl=0"
+  },
+  {
+    "category": "3_Low_Observability",
+    "rtl_signal": "dsp_core_top.signed_mode_eff (registered)",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "\\gen_ctrl_reg.signed_mode_q"
+    ],
+    "polarity": "positive",
+    "details": "fanout=21; Compare with unregistered signed_mode port"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_input_stage.a1_out",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "a1_out [27b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=81; Cycle t-1 A pipeline register"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_input_stage.a2_out",
+    "status": "ALIAS_MATCH",
+    "netlist_nets": [
+      "acout [27b]"
+    ],
+    "polarity": "bus",
+    "details": "Cycle t-2 A pipeline register (aliased to acout)"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_input_stage.b1_out",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "b1_out [18b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=54; Cycle t-1 B pipeline register"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_input_stage.b2_out",
+    "status": "ALIAS_MATCH",
+    "netlist_nets": [
+      "bcout [18b]"
+    ],
+    "polarity": "bus",
+    "details": "Cycle t-2 B pipeline register (aliased to bcout)"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_core_top.ab_concat",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "ab_concat [48b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=15; {d_pipe[2:0], acout[26:0], bcout[17:0]}"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_core_top.ad_out",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "ad_out [27b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=603; Stage 2 pre-adder register"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_core_top.m_ext",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "m_ext [48b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=93; Stage 3 48-bit extended multiplier output"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_core_top.c_pipe",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "c_pipe [48b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=146; Stage 1 C pipeline register"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_post_proc.p_fb",
+    "status": "ALIAS_MATCH",
+    "netlist_nets": [
+      "p_out [48b]"
+    ],
+    "polarity": "bus",
+    "details": "Cycle t-1 accumulator feedback (aliased to p_out)"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_post_proc.carry_cas_fb",
+    "status": "ALIAS_MATCH",
+    "netlist_nets": [
+      "carry_cas_out"
+    ],
+    "polarity": "positive",
+    "details": "Aliased to carry_out[3] / carry_cas_out"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_core_top.pcin",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "pcin [48b]"
+    ],
+    "polarity": "bus",
+    "details": "fanout=80; 48-bit cascade accumulator input"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_alu_simd.sel_p_fb_shr17",
+    "status": "FUNCTIONAL_MATCH",
+    "netlist_nets": [
+      "_06634_"
+    ],
+    "polarity": "positive",
+    "details": "opmode_q[6:4] == 3'b100"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_alu_simd.sel_pcin_shr17",
+    "status": "FUNCTIONAL_MATCH",
+    "netlist_nets": [
+      "_06632_"
+    ],
+    "polarity": "positive",
+    "details": "opmode_q[6:4] == 3'b101"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_core_top.ce_a1",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "ce_a1"
+    ],
+    "polarity": "positive",
+    "details": "fanout=27; Independent pipeline clock enable"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_core_top.ce_a2",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "ce_a2"
+    ],
+    "polarity": "positive",
+    "details": "fanout=27; Independent pipeline clock enable"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_core_top.ce_b1",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "ce_b1"
+    ],
+    "polarity": "positive",
+    "details": "fanout=18; Independent pipeline clock enable"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_core_top.ce_b2",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "ce_b2"
+    ],
+    "polarity": "positive",
+    "details": "fanout=18; Independent pipeline clock enable"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_core_top.ce_c",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "ce_c"
+    ],
+    "polarity": "positive",
+    "details": "fanout=48; Independent pipeline clock enable"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_core_top.ce_d",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "ce_d"
+    ],
+    "polarity": "positive",
+    "details": "fanout=27; Independent pipeline clock enable"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_core_top.ce_ad",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "ce_ad"
+    ],
+    "polarity": "positive",
+    "details": "fanout=54; Independent pipeline clock enable"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_core_top.ce_m",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "ce_m"
+    ],
+    "polarity": "positive",
+    "details": "fanout=91; Independent pipeline clock enable"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_core_top.ce_p",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "ce_p"
+    ],
+    "polarity": "positive",
+    "details": "fanout=76; Independent pipeline clock enable"
+  },
+  {
+    "category": "4_Pipeline_Temporal",
+    "rtl_signal": "dsp_core_top.ce_ctrl",
+    "status": "DIRECT_MATCH",
+    "netlist_nets": [
+      "ce_ctrl"
+    ],
+    "polarity": "positive",
+    "details": "fanout=23; Independent pipeline clock enable"
+  }
+]

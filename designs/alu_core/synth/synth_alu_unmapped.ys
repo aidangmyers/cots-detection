@@ -1,0 +1,40 @@
+# =============================================================================
+# Script      : synth/synth_alu_unmapped.ys
+# Project     : TDP-ALU-GEN-001 (Rev 1.0) - alu_core_top
+# Description : Synthesizes alu_core_top to Yosys technology-independent
+#               generic 1-bit standard cells ($_AND_, $_OR_, $_XOR_, $_NOT_,
+#               $_MUX_, $_SDFFE_PN0P_, etc.) and exports a structural
+#               gate-level Verilog netlist (-noexpr) and JSON netlist.
+# Usage       : yosys -s synth/synth_alu_unmapped.ys
+# =============================================================================
+
+read_verilog -sv -DSYNTHESIS -Irtl rtl/alu_arith_unit.sv
+read_verilog -sv -DSYNTHESIS -Irtl rtl/alu_logic_cmp.sv
+read_verilog -sv -DSYNTHESIS -Irtl rtl/alu_shifter.sv
+read_verilog -sv -DSYNTHESIS -Irtl rtl/alu_bitmanip.sv
+read_verilog -sv -DSYNTHESIS -Irtl rtl/alu_flag_gen.sv
+read_verilog -sv -DSYNTHESIS -Irtl rtl/alu_core_top.sv
+
+hierarchy -check -top alu_core_top
+
+# Elaborate RTL and lower all coarse cells to 1-bit generic std_cells ($_*_)
+proc
+opt
+fsm
+opt
+memory
+opt
+flatten
+opt -full
+techmap
+opt -fast
+simplemap
+opt_clean -purge
+
+# Integrity check & cell statistics
+check -assert
+stat
+
+# Export structural generic std_cell netlist (-noexpr preserves \$_*_ instances)
+write_verilog -noattr -noexpr build/netlist/alu_core_top_unmapped.v
+write_json build/netlist/alu_core_top_unmapped.json

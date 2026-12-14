@@ -1,0 +1,43 @@
+# ============================================================================
+# Yosys Synthesis Script - ALU-Only Pipelined Profile (USE_MULT = "NONE")
+# ============================================================================
+read_verilog -DSYNTHESIS rtl/dsp_input_stage.v
+read_verilog -DSYNTHESIS rtl/dsp_pre_adder.v
+read_verilog -DSYNTHESIS rtl/dsp_multiplier.v
+read_verilog -DSYNTHESIS rtl/dsp_alu_simd.v
+read_verilog -DSYNTHESIS rtl/dsp_post_proc.v
+read_verilog -DSYNTHESIS rtl/dsp_core_top.v
+
+chparam -set REG_A_STAGES 1                     dsp_core_top
+chparam -set REG_B_STAGES 1                     dsp_core_top
+chparam -set REG_C_EN     1                     dsp_core_top
+chparam -set REG_D_EN     1                     dsp_core_top
+chparam -set REG_AD_EN    0                     dsp_core_top
+chparam -set REG_M_EN     0                     dsp_core_top
+chparam -set REG_P_EN     1                     dsp_core_top
+chparam -set REG_CTRL_EN  1                     dsp_core_top
+# 64'h000000004E4F4E45 == {32'd0, "NONE"}
+chparam -set USE_MULT     64'h000000004E4F4E45  dsp_core_top
+
+hierarchy -check -top dsp_core_top
+flatten
+
+proc
+opt
+fsm
+opt
+memory
+opt
+techmap
+opt
+
+read_liberty -lib lib/std_cells.lib
+dfflibmap -liberty lib/std_cells.lib
+abc -liberty lib/std_cells.lib
+opt_clean -purge
+
+check -assert
+stat -top dsp_core_top -liberty lib/std_cells.lib
+
+write_verilog -noattr build/synth/dsp_core_alu_only_synth.v
+write_json build/synth/dsp_core_alu_only_synth.json

@@ -1,0 +1,161 @@
+/*
+ * Generic Standard Cell Library (Liberty Format)
+ * Project : TDP-DSP-48E-001 (Rev 1.0) - Reconfigurable DSP Block
+ * Purpose : Technology-independent generic std_cells for Yosys dfflibmap,
+ *           ABC combinational mapping, and area reporting (stat -liberty).
+ */
+library (generic_std_cells) {
+
+  /* Buffers and Inverters */
+  cell (BUF_X1) {
+    area : 2.0;
+    pin (A) { direction : input;  capacitance : 1.0; }
+    pin (Y) { direction : output; function : "A"; }
+  }
+
+  cell (INV_X1) {
+    area : 1.0;
+    pin (A) { direction : input;  capacitance : 1.0; }
+    pin (Y) { direction : output; function : "!A"; }
+  }
+
+  /* 2-Input Logic Gates */
+  cell (NAND2_X1) {
+    area : 2.0;
+    pin (A) { direction : input;  capacitance : 1.0; }
+    pin (B) { direction : input;  capacitance : 1.0; }
+    pin (Y) { direction : output; function : "!(A * B)"; }
+  }
+
+  cell (NOR2_X1) {
+    area : 2.0;
+    pin (A) { direction : input;  capacitance : 1.0; }
+    pin (B) { direction : input;  capacitance : 1.0; }
+    pin (Y) { direction : output; function : "!(A + B)"; }
+  }
+
+  cell (AND2_X1) {
+    area : 3.0;
+    pin (A) { direction : input;  capacitance : 1.0; }
+    pin (B) { direction : input;  capacitance : 1.0; }
+    pin (Y) { direction : output; function : "(A * B)"; }
+  }
+
+  cell (OR2_X1) {
+    area : 3.0;
+    pin (A) { direction : input;  capacitance : 1.0; }
+    pin (B) { direction : input;  capacitance : 1.0; }
+    pin (Y) { direction : output; function : "(A + B)"; }
+  }
+
+  cell (XOR2_X1) {
+    area : 4.0;
+    pin (A) { direction : input;  capacitance : 1.0; }
+    pin (B) { direction : input;  capacitance : 1.0; }
+    pin (Y) { direction : output; function : "(A ^ B)"; }
+  }
+
+  cell (XNOR2_X1) {
+    area : 4.0;
+    pin (A) { direction : input;  capacitance : 1.0; }
+    pin (B) { direction : input;  capacitance : 1.0; }
+    pin (Y) { direction : output; function : "!(A ^ B)"; }
+  }
+
+  /* 3-Input and Complex Combinational Gates */
+  cell (NAND3_X1) {
+    area : 3.0;
+    pin (A) { direction : input;  capacitance : 1.0; }
+    pin (B) { direction : input;  capacitance : 1.0; }
+    pin (C) { direction : input;  capacitance : 1.0; }
+    pin (Y) { direction : output; function : "!(A * B * C)"; }
+  }
+
+  cell (NOR3_X1) {
+    area : 3.0;
+    pin (A) { direction : input;  capacitance : 1.0; }
+    pin (B) { direction : input;  capacitance : 1.0; }
+    pin (C) { direction : input;  capacitance : 1.0; }
+    pin (Y) { direction : output; function : "!(A + B + C)"; }
+  }
+
+  cell (AOI21_X1) {
+    area : 3.0;
+    pin (A1) { direction : input; capacitance : 1.0; }
+    pin (A2) { direction : input; capacitance : 1.0; }
+    pin (B)  { direction : input; capacitance : 1.0; }
+    pin (Y)  { direction : output; function : "!((A1 * A2) + B)"; }
+  }
+
+  cell (OAI21_X1) {
+    area : 3.0;
+    pin (A1) { direction : input; capacitance : 1.0; }
+    pin (A2) { direction : input; capacitance : 1.0; }
+    pin (B)  { direction : input; capacitance : 1.0; }
+    pin (Y)  { direction : output; function : "!((A1 + A2) * B)"; }
+  }
+
+  cell (MUX2_X1) {
+    area : 4.0;
+    pin (A) { direction : input;  capacitance : 1.0; }
+    pin (B) { direction : input;  capacitance : 1.0; }
+    pin (S) { direction : input;  capacitance : 1.0; }
+    pin (Y) { direction : output; function : "((A * !S) + (B * S))"; }
+  }
+
+  /* Sequential Cells (D Flip-Flops) */
+  cell (DFF_X1) {
+    area : 6.0;
+    ff ("IQ", "IQN") {
+      clocked_on : "CLK";
+      next_state : "D";
+    }
+    pin (CLK) { direction : input;  capacitance : 1.0; clock : true; }
+    pin (D)   { direction : input;  capacitance : 1.0; }
+    pin (Q)   { direction : output; function : "IQ"; }
+  }
+
+  cell (DFFR_X1) {
+    area : 7.0;
+    ff ("IQ", "IQN") {
+      clocked_on : "CLK";
+      next_state : "D";
+      clear      : "!RN";
+    }
+    pin (CLK) { direction : input;  capacitance : 1.0; clock : true; }
+    pin (RN)  { direction : input;  capacitance : 1.0; }
+    pin (D)   { direction : input;  capacitance : 1.0; }
+    pin (Q)   { direction : output; function : "IQ"; }
+  }
+
+  cell (DFFS_X1) {
+    area : 7.0;
+    ff ("IQ", "IQN") {
+      clocked_on : "CLK";
+      next_state : "D";
+      preset     : "!SN";
+    }
+    pin (CLK) { direction : input;  capacitance : 1.0; clock : true; }
+    pin (SN)  { direction : input;  capacitance : 1.0; }
+    pin (D)   { direction : input;  capacitance : 1.0; }
+    pin (Q)   { direction : output; function : "IQ"; }
+  }
+
+  cell (DFFSR_X1) {
+    area : 8.0;
+    ff ("IQ", "IQN") {
+      clocked_on        : "CLK";
+      next_state        : "D";
+      preset            : "!SN";
+      clear             : "!RN";
+      clear_preset_var1 : L;
+      clear_preset_var2 : L;
+    }
+    pin (CLK) { direction : input;  capacitance : 1.0; clock : true; }
+    pin (SN)  { direction : input;  capacitance : 1.0; }
+    pin (RN)  { direction : input;  capacitance : 1.0; }
+    pin (D)   { direction : input;  capacitance : 1.0; }
+    pin (Q)   { direction : output; function : "IQ"; }
+  }
+
+}
