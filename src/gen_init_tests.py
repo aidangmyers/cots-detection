@@ -1,0 +1,36 @@
+"""
+
+This file assumes everything is alr synth'd
+Also assumes there are identified testing nodes from the AI pipeline
+
+"""
+from designs import *
+from testing import *
+
+def generate_init_test_scripts(top_info):
+    rare_refrence = {}
+    rares = top_info["get_rares"]()
+    for rare_net in rares:
+        rare_refrence[rare_net] = True
+
+    gen_testgen_script(
+        netlist        = top_info["netlist"],
+        library        = top_info["library"],
+        top            = top_info["top"], 
+        path           = top_info["testgen_path"], 
+        rare_refrence = rare_refrence,
+        results_path   = top_info["init_test_path"]
+    )
+
+if __name__ == "__main__":
+
+    if do_aes:
+        generate_init_test_scripts(aes_info)
+
+    if do_alu:
+        generate_init_test_scripts(alu_info)
+
+    if do_dsp:
+        generate_init_test_scripts(dsp_info)
+
+

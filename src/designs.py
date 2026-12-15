@@ -1,0 +1,88 @@
+from source_nets import get_aes, get_alu, get_dsp
+
+do_aes = False
+do_alu = True
+do_dsp = False
+
+work_dir = "./work"
+
+aes_src     = f"./designs/aes_core/rtl"
+aes_work    = f"{work_dir}/aes"
+aes_scripts = f"{aes_work}/scripts"
+aes_tests   = f"{aes_work}/tests"
+aes_info = {
+    "top"            : "aes_top",
+
+    # synth
+    "synth_script"   : f"{aes_scripts}/synth.ys",
+    "paths"          : [
+#        f"{aes_src}/aes_core.f",
+        f"{aes_src}/aes_ctrl.sv",
+        f"{aes_src}/aes_defs.svh",
+        f"{aes_src}/aes_key_exp.sv",
+        f"{aes_src}/aes_key_rf.sv",
+        f"{aes_src}/aes_round_dp.sv",
+        f"{aes_src}/aes_sbox.sv",
+        f"{aes_src}/aes_top.sv",
+    ],
+    "netlist"        : f"{aes_work}/netlist.v",
+
+    # init test_gen
+    "library"        : ["./global_files/simcells.v"],
+    "testgen_path"   : f"{aes_scripts}/get_init_tests.tcl",
+    "get_rares"      : get_aes,
+    "init_test_path" : f"{aes_tests}/init_tests.stil"
+}
+
+alu_src     = f"./designs/alu_core/rtl"
+alu_work    = f"{work_dir}/alu"
+alu_scripts = f"{alu_work}/scripts"
+alu_tests   = f"{alu_work}/tests"
+alu_info = {
+    "top"            : "alu_core_top",
+
+    # synth
+    "synth_script"   : f"{alu_scripts}/synth.ys",
+    "paths"          : [
+        f"{alu_src}/alu_arith_unit.sv",
+        f"{alu_src}/alu_bitmanip.sv",
+        f"{alu_src}/alu_core_top.sv",
+        f"{alu_src}/alu_defs.svh",
+        f"{alu_src}/alu_flag_gen.sv",
+        f"{alu_src}/alu_logic_cmp.sv",
+        f"{alu_src}/alu_shifter.sv",
+    ],
+    "netlist"        : f"{alu_work}/netlist.v",
+
+    # init test_gen
+    "library"        : ["./global_files/simcells.v"],
+    "testgen_path"   : f"{alu_scripts}/get_init_tests.tcl",
+    "get_rares"      : get_alu,
+    "init_test_path" : f"{alu_tests}/init_tests.stil"
+}
+
+dsp_src     = f"./designs/dsp_core/rtl"
+dsp_work    = f"{work_dir}/dsp"
+dsp_scripts = f"{dsp_work}/scripts"
+dsp_tests   = f"{dsp_work}/tests"
+dsp_info = {
+    "top"            : "dsp_core_top",
+
+    # synth
+    "synth_script"   : f"{dsp_scripts}/synth.ys",
+    "paths"          : [
+        f"{dsp_src}/dsp_alu_simd.v",
+        f"{dsp_src}/dsp_core_top.v",
+        f"{dsp_src}/dsp_input_stage.v",
+        f"{dsp_src}/dsp_multiplier.v",
+        f"{dsp_src}/dsp_post_proc.v",
+        f"{dsp_src}/dsp_pre_adder.v",
+    ],
+    "netlist"        : f"{dsp_work}/netlist.v",
+
+    # init test_gen
+    "library"        : ["./global_files/simcells.v"],
+    "testgen_path"   : f"{dsp_scripts}/get_init_tests.tcl",
+    "get_rares"      : get_dsp,
+    "init_test_path" : f"{dsp_tests}/init_tests.stil"
+}

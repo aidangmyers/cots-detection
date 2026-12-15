@@ -1,0 +1,18 @@
+read_verilog -sv ./designs/alu_core/rtl/alu_arith_unit.sv
+read_verilog -sv ./designs/alu_core/rtl/alu_bitmanip.sv
+read_verilog -sv ./designs/alu_core/rtl/alu_core_top.sv
+read_verilog -sv ./designs/alu_core/rtl/alu_defs.svh
+read_verilog -sv ./designs/alu_core/rtl/alu_flag_gen.sv
+read_verilog -sv ./designs/alu_core/rtl/alu_logic_cmp.sv
+read_verilog -sv ./designs/alu_core/rtl/alu_shifter.sv
+hierarchy -top alu_core_top
+flatten
+proc
+opt_clean
+synth
+clean -purge
+opt_clean
+techmap
+dfflibmap -liberty sky130/synth/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty sky130/synth/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr ./work/alu/netlist.v

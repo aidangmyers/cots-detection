@@ -1,0 +1,18 @@
+read_verilog -sv ./designs/aes_core/rtl/aes_ctrl.sv
+read_verilog -sv ./designs/aes_core/rtl/aes_defs.svh
+read_verilog -sv ./designs/aes_core/rtl/aes_key_exp.sv
+read_verilog -sv ./designs/aes_core/rtl/aes_key_rf.sv
+read_verilog -sv ./designs/aes_core/rtl/aes_round_dp.sv
+read_verilog -sv ./designs/aes_core/rtl/aes_sbox.sv
+read_verilog -sv ./designs/aes_core/rtl/aes_top.sv
+hierarchy -top aes_top
+flatten
+proc
+opt_clean
+synth
+clean -purge
+opt_clean
+techmap
+dfflibmap -liberty sky130/synth/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty sky130/synth/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr ./work/aes/netlist.v

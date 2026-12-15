@@ -1,0 +1,17 @@
+read_verilog -sv ./designs/dsp_core/rtl/dsp_alu_simd.v
+read_verilog -sv ./designs/dsp_core/rtl/dsp_core_top.v
+read_verilog -sv ./designs/dsp_core/rtl/dsp_input_stage.v
+read_verilog -sv ./designs/dsp_core/rtl/dsp_multiplier.v
+read_verilog -sv ./designs/dsp_core/rtl/dsp_post_proc.v
+read_verilog -sv ./designs/dsp_core/rtl/dsp_pre_adder.v
+hierarchy -top dsp_core_top
+flatten
+proc
+opt_clean
+synth
+clean -purge
+opt_clean
+techmap
+dfflibmap -liberty sky130/synth/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty sky130/synth/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr ./work/dsp/netlist.v
