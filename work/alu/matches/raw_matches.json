@@ -16,16 +16,16 @@
         "Netlist Name": "valid_in"
     },
     {
-        "RTL Name": "opcode",
-        "Netlist Name": "opcode"
-    },
-    {
         "RTL Name": "op_a",
         "Netlist Name": "op_a"
     },
     {
         "RTL Name": "op_b",
         "Netlist Name": "op_b"
+    },
+    {
+        "RTL Name": "opcode",
+        "Netlist Name": "opcode"
     },
     {
         "RTL Name": "carry_in",
