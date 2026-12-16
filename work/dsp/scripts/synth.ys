@@ -14,4 +14,7 @@ opt_clean
 techmap
 dfflibmap -liberty sky130/synth/sky130_fd_sc_hd__tt_025C_1v80.lib
 abc -liberty sky130/synth/sky130_fd_sc_hd__tt_025C_1v80.lib
+opt_clean -purge
+rename -enumerate -pattern w_% w:*
+rename -enumerate -pattern U_% c:*
 write_verilog -noattr ./work/dsp/netlist.v

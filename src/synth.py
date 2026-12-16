@@ -30,6 +30,10 @@ def _make_script(paths, top, output_file, script_name="TEMP.ys"):
             "techmap",
             f"dfflibmap -liberty {liberty_file}",
             f"abc -liberty {liberty_file}",
+            "opt_clean -purge",
+            #"rename -src",
+            "rename -enumerate -pattern w_% w:*",
+            "rename -enumerate -pattern U_% c:*",
             f"write_verilog -noattr {output_file}"
     ])
     print(script)

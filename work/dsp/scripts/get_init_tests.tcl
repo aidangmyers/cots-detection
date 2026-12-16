@@ -1,5 +1,5 @@
 read_netlist ./global_files/simcells.v -library
-read_netlist ./designs/aes_core/build/synth/dsp_core_default_synth.v
+read_netlist ./work/dsp/netlist.v
 set_build -nodelete_unused_gates -merge noglobal_tie_propagate
 run_build_model dsp_core_top
 set_pindata -seq_sim_data

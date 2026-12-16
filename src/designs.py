@@ -1,8 +1,8 @@
 from source_nets import get_aes, get_alu, get_dsp
 
-do_aes = False
+do_aes = True
 do_alu = True
-do_dsp = False
+do_dsp = True
 
 work_dir = "./work"
 
@@ -31,7 +31,12 @@ aes_info = {
     "library"        : ["./global_files/simcells.v"],
     "testgen_path"   : f"{aes_scripts}/get_init_tests.tcl",
     "get_rares"      : get_aes,
-    "init_test_path" : f"{aes_tests}/init_tests.stil"
+    "init_test_path" : f"{aes_tests}/init_tests.stil",
+
+    # match rtl to netlist (get target nets)
+    "rtl_dir"        : f"{aes_src}",
+    "matched_file"   : f"{aes_work}/matched.json"
+
 }
 
 alu_src     = f"./designs/alu_core/rtl"
@@ -58,7 +63,11 @@ alu_info = {
     "library"        : ["./global_files/simcells.v"],
     "testgen_path"   : f"{alu_scripts}/get_init_tests.tcl",
     "get_rares"      : get_alu,
-    "init_test_path" : f"{alu_tests}/init_tests.stil"
+    "init_test_path" : f"{alu_tests}/init_tests.stil",
+
+    # match rtl to netlist (get target nets)
+    "rtl_dir"        : f"{alu_src}",
+    "matched_file"   : f"{alu_work}/matched.json"
 }
 
 dsp_src     = f"./designs/dsp_core/rtl"
@@ -84,5 +93,9 @@ dsp_info = {
     "library"        : ["./global_files/simcells.v"],
     "testgen_path"   : f"{dsp_scripts}/get_init_tests.tcl",
     "get_rares"      : get_dsp,
-    "init_test_path" : f"{dsp_tests}/init_tests.stil"
+    "init_test_path" : f"{dsp_tests}/init_tests.stil",
+
+    # match rtl to netlist (get target nets)
+    "rtl_dir"        : f"{dsp_src}",
+    "matched_file"   : f"{dsp_work}/matched.json"
 }

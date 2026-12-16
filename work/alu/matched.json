@@ -1,0 +1,90 @@
+[
+    {
+        "RTL Name": "opcode",
+        "Netlist Name": "opcode"
+    },
+    {
+        "RTL Name": "op_a",
+        "Netlist Name": "op_a"
+    },
+    {
+        "RTL Name": "op_b",
+        "Netlist Name": "op_b"
+    },
+    {
+        "RTL Name": "carry_in",
+        "Netlist Name": "carry_in"
+    },
+    {
+        "RTL Name": "signed_mode",
+        "Netlist Name": "signed_mode"
+    },
+    {
+        "RTL Name": "simd_mode",
+        "Netlist Name": "simd_mode"
+    },
+    {
+        "RTL Name": "round_avg",
+        "Netlist Name": "round_avg"
+    },
+    {
+        "RTL Name": "clk",
+        "Netlist Name": "clk"
+    },
+    {
+        "RTL Name": "rst_n",
+        "Netlist Name": "rst_n"
+    },
+    {
+        "RTL Name": "ce",
+        "Netlist Name": "ce"
+    },
+    {
+        "RTL Name": "valid_in",
+        "Netlist Name": "valid_in"
+    },
+    {
+        "RTL Name": "valid_out",
+        "Netlist Name": "valid_out"
+    },
+    {
+        "RTL Name": "result",
+        "Netlist Name": "result"
+    },
+    {
+        "RTL Name": "flag_z",
+        "Netlist Name": "flag_z"
+    },
+    {
+        "RTL Name": "flag_n",
+        "Netlist Name": "flag_n"
+    },
+    {
+        "RTL Name": "flag_c",
+        "Netlist Name": "flag_c"
+    },
+    {
+        "RTL Name": "flag_v",
+        "Netlist Name": "flag_v"
+    },
+    {
+        "RTL Name": "flag_p",
+        "Netlist Name": "flag_p"
+    },
+    {
+        "RTL Name": "flag_sat",
+        "Netlist Name": "flag_sat"
+    },
+    {
+        "RTL Name": "simd_z",
+        "Netlist Name": "simd_z"
+    },
+    {
+        "RTL Name": "simd_c",
+        "Netlist Name": "simd_c"
+    },
+    {
+        "RTL Name": "invalid_op",
+        "Netlist Name": "invalid_op"
+    }
+]
