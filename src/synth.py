@@ -21,7 +21,7 @@ def _make_script(paths, top, output_file, script_name="TEMP.ys"):
 
     script.extend([
             f"hierarchy -top {top}",
-            "flatten",
+            "flatten -separator _",
             "proc",
             "opt_clean",
             "synth",
@@ -34,7 +34,8 @@ def _make_script(paths, top, output_file, script_name="TEMP.ys"):
             #"rename -src",
             "rename -enumerate -pattern w_% w:*",
             "rename -enumerate -pattern U_% c:*",
-            f"write_verilog -noattr {output_file}"
+            "rename -unescape",
+            f"write_verilog -noattr {output_file}",
     ])
     print(script)
 

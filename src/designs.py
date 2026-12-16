@@ -10,6 +10,7 @@ aes_src     = f"./designs/aes_core/rtl"
 aes_work    = f"{work_dir}/aes"
 aes_scripts = f"{aes_work}/scripts"
 aes_tests   = f"{aes_work}/tests"
+aes_matches = f"{aes_work}/matches"
 aes_info = {
     "top"            : "aes_top",
 
@@ -35,7 +36,8 @@ aes_info = {
 
     # match rtl to netlist (get target nets)
     "rtl_dir"        : f"{aes_src}",
-    "matched_file"   : f"{aes_work}/matched.json"
+    "raw_match_file" : f"{aes_matches}/raw_matches.json",
+    "matched_file"   : f"{aes_matches}/matches.json",
 
 }
 
@@ -43,6 +45,7 @@ alu_src     = f"./designs/alu_core/rtl"
 alu_work    = f"{work_dir}/alu"
 alu_scripts = f"{alu_work}/scripts"
 alu_tests   = f"{alu_work}/tests"
+alu_matches = f"{alu_work}/matches"
 alu_info = {
     "top"            : "alu_core_top",
 
@@ -67,13 +70,16 @@ alu_info = {
 
     # match rtl to netlist (get target nets)
     "rtl_dir"        : f"{alu_src}",
-    "matched_file"   : f"{alu_work}/matched.json"
+    "raw_match_file" : f"{alu_matches}/raw_matches.json",
+    "matched_file"   : f"{alu_matches}/matches.json",
+
 }
 
 dsp_src     = f"./designs/dsp_core/rtl"
 dsp_work    = f"{work_dir}/dsp"
 dsp_scripts = f"{dsp_work}/scripts"
 dsp_tests   = f"{dsp_work}/tests"
+dsp_matches = f"{dsp_work}/matches"
 dsp_info = {
     "top"            : "dsp_core_top",
 
@@ -97,5 +103,7 @@ dsp_info = {
 
     # match rtl to netlist (get target nets)
     "rtl_dir"        : f"{dsp_src}",
-    "matched_file"   : f"{dsp_work}/matched.json"
+    "raw_match_file" : f"{dsp_matches}/raw_matches.json",
+    "matched_file"   : f"{dsp_matches}/matches.json",
+
 }

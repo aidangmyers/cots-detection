@@ -6,7 +6,7 @@ read_verilog -sv ./designs/alu_core/rtl/alu_flag_gen.sv
 read_verilog -sv ./designs/alu_core/rtl/alu_logic_cmp.sv
 read_verilog -sv ./designs/alu_core/rtl/alu_shifter.sv
 hierarchy -top alu_core_top
-flatten
+flatten -separator _
 proc
 opt_clean
 synth
@@ -18,4 +18,5 @@ abc -liberty sky130/synth/sky130_fd_sc_hd__tt_025C_1v80.lib
 opt_clean -purge
 rename -enumerate -pattern w_% w:*
 rename -enumerate -pattern U_% c:*
+rename -unescape
 write_verilog -noattr ./work/alu/netlist.v

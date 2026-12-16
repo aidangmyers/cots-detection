@@ -88,11 +88,11 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   wire [47:0] c_pipe;
   wire [2:0] carryinsel_eff;
   wire [26:0] d_pipe;
-  wire [4:0] \gen_ctrl_reg.inmode_q ;
-  wire [6:0] \gen_ctrl_reg.opmode_q ;
-  wire \gen_ctrl_reg.sat_en_q ;
-  wire \gen_ctrl_reg.signed_mode_q ;
-  wire [1:0] \gen_ctrl_reg.simd_mode_q ;
+  wire [4:0] gen_ctrl_reg_inmode_q;
+  wire [6:0] gen_ctrl_reg_opmode_q;
+  wire gen_ctrl_reg_sat_en_q;
+  wire gen_ctrl_reg_signed_mode_q;
+  wire [1:0] gen_ctrl_reg_simd_mode_q;
   wire [47:0] m_ext;
   wire mult_sign_out;
   wire w_0;
@@ -14922,9 +14922,9 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_5013)
   );
   sky130_fd_sc_hd__a21oi_1 U_260 (
-    .A1(\gen_ctrl_reg.inmode_q [0]),
+    .A1(gen_ctrl_reg_inmode_q[0]),
     .A2(w_4689),
-    .B1(\gen_ctrl_reg.inmode_q [1]),
+    .B1(gen_ctrl_reg_inmode_q[1]),
     .Y(w_4521)
   );
   sky130_fd_sc_hd__xnor2_1 U_2600 (
@@ -14980,7 +14980,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_2198)
   );
   sky130_fd_sc_hd__o21ai_0 U_261 (
-    .A1(\gen_ctrl_reg.inmode_q [0]),
+    .A1(gen_ctrl_reg_inmode_q[0]),
     .A2(acout[24]),
     .B1(w_4521),
     .Y(w_4520)
@@ -15036,9 +15036,9 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .X(w_2188)
   );
   sky130_fd_sc_hd__a21oi_1 U_262 (
-    .A1(\gen_ctrl_reg.inmode_q [0]),
+    .A1(gen_ctrl_reg_inmode_q[0]),
     .A2(w_4691),
-    .B1(\gen_ctrl_reg.inmode_q [1]),
+    .B1(gen_ctrl_reg_inmode_q[1]),
     .Y(w_4519)
   );
   sky130_fd_sc_hd__maj3_1 U_2620 (
@@ -15097,7 +15097,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .X(w_2178)
   );
   sky130_fd_sc_hd__o21ai_0 U_263 (
-    .A1(\gen_ctrl_reg.inmode_q [0]),
+    .A1(gen_ctrl_reg_inmode_q[0]),
     .A2(acout[0]),
     .B1(w_4519),
     .Y(w_4518)
@@ -15158,7 +15158,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_264 (
     .A0(acout[1]),
     .A1(a1_out[1]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4517)
   );
   sky130_fd_sc_hd__xnor2_1 U_2640 (
@@ -15214,7 +15214,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_2158)
   );
   sky130_fd_sc_hd__nor2_1 U_265 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4517),
     .Y(w_4516)
   );
@@ -15328,7 +15328,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_267 (
     .A0(acout[2]),
     .A1(a1_out[2]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4514)
   );
   sky130_fd_sc_hd__xnor2_1 U_2670 (
@@ -15382,7 +15382,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_2128)
   );
   sky130_fd_sc_hd__nor2_1 U_268 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4514),
     .Y(w_4513)
   );
@@ -15504,7 +15504,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_270 (
     .A0(acout[3]),
     .A1(a1_out[3]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4511)
   );
   sky130_fd_sc_hd__nand2b_1 U_2700 (
@@ -15563,7 +15563,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_2098)
   );
   sky130_fd_sc_hd__nor2_1 U_271 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4511),
     .Y(w_4510)
   );
@@ -15680,7 +15680,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_273 (
     .A0(acout[4]),
     .A1(a1_out[4]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4508)
   );
   sky130_fd_sc_hd__xnor2_1 U_2730 (
@@ -15733,7 +15733,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .X(w_2068)
   );
   sky130_fd_sc_hd__nor2_1 U_274 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4508),
     .Y(w_4507)
   );
@@ -15850,7 +15850,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_276 (
     .A0(acout[5]),
     .A1(a1_out[5]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4505)
   );
   sky130_fd_sc_hd__clkinv_1 U_2760 (
@@ -15908,7 +15908,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_2038)
   );
   sky130_fd_sc_hd__nor2_1 U_277 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4505),
     .Y(w_4504)
   );
@@ -16027,9 +16027,9 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_2018)
   );
   sky130_fd_sc_hd__a21oi_1 U_279 (
-    .A1(\gen_ctrl_reg.inmode_q [0]),
+    .A1(gen_ctrl_reg_inmode_q[0]),
     .A2(w_4690),
-    .B1(\gen_ctrl_reg.inmode_q [1]),
+    .B1(gen_ctrl_reg_inmode_q[1]),
     .Y(w_4502)
   );
   sky130_fd_sc_hd__xor2_1 U_2790 (
@@ -16089,7 +16089,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_4674)
   );
   sky130_fd_sc_hd__o21ai_0 U_280 (
-    .A1(\gen_ctrl_reg.inmode_q [0]),
+    .A1(gen_ctrl_reg_inmode_q[0]),
     .A2(acout[6]),
     .B1(w_4502),
     .Y(w_4501)
@@ -16207,7 +16207,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_282 (
     .A0(acout[7]),
     .A1(a1_out[7]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4499)
   );
   sky130_fd_sc_hd__clkinv_1 U_2820 (
@@ -16262,7 +16262,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1978)
   );
   sky130_fd_sc_hd__nor2_1 U_283 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4499),
     .Y(w_4498)
   );
@@ -16381,7 +16381,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_285 (
     .A0(acout[8]),
     .A1(a1_out[8]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4496)
   );
   sky130_fd_sc_hd__o22a_1 U_2850 (
@@ -16438,7 +16438,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1948)
   );
   sky130_fd_sc_hd__nor2_1 U_286 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4496),
     .Y(w_4495)
   );
@@ -16559,7 +16559,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_288 (
     .A0(acout[9]),
     .A1(a1_out[9]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4493)
   );
   sky130_fd_sc_hd__xnor2_1 U_2880 (
@@ -16615,7 +16615,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1918)
   );
   sky130_fd_sc_hd__nor2_1 U_289 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4493),
     .Y(w_4492)
   );
@@ -16738,7 +16738,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_291 (
     .A0(acout[10]),
     .A1(a1_out[10]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4490)
   );
   sky130_fd_sc_hd__xor2_1 U_2910 (
@@ -16795,7 +16795,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .X(w_1888)
   );
   sky130_fd_sc_hd__nor2_1 U_292 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4490),
     .Y(w_4489)
   );
@@ -16910,7 +16910,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_294 (
     .A0(acout[11]),
     .A1(a1_out[11]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4487)
   );
   sky130_fd_sc_hd__maj3_1 U_2940 (
@@ -16967,7 +16967,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .X(w_1858)
   );
   sky130_fd_sc_hd__nor2_1 U_295 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4487),
     .Y(w_4486)
   );
@@ -17087,7 +17087,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_297 (
     .A0(acout[12]),
     .A1(a1_out[12]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4484)
   );
   sky130_fd_sc_hd__lpflow_isobufsrc_1 U_2970 (
@@ -17143,7 +17143,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .X(w_1828)
   );
   sky130_fd_sc_hd__nor2_1 U_298 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4484),
     .Y(w_4483)
   );
@@ -17204,7 +17204,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1818)
   );
   sky130_fd_sc_hd__o21ai_0 U_299 (
-    .A1(\gen_ctrl_reg.inmode_q [1]),
+    .A1(gen_ctrl_reg_inmode_q[1]),
     .A2(w_4484),
     .B1(w_4485),
     .Y(w_4482)
@@ -17274,7 +17274,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_300 (
     .A0(acout[13]),
     .A1(a1_out[13]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4481)
   );
   sky130_fd_sc_hd__nor2_1 U_3000 (
@@ -17329,7 +17329,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1798)
   );
   sky130_fd_sc_hd__nor2_1 U_301 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4481),
     .Y(w_4480)
   );
@@ -17444,7 +17444,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_303 (
     .A0(acout[14]),
     .A1(a1_out[14]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4478)
   );
   sky130_fd_sc_hd__nor3_1 U_3030 (
@@ -17501,7 +17501,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1768)
   );
   sky130_fd_sc_hd__nor2_1 U_304 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4478),
     .Y(w_4477)
   );
@@ -17621,7 +17621,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_306 (
     .A0(acout[15]),
     .A1(a1_out[15]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4475)
   );
   sky130_fd_sc_hd__xor2_1 U_3060 (
@@ -17675,7 +17675,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1738)
   );
   sky130_fd_sc_hd__nor2_1 U_307 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4475),
     .Y(w_4474)
   );
@@ -17789,7 +17789,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_309 (
     .A0(acout[16]),
     .A1(a1_out[16]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4472)
   );
   sky130_fd_sc_hd__nor2_1 U_3090 (
@@ -17854,7 +17854,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_4672)
   );
   sky130_fd_sc_hd__nor2_1 U_310 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4472),
     .Y(w_4471)
   );
@@ -17970,7 +17970,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_312 (
     .A0(acout[17]),
     .A1(a1_out[17]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4469)
   );
   sky130_fd_sc_hd__xor2_1 U_3120 (
@@ -18027,7 +18027,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1678)
   );
   sky130_fd_sc_hd__nor2_1 U_313 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4469),
     .Y(w_4468)
   );
@@ -18149,7 +18149,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_315 (
     .A0(acout[18]),
     .A1(a1_out[18]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4466)
   );
   sky130_fd_sc_hd__xor2_1 U_3150 (
@@ -18210,7 +18210,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1648)
   );
   sky130_fd_sc_hd__nor2_1 U_316 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4466),
     .Y(w_4465)
   );
@@ -18275,7 +18275,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .X(w_1638)
   );
   sky130_fd_sc_hd__o21ai_0 U_317 (
-    .A1(\gen_ctrl_reg.inmode_q [1]),
+    .A1(gen_ctrl_reg_inmode_q[1]),
     .A2(w_4466),
     .B1(w_4467),
     .Y(w_4464)
@@ -18343,7 +18343,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_318 (
     .A0(acout[19]),
     .A1(a1_out[19]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4463)
   );
   sky130_fd_sc_hd__nand2_1 U_3180 (
@@ -18403,7 +18403,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1618)
   );
   sky130_fd_sc_hd__nor2_1 U_319 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4463),
     .Y(w_4462)
   );
@@ -18532,12 +18532,12 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_321 (
     .A0(acout[20]),
     .A1(a1_out[20]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4460)
   );
   sky130_fd_sc_hd__nand3_1 U_3210 (
     .A(ad_out[26]),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .C(w_4237),
     .Y(w_1597)
   );
@@ -18589,7 +18589,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1588)
   );
   sky130_fd_sc_hd__nor2_1 U_322 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4460),
     .Y(w_4459)
   );
@@ -18704,7 +18704,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_324 (
     .A0(acout[21]),
     .A1(a1_out[21]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4457)
   );
   sky130_fd_sc_hd__a21oi_1 U_3240 (
@@ -18764,7 +18764,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1561)
   );
   sky130_fd_sc_hd__nor2_1 U_325 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4457),
     .Y(w_4456)
   );
@@ -18891,7 +18891,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_327 (
     .A0(acout[22]),
     .A1(a1_out[22]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4454)
   );
   sky130_fd_sc_hd__lpflow_isobufsrc_1 U_3270 (
@@ -18950,7 +18950,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1540)
   );
   sky130_fd_sc_hd__nor2_1 U_328 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4454),
     .Y(w_4453)
   );
@@ -19077,7 +19077,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2i_1 U_330 (
     .A0(acout[23]),
     .A1(a1_out[23]),
-    .S(\gen_ctrl_reg.inmode_q [0]),
+    .S(gen_ctrl_reg_inmode_q[0]),
     .Y(w_4451)
   );
   sky130_fd_sc_hd__o21ai_0 U_3300 (
@@ -19137,7 +19137,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1519)
   );
   sky130_fd_sc_hd__nor2_1 U_331 (
-    .A(\gen_ctrl_reg.inmode_q [1]),
+    .A(gen_ctrl_reg_inmode_q[1]),
     .B(w_4451),
     .Y(w_4450)
   );
@@ -19260,7 +19260,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_4881)
   );
   sky130_fd_sc_hd__nor2_1 U_333 (
-    .A(\gen_ctrl_reg.inmode_q [3]),
+    .A(gen_ctrl_reg_inmode_q[3]),
     .B(w_4518),
     .Y(w_4448)
   );
@@ -19321,7 +19321,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1498)
   );
   sky130_fd_sc_hd__nor2_1 U_334 (
-    .A(\gen_ctrl_reg.inmode_q [3]),
+    .A(gen_ctrl_reg_inmode_q[3]),
     .B(w_4515),
     .Y(w_4447)
   );
@@ -19384,7 +19384,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__a21oi_1 U_335 (
     .A1(w_4515),
     .A2(w_4512),
-    .B1(\gen_ctrl_reg.inmode_q [3]),
+    .B1(gen_ctrl_reg_inmode_q[3]),
     .Y(w_4446)
   );
   sky130_fd_sc_hd__o21ai_0 U_3350 (
@@ -19444,7 +19444,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1484)
   );
   sky130_fd_sc_hd__nor2_1 U_336 (
-    .A(\gen_ctrl_reg.inmode_q [3]),
+    .A(gen_ctrl_reg_inmode_q[3]),
     .B(w_4509),
     .Y(w_4445)
   );
@@ -19508,7 +19508,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__a21oi_1 U_337 (
     .A1(w_4509),
     .A2(w_4506),
-    .B1(\gen_ctrl_reg.inmode_q [3]),
+    .B1(gen_ctrl_reg_inmode_q[3]),
     .Y(w_4444)
   );
   sky130_fd_sc_hd__xor2_1 U_3370 (
@@ -19568,7 +19568,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_4866)
   );
   sky130_fd_sc_hd__nor2_1 U_338 (
-    .A(\gen_ctrl_reg.inmode_q [3]),
+    .A(gen_ctrl_reg_inmode_q[3]),
     .B(w_4503),
     .Y(w_4443)
   );
@@ -19610,7 +19610,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nor2_1 U_3386 (
     .A(ce_ctrl),
-    .B(\gen_ctrl_reg.simd_mode_q [0]),
+    .B(gen_ctrl_reg_simd_mode_q[0]),
     .Y(w_1465)
   );
   sky130_fd_sc_hd__o21ai_0 U_3387 (
@@ -19632,7 +19632,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__a21oi_1 U_339 (
     .A1(w_4503),
     .A2(w_4501),
-    .B1(\gen_ctrl_reg.inmode_q [3]),
+    .B1(gen_ctrl_reg_inmode_q[3]),
     .Y(w_4442)
   );
   sky130_fd_sc_hd__o21ai_0 U_3390 (
@@ -19695,7 +19695,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_4670)
   );
   sky130_fd_sc_hd__nor2_1 U_340 (
-    .A(\gen_ctrl_reg.inmode_q [3]),
+    .A(gen_ctrl_reg_inmode_q[3]),
     .B(w_4497),
     .Y(w_4441)
   );
@@ -19722,15 +19722,15 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .X(w_1452)
   );
   sky130_fd_sc_hd__and3b_1 U_3404 (
-    .A_N(\gen_ctrl_reg.opmode_q [5]),
-    .B(\gen_ctrl_reg.opmode_q [4]),
-    .C(\gen_ctrl_reg.opmode_q [6]),
+    .A_N(gen_ctrl_reg_opmode_q[5]),
+    .B(gen_ctrl_reg_opmode_q[4]),
+    .C(gen_ctrl_reg_opmode_q[6]),
     .X(w_1451)
   );
   sky130_fd_sc_hd__nor3b_1 U_3405 (
-    .A(\gen_ctrl_reg.opmode_q [4]),
-    .B(\gen_ctrl_reg.opmode_q [5]),
-    .C_N(\gen_ctrl_reg.opmode_q [6]),
+    .A(gen_ctrl_reg_opmode_q[4]),
+    .B(gen_ctrl_reg_opmode_q[5]),
+    .C_N(gen_ctrl_reg_opmode_q[6]),
     .Y(w_1450)
   );
   sky130_fd_sc_hd__a22o_1 U_3406 (
@@ -19741,32 +19741,32 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .X(w_1449)
   );
   sky130_fd_sc_hd__nand2_1 U_3407 (
-    .A(\gen_ctrl_reg.signed_mode_q ),
+    .A(gen_ctrl_reg_signed_mode_q),
     .B(w_1449),
     .Y(w_1448)
   );
   sky130_fd_sc_hd__nor3b_1 U_3408 (
-    .A(\gen_ctrl_reg.opmode_q [6]),
-    .B(\gen_ctrl_reg.opmode_q [4]),
-    .C_N(\gen_ctrl_reg.opmode_q [5]),
+    .A(gen_ctrl_reg_opmode_q[6]),
+    .B(gen_ctrl_reg_opmode_q[4]),
+    .C_N(gen_ctrl_reg_opmode_q[5]),
     .Y(w_1447)
   );
   sky130_fd_sc_hd__and3b_1 U_3409 (
-    .A_N(\gen_ctrl_reg.opmode_q [6]),
-    .B(\gen_ctrl_reg.opmode_q [4]),
-    .C(\gen_ctrl_reg.opmode_q [5]),
+    .A_N(gen_ctrl_reg_opmode_q[6]),
+    .B(gen_ctrl_reg_opmode_q[4]),
+    .C(gen_ctrl_reg_opmode_q[5]),
     .X(w_1446)
   );
   sky130_fd_sc_hd__a21oi_1 U_341 (
     .A1(w_4497),
     .A2(w_4494),
-    .B1(\gen_ctrl_reg.inmode_q [3]),
+    .B1(gen_ctrl_reg_inmode_q[3]),
     .Y(w_4440)
   );
   sky130_fd_sc_hd__nor3b_1 U_3410 (
-    .A(\gen_ctrl_reg.opmode_q [6]),
-    .B(\gen_ctrl_reg.opmode_q [5]),
-    .C_N(\gen_ctrl_reg.opmode_q [4]),
+    .A(gen_ctrl_reg_opmode_q[6]),
+    .B(gen_ctrl_reg_opmode_q[5]),
+    .C_N(gen_ctrl_reg_opmode_q[4]),
     .Y(w_1445)
   );
   sky130_fd_sc_hd__a222oi_1 U_3411 (
@@ -19800,8 +19800,8 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1440)
   );
   sky130_fd_sc_hd__lpflow_isobufsrc_1 U_3416 (
-    .A(\gen_ctrl_reg.opmode_q [1]),
-    .SLEEP(\gen_ctrl_reg.opmode_q [0]),
+    .A(gen_ctrl_reg_opmode_q[1]),
+    .SLEEP(gen_ctrl_reg_opmode_q[0]),
     .X(w_1439)
   );
   sky130_fd_sc_hd__nand2_1 U_3417 (
@@ -19810,17 +19810,17 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1438)
   );
   sky130_fd_sc_hd__and2_0 U_3418 (
-    .A(\gen_ctrl_reg.opmode_q [0]),
-    .B(\gen_ctrl_reg.opmode_q [1]),
+    .A(gen_ctrl_reg_opmode_q[0]),
+    .B(gen_ctrl_reg_opmode_q[1]),
     .X(w_1437)
   );
   sky130_fd_sc_hd__lpflow_isobufsrc_1 U_3419 (
-    .A(\gen_ctrl_reg.opmode_q [0]),
-    .SLEEP(\gen_ctrl_reg.opmode_q [1]),
+    .A(gen_ctrl_reg_opmode_q[0]),
+    .SLEEP(gen_ctrl_reg_opmode_q[1]),
     .X(w_1436)
   );
   sky130_fd_sc_hd__nor2_1 U_342 (
-    .A(\gen_ctrl_reg.inmode_q [3]),
+    .A(gen_ctrl_reg_inmode_q[3]),
     .B(w_4491),
     .Y(w_4439)
   );
@@ -19886,7 +19886,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__a21oi_1 U_343 (
     .A1(w_4491),
     .A2(w_4488),
-    .B1(\gen_ctrl_reg.inmode_q [3]),
+    .B1(gen_ctrl_reg_inmode_q[3]),
     .Y(w_4438)
   );
   sky130_fd_sc_hd__xnor2_1 U_3430 (
@@ -19945,7 +19945,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1416)
   );
   sky130_fd_sc_hd__nor2_1 U_344 (
-    .A(\gen_ctrl_reg.inmode_q [3]),
+    .A(gen_ctrl_reg_inmode_q[3]),
     .B(w_4485),
     .Y(w_4437)
   );
@@ -20010,7 +20010,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1406)
   );
   sky130_fd_sc_hd__nor2b_1 U_345 (
-    .A(\gen_ctrl_reg.inmode_q [3]),
+    .A(gen_ctrl_reg_inmode_q[3]),
     .B_N(w_4482),
     .Y(w_4436)
   );
@@ -20073,7 +20073,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1396)
   );
   sky130_fd_sc_hd__nor2_1 U_346 (
-    .A(\gen_ctrl_reg.inmode_q [3]),
+    .A(gen_ctrl_reg_inmode_q[3]),
     .B(w_4479),
     .Y(w_4435)
   );
@@ -20138,7 +20138,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__a21oi_1 U_347 (
     .A1(w_4479),
     .A2(w_4476),
-    .B1(\gen_ctrl_reg.inmode_q [3]),
+    .B1(gen_ctrl_reg_inmode_q[3]),
     .Y(w_4434)
   );
   sky130_fd_sc_hd__a22oi_1 U_3470 (
@@ -20201,7 +20201,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .X(w_1376)
   );
   sky130_fd_sc_hd__nor2_1 U_348 (
-    .A(\gen_ctrl_reg.inmode_q [3]),
+    .A(gen_ctrl_reg_inmode_q[3]),
     .B(w_4473),
     .Y(w_4433)
   );
@@ -20267,7 +20267,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__a21oi_1 U_349 (
     .A1(w_4473),
     .A2(w_4470),
-    .B1(\gen_ctrl_reg.inmode_q [3]),
+    .B1(gen_ctrl_reg_inmode_q[3]),
     .Y(w_4432)
   );
   sky130_fd_sc_hd__xor2_1 U_3490 (
@@ -20334,7 +20334,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_5010)
   );
   sky130_fd_sc_hd__nor2_1 U_350 (
-    .A(\gen_ctrl_reg.inmode_q [3]),
+    .A(gen_ctrl_reg_inmode_q[3]),
     .B(w_4467),
     .Y(w_4431)
   );
@@ -20401,7 +20401,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .X(w_1346)
   );
   sky130_fd_sc_hd__nor2b_1 U_351 (
-    .A(\gen_ctrl_reg.inmode_q [3]),
+    .A(gen_ctrl_reg_inmode_q[3]),
     .B_N(w_4464),
     .Y(w_4430)
   );
@@ -20469,7 +20469,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1336)
   );
   sky130_fd_sc_hd__nor2_1 U_352 (
-    .A(\gen_ctrl_reg.inmode_q [3]),
+    .A(gen_ctrl_reg_inmode_q[3]),
     .B(w_4461),
     .Y(w_4429)
   );
@@ -20527,7 +20527,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__a21oi_1 U_353 (
     .A1(w_4461),
     .A2(w_4458),
-    .B1(\gen_ctrl_reg.inmode_q [3]),
+    .B1(gen_ctrl_reg_inmode_q[3]),
     .Y(w_4428)
   );
   sky130_fd_sc_hd__xnor2_1 U_3530 (
@@ -20536,13 +20536,13 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1325)
   );
   sky130_fd_sc_hd__nand2b_1 U_3531 (
-    .A_N(\gen_ctrl_reg.opmode_q [3]),
-    .B(\gen_ctrl_reg.opmode_q [2]),
+    .A_N(gen_ctrl_reg_opmode_q[3]),
+    .B(gen_ctrl_reg_opmode_q[2]),
     .Y(w_1324)
   );
   sky130_fd_sc_hd__xor2_1 U_3532 (
-    .A(\gen_ctrl_reg.opmode_q [2]),
-    .B(\gen_ctrl_reg.opmode_q [3]),
+    .A(gen_ctrl_reg_opmode_q[2]),
+    .B(gen_ctrl_reg_opmode_q[3]),
     .X(w_1323)
   );
   sky130_fd_sc_hd__o21ai_0 U_3533 (
@@ -20583,7 +20583,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1316)
   );
   sky130_fd_sc_hd__nor2_1 U_354 (
-    .A(\gen_ctrl_reg.inmode_q [3]),
+    .A(gen_ctrl_reg_inmode_q[3]),
     .B(w_4455),
     .Y(w_4427)
   );
@@ -20640,7 +20640,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__a21oi_1 U_355 (
     .A1(w_4455),
     .A2(w_4452),
-    .B1(\gen_ctrl_reg.inmode_q [3]),
+    .B1(gen_ctrl_reg_inmode_q[3]),
     .Y(w_4426)
   );
   sky130_fd_sc_hd__nand2_1 U_3550 (
@@ -20694,7 +20694,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1296)
   );
   sky130_fd_sc_hd__nor2_1 U_356 (
-    .A(\gen_ctrl_reg.inmode_q [3]),
+    .A(gen_ctrl_reg_inmode_q[3]),
     .B(w_4449),
     .Y(w_4425)
   );
@@ -20806,7 +20806,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_358 (
     .A(d_pipe[24]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .C(w_4424),
     .Y(w_4423)
   );
@@ -20861,7 +20861,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a21o_1 U_359 (
     .A1(d_pipe[24]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .B1(w_4424),
     .X(w_4422)
   );
@@ -20901,13 +20901,13 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_1259)
   );
   sky130_fd_sc_hd__lpflow_isobufsrc_1 U_3597 (
-    .A(\gen_ctrl_reg.simd_mode_q [1]),
-    .SLEEP(\gen_ctrl_reg.simd_mode_q [0]),
+    .A(gen_ctrl_reg_simd_mode_q[1]),
+    .SLEEP(gen_ctrl_reg_simd_mode_q[0]),
     .X(w_1258)
   );
   sky130_fd_sc_hd__xnor2_1 U_3598 (
-    .A(\gen_ctrl_reg.simd_mode_q [1]),
-    .B(\gen_ctrl_reg.simd_mode_q [0]),
+    .A(gen_ctrl_reg_simd_mode_q[1]),
+    .B(gen_ctrl_reg_simd_mode_q[0]),
     .Y(w_1257)
   );
   sky130_fd_sc_hd__a22oi_1 U_3599 (
@@ -21048,7 +21048,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a21oi_1 U_362 (
     .A1(d_pipe[23]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .B1(w_4420),
     .Y(w_4419)
   );
@@ -21112,7 +21112,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_363 (
     .A(d_pipe[23]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .C(w_4420),
     .Y(w_4418)
   );
@@ -21307,7 +21307,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_366 (
     .A(d_pipe[22]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .C(w_4416),
     .Y(w_4415)
   );
@@ -21371,7 +21371,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a21oi_1 U_367 (
     .A1(d_pipe[22]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .B1(w_4416),
     .Y(w_4414)
   );
@@ -21497,7 +21497,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_369 (
     .A(d_pipe[21]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4412)
   );
   sky130_fd_sc_hd__nand2_1 U_3690 (
@@ -21694,7 +21694,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_372 (
     .A(d_pipe[20]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4409)
   );
   sky130_fd_sc_hd__xnor2_1 U_3720 (
@@ -21862,7 +21862,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_375 (
     .A(d_pipe[19]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4406)
   );
   sky130_fd_sc_hd__xnor2_1 U_3750 (
@@ -22089,7 +22089,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_379 (
     .A(d_pipe[18]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .C(w_4403),
     .Y(w_4402)
   );
@@ -22158,7 +22158,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a21o_1 U_380 (
     .A1(d_pipe[18]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .B1(w_4403),
     .X(w_4401)
   );
@@ -22286,7 +22286,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_382 (
     .A(d_pipe[17]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4399)
   );
   sky130_fd_sc_hd__xor2_1 U_3820 (
@@ -22481,7 +22481,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_385 (
     .A(d_pipe[16]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4396)
   );
   sky130_fd_sc_hd__xnor2_1 U_3850 (
@@ -22654,8 +22654,8 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_979)
   );
   sky130_fd_sc_hd__and3_1 U_3877 (
-    .A(\gen_ctrl_reg.opmode_q [0]),
-    .B(\gen_ctrl_reg.opmode_q [1]),
+    .A(gen_ctrl_reg_opmode_q[0]),
+    .B(gen_ctrl_reg_opmode_q[1]),
     .C(bcout[1]),
     .X(w_978)
   );
@@ -22724,8 +22724,8 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_969)
   );
   sky130_fd_sc_hd__and3_1 U_3887 (
-    .A(\gen_ctrl_reg.opmode_q [0]),
-    .B(\gen_ctrl_reg.opmode_q [1]),
+    .A(gen_ctrl_reg_opmode_q[0]),
+    .B(gen_ctrl_reg_opmode_q[1]),
     .C(bcout[0]),
     .X(w_968)
   );
@@ -22744,7 +22744,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_389 (
     .A(d_pipe[15]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .C(w_4393),
     .Y(w_4392)
   );
@@ -22813,7 +22813,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a21o_1 U_390 (
     .A1(d_pipe[15]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .B1(w_4393),
     .X(w_4391)
   );
@@ -22937,7 +22937,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_392 (
     .A(d_pipe[14]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4389)
   );
   sky130_fd_sc_hd__nor2_1 U_3920 (
@@ -23105,7 +23105,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_395 (
     .A(d_pipe[13]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4386)
   );
   sky130_fd_sc_hd__xnor2_1 U_3950 (
@@ -23338,7 +23338,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_399 (
     .A(d_pipe[12]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .C(w_4383),
     .Y(w_4382)
   );
@@ -23410,7 +23410,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a21o_1 U_400 (
     .A1(d_pipe[12]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .B1(w_4383),
     .X(w_4381)
   );
@@ -23531,7 +23531,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_402 (
     .A(d_pipe[11]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4379)
   );
   sky130_fd_sc_hd__o21a_1 U_4020 (
@@ -23713,7 +23713,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_405 (
     .A(d_pipe[10]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4376)
   );
   sky130_fd_sc_hd__mux2i_1 U_4050 (
@@ -23955,12 +23955,12 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nor2_1 U_4089 (
     .A(ce_ctrl),
-    .B(\gen_ctrl_reg.opmode_q [5]),
+    .B(gen_ctrl_reg_opmode_q[5]),
     .Y(w_769)
   );
   sky130_fd_sc_hd__nand3_1 U_409 (
     .A(d_pipe[9]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .C(w_4373),
     .Y(w_4372)
   );
@@ -23977,7 +23977,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nor2_1 U_4092 (
     .A(ce_ctrl),
-    .B(\gen_ctrl_reg.opmode_q [4]),
+    .B(gen_ctrl_reg_opmode_q[4]),
     .Y(w_767)
   );
   sky130_fd_sc_hd__o21ai_0 U_4093 (
@@ -23993,7 +23993,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nor2_1 U_4095 (
     .A(ce_ctrl),
-    .B(\gen_ctrl_reg.opmode_q [3]),
+    .B(gen_ctrl_reg_opmode_q[3]),
     .Y(w_765)
   );
   sky130_fd_sc_hd__o21ai_0 U_4096 (
@@ -24009,7 +24009,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nor2_1 U_4098 (
     .A(ce_ctrl),
-    .B(\gen_ctrl_reg.opmode_q [2]),
+    .B(gen_ctrl_reg_opmode_q[2]),
     .Y(w_763)
   );
   sky130_fd_sc_hd__o21ai_0 U_4099 (
@@ -24025,7 +24025,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a21o_1 U_410 (
     .A1(d_pipe[9]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .B1(w_4373),
     .X(w_4371)
   );
@@ -24036,7 +24036,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nor2_1 U_4101 (
     .A(ce_ctrl),
-    .B(\gen_ctrl_reg.opmode_q [1]),
+    .B(gen_ctrl_reg_opmode_q[1]),
     .Y(w_761)
   );
   sky130_fd_sc_hd__o21ai_0 U_4102 (
@@ -24052,7 +24052,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nor2_1 U_4104 (
     .A(ce_ctrl),
-    .B(\gen_ctrl_reg.opmode_q [0]),
+    .B(gen_ctrl_reg_opmode_q[0]),
     .Y(w_759)
   );
   sky130_fd_sc_hd__o21ai_0 U_4105 (
@@ -24068,7 +24068,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nor2_1 U_4107 (
     .A(ce_ctrl),
-    .B(\gen_ctrl_reg.inmode_q [3]),
+    .B(gen_ctrl_reg_inmode_q[3]),
     .Y(w_757)
   );
   sky130_fd_sc_hd__o21ai_0 U_4108 (
@@ -24089,7 +24089,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nor2_1 U_4110 (
     .A(ce_ctrl),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_755)
   );
   sky130_fd_sc_hd__o21ai_0 U_4111 (
@@ -24105,7 +24105,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nor2_1 U_4113 (
     .A(ce_ctrl),
-    .B(\gen_ctrl_reg.inmode_q [1]),
+    .B(gen_ctrl_reg_inmode_q[1]),
     .Y(w_753)
   );
   sky130_fd_sc_hd__o21ai_0 U_4114 (
@@ -24121,7 +24121,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nor2_1 U_4116 (
     .A(ce_ctrl),
-    .B(\gen_ctrl_reg.inmode_q [0]),
+    .B(gen_ctrl_reg_inmode_q[0]),
     .Y(w_751)
   );
   sky130_fd_sc_hd__o21ai_0 U_4117 (
@@ -24142,7 +24142,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_412 (
     .A(d_pipe[8]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4369)
   );
   sky130_fd_sc_hd__o21ai_0 U_4120 (
@@ -24317,7 +24317,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_415 (
     .A(d_pipe[7]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4366)
   );
   sky130_fd_sc_hd__o21ai_0 U_4150 (
@@ -24492,7 +24492,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_418 (
     .A(d_pipe[6]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4363)
   );
   sky130_fd_sc_hd__o21ai_0 U_4180 (
@@ -24672,7 +24672,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_421 (
     .A(d_pipe[5]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4360)
   );
   sky130_fd_sc_hd__o21ai_0 U_4210 (
@@ -24847,7 +24847,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_424 (
     .A(d_pipe[4]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4357)
   );
   sky130_fd_sc_hd__o21ai_0 U_4240 (
@@ -25022,7 +25022,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_427 (
     .A(d_pipe[3]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4354)
   );
   sky130_fd_sc_hd__o21ai_0 U_4270 (
@@ -25160,7 +25160,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nor2_1 U_4293 (
     .A(ce_ctrl),
-    .B(\gen_ctrl_reg.inmode_q [4]),
+    .B(gen_ctrl_reg_inmode_q[4]),
     .Y(w_633)
   );
   sky130_fd_sc_hd__o21ai_0 U_4294 (
@@ -25192,7 +25192,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nor2_1 U_4299 (
     .A(ce_ctrl),
-    .B(\gen_ctrl_reg.opmode_q [6]),
+    .B(gen_ctrl_reg_opmode_q[6]),
     .Y(w_629)
   );
   sky130_fd_sc_hd__o21ai_0 U_43 (
@@ -25203,7 +25203,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_430 (
     .A(ab_concat[47]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4351)
   );
   sky130_fd_sc_hd__o21ai_0 U_4300 (
@@ -25238,7 +25238,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__and3_1 U_4305 (
     .A(m_ext[44]),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .C(w_1436),
     .X(w_624)
   );
@@ -25401,7 +25401,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_433 (
     .A(ab_concat[46]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4348)
   );
   sky130_fd_sc_hd__nand2_1 U_4330 (
@@ -25524,7 +25524,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a21oi_1 U_435 (
     .A1(ab_concat[45]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .B1(w_4518),
     .Y(w_4346)
   );
@@ -25717,7 +25717,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_438 (
     .A1(ab_concat[46]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4347),
     .B1(w_4344),
     .Y(w_4343)
@@ -25853,7 +25853,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_440 (
     .A1(ab_concat[47]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4350),
     .B1(w_4342),
     .Y(w_4341)
@@ -25966,7 +25966,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_442 (
     .A1(d_pipe[3]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4353),
     .B1(w_4340),
     .Y(w_4339)
@@ -26078,7 +26078,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_444 (
     .A1(d_pipe[4]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4356),
     .B1(w_4338),
     .Y(w_4337)
@@ -26191,7 +26191,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_446 (
     .A1(d_pipe[5]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4359),
     .B1(w_4336),
     .Y(w_4335)
@@ -26304,7 +26304,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_448 (
     .A1(d_pipe[6]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4362),
     .B1(w_4334),
     .Y(w_4333)
@@ -26433,7 +26433,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_450 (
     .A1(d_pipe[7]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4365),
     .B1(w_4332),
     .Y(w_4331)
@@ -26446,7 +26446,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_429)
   );
   sky130_fd_sc_hd__nand2b_1 U_4501 (
-    .A_N(\gen_ctrl_reg.signed_mode_q ),
+    .A_N(gen_ctrl_reg_signed_mode_q),
     .B(w_429),
     .Y(w_428)
   );
@@ -26556,7 +26556,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_452 (
     .A1(d_pipe[8]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4368),
     .B1(w_4330),
     .Y(w_4329)
@@ -26753,7 +26753,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_455 (
     .A1(d_pipe[10]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4375),
     .B1(w_4327),
     .Y(w_4326)
@@ -26881,7 +26881,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_457 (
     .A1(d_pipe[11]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4378),
     .B1(w_4325),
     .Y(w_4324)
@@ -27084,7 +27084,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_460 (
     .A1(d_pipe[13]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4385),
     .B1(w_4322),
     .Y(w_4321)
@@ -27213,7 +27213,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_462 (
     .A1(d_pipe[14]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4388),
     .B1(w_4320),
     .Y(w_4319)
@@ -27412,7 +27412,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_465 (
     .A1(d_pipe[16]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4395),
     .B1(w_4317),
     .Y(w_4316)
@@ -27486,18 +27486,18 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .A1(w_400),
     .A2(w_271),
     .A3(w_270),
-    .B1(\gen_ctrl_reg.signed_mode_q ),
+    .B1(gen_ctrl_reg_signed_mode_q),
     .Y(w_269)
   );
   sky130_fd_sc_hd__nor3_1 U_4661 (
-    .A(\gen_ctrl_reg.simd_mode_q [1]),
-    .B(\gen_ctrl_reg.simd_mode_q [0]),
+    .A(gen_ctrl_reg_simd_mode_q[1]),
+    .B(gen_ctrl_reg_simd_mode_q[0]),
     .C(w_778),
     .Y(w_268)
   );
   sky130_fd_sc_hd__or3_1 U_4662 (
-    .A(\gen_ctrl_reg.simd_mode_q [1]),
-    .B(\gen_ctrl_reg.simd_mode_q [0]),
+    .A(gen_ctrl_reg_simd_mode_q[1]),
+    .B(gen_ctrl_reg_simd_mode_q[0]),
     .C(w_778),
     .X(w_267)
   );
@@ -27542,7 +27542,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_467 (
     .A1(d_pipe[17]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4398),
     .B1(w_4315),
     .Y(w_4314)
@@ -27725,7 +27725,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_470 (
     .A1(d_pipe[19]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4405),
     .B1(w_4312),
     .Y(w_4311)
@@ -27823,7 +27823,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_231)
   );
   sky130_fd_sc_hd__nor2_1 U_4716 (
-    .A(\gen_ctrl_reg.signed_mode_q ),
+    .A(gen_ctrl_reg_signed_mode_q),
     .B(w_408),
     .Y(w_230)
   );
@@ -27835,7 +27835,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_229)
   );
   sky130_fd_sc_hd__lpflow_isobufsrc_1 U_4718 (
-    .A(\gen_ctrl_reg.signed_mode_q ),
+    .A(gen_ctrl_reg_signed_mode_q),
     .SLEEP(w_626),
     .X(w_228)
   );
@@ -27849,7 +27849,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_472 (
     .A1(d_pipe[20]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4408),
     .B1(w_4310),
     .Y(w_4309)
@@ -27868,12 +27868,12 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_225)
   );
   sky130_fd_sc_hd__nand2_1 U_4722 (
-    .A(\gen_ctrl_reg.sat_en_q ),
+    .A(gen_ctrl_reg_sat_en_q),
     .B(w_226),
     .Y(w_224)
   );
   sky130_fd_sc_hd__nand4_1 U_4723 (
-    .A(\gen_ctrl_reg.sat_en_q ),
+    .A(gen_ctrl_reg_sat_en_q),
     .B(w_428),
     .C(w_269),
     .D(w_268),
@@ -27980,7 +27980,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_474 (
     .A1(d_pipe[21]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4411),
     .B1(w_4308),
     .Y(w_4307)
@@ -28301,7 +28301,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand2_1 U_479 (
     .A(d_pipe[25]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_4302)
   );
   sky130_fd_sc_hd__a21oi_1 U_4790 (
@@ -28373,9 +28373,9 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_4661)
   );
   sky130_fd_sc_hd__a21oi_1 U_480 (
-    .A1(\gen_ctrl_reg.inmode_q [0]),
+    .A1(gen_ctrl_reg_inmode_q[0]),
     .A2(w_4688),
-    .B1(\gen_ctrl_reg.inmode_q [1]),
+    .B1(gen_ctrl_reg_inmode_q[1]),
     .Y(w_4301)
   );
   sky130_fd_sc_hd__xor2_1 U_4800 (
@@ -28438,7 +28438,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_143)
   );
   sky130_fd_sc_hd__o21ai_0 U_481 (
-    .A1(\gen_ctrl_reg.inmode_q [0]),
+    .A1(gen_ctrl_reg_inmode_q[0]),
     .A2(acout[25]),
     .B1(w_4301),
     .Y(w_4300)
@@ -28502,7 +28502,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_4762)
   );
   sky130_fd_sc_hd__nor2_1 U_482 (
-    .A(\gen_ctrl_reg.inmode_q [3]),
+    .A(gen_ctrl_reg_inmode_q[3]),
     .B(w_4520),
     .Y(w_4299)
   );
@@ -29215,7 +29215,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_493 (
     .A1(d_pipe[22]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4416),
     .B1(w_4306),
     .Y(w_4290)
@@ -31471,7 +31471,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_5246)
   );
   sky130_fd_sc_hd__and3_1 U_5279 (
-    .A(\gen_ctrl_reg.signed_mode_q ),
+    .A(gen_ctrl_reg_signed_mode_q),
     .B(w_269),
     .C(w_268),
     .X(w_5245)
@@ -31490,7 +31490,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .X(w_5244)
   );
   sky130_fd_sc_hd__a21oi_1 U_5281 (
-    .A1(\gen_ctrl_reg.signed_mode_q ),
+    .A1(gen_ctrl_reg_signed_mode_q),
     .A2(w_226),
     .B1(w_4699),
     .Y(w_5243)
@@ -32632,7 +32632,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nor2_1 U_5451 (
     .A(ce_ctrl),
-    .B(\gen_ctrl_reg.simd_mode_q [1]),
+    .B(gen_ctrl_reg_simd_mode_q[1]),
     .Y(w_5082)
   );
   sky130_fd_sc_hd__o21ai_0 U_5452 (
@@ -32704,7 +32704,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nor2_1 U_5462 (
     .A(ce_ctrl),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .Y(w_5076)
   );
   sky130_fd_sc_hd__o21ai_0 U_5463 (
@@ -32906,26 +32906,26 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__a31oi_1 U_5495 (
     .A1(d_pipe[25]),
-    .A2(\gen_ctrl_reg.inmode_q [2]),
+    .A2(gen_ctrl_reg_inmode_q[2]),
     .A3(w_4297),
     .B1(w_4294),
     .Y(w_5046)
   );
   sky130_fd_sc_hd__a21oi_1 U_5496 (
     .A1(w_4697),
-    .A2(\gen_ctrl_reg.inmode_q [0]),
-    .B1(\gen_ctrl_reg.inmode_q [1]),
+    .A2(gen_ctrl_reg_inmode_q[0]),
+    .B1(gen_ctrl_reg_inmode_q[1]),
     .Y(w_5045)
   );
   sky130_fd_sc_hd__o21ai_0 U_5497 (
     .A1(acout[26]),
-    .A2(\gen_ctrl_reg.inmode_q [0]),
+    .A2(gen_ctrl_reg_inmode_q[0]),
     .B1(w_5045),
     .Y(w_5044)
   );
   sky130_fd_sc_hd__nand2_1 U_5498 (
     .A(d_pipe[26]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .Y(w_5043)
   );
   sky130_fd_sc_hd__xnor2_1 U_5499 (
@@ -32946,7 +32946,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Y(w_4913)
   );
   sky130_fd_sc_hd__o21ai_0 U_5500 (
-    .A1(\gen_ctrl_reg.inmode_q [3]),
+    .A1(gen_ctrl_reg_inmode_q[3]),
     .A2(w_4300),
     .B1(w_4298),
     .Y(w_5041)
@@ -33270,7 +33270,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__dfxtp_1 U_5555 (
     .CLK(clk),
     .D(w_4716),
-    .Q(\gen_ctrl_reg.signed_mode_q )
+    .Q(gen_ctrl_reg_signed_mode_q)
   );
   sky130_fd_sc_hd__dfxtp_1 U_5556 (
     .CLK(clk),
@@ -33543,7 +33543,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__dfxtp_1 U_5603 (
     .CLK(clk),
     .D(w_4709),
-    .Q(\gen_ctrl_reg.sat_en_q )
+    .Q(gen_ctrl_reg_sat_en_q)
   );
   sky130_fd_sc_hd__dfxtp_1 U_5604 (
     .CLK(clk),
@@ -33689,7 +33689,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_563 (
     .A(ab_concat[45]),
-    .B(\gen_ctrl_reg.inmode_q [2]),
+    .B(gen_ctrl_reg_inmode_q[2]),
     .C(w_4518),
     .Y(w_4243)
   );
@@ -33776,7 +33776,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__dfxtp_1 U_5645 (
     .CLK(clk),
     .D(w_4847),
-    .Q(\gen_ctrl_reg.inmode_q [0])
+    .Q(gen_ctrl_reg_inmode_q[0])
   );
   sky130_fd_sc_hd__dfxtp_1 U_5646 (
     .CLK(clk),
@@ -33796,7 +33796,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__dfxtp_1 U_5649 (
     .CLK(clk),
     .D(w_4848),
-    .Q(\gen_ctrl_reg.inmode_q [1])
+    .Q(gen_ctrl_reg_inmode_q[1])
   );
   sky130_fd_sc_hd__o21ai_0 U_565 (
     .A1(ce_ad),
@@ -33822,7 +33822,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__dfxtp_1 U_5653 (
     .CLK(clk),
     .D(w_4849),
-    .Q(\gen_ctrl_reg.inmode_q [2])
+    .Q(gen_ctrl_reg_inmode_q[2])
   );
   sky130_fd_sc_hd__dfxtp_1 U_5654 (
     .CLK(clk),
@@ -33842,7 +33842,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__dfxtp_1 U_5657 (
     .CLK(clk),
     .D(w_4850),
-    .Q(\gen_ctrl_reg.inmode_q [3])
+    .Q(gen_ctrl_reg_inmode_q[3])
   );
   sky130_fd_sc_hd__dfxtp_1 U_5658 (
     .CLK(clk),
@@ -33868,7 +33868,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__dfxtp_1 U_5661 (
     .CLK(clk),
     .D(w_4851),
-    .Q(\gen_ctrl_reg.opmode_q [0])
+    .Q(gen_ctrl_reg_opmode_q[0])
   );
   sky130_fd_sc_hd__dfxtp_1 U_5662 (
     .CLK(clk),
@@ -33888,7 +33888,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__dfxtp_1 U_5665 (
     .CLK(clk),
     .D(w_4852),
-    .Q(\gen_ctrl_reg.opmode_q [1])
+    .Q(gen_ctrl_reg_opmode_q[1])
   );
   sky130_fd_sc_hd__dfxtp_1 U_5666 (
     .CLK(clk),
@@ -33908,12 +33908,12 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__dfxtp_1 U_5669 (
     .CLK(clk),
     .D(w_4853),
-    .Q(\gen_ctrl_reg.opmode_q [2])
+    .Q(gen_ctrl_reg_opmode_q[2])
   );
   sky130_fd_sc_hd__mux2_1 U_567 (
     .A0(bcout[17]),
     .A1(b1_out[17]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4240)
   );
   sky130_fd_sc_hd__dfxtp_1 U_5670 (
@@ -33934,7 +33934,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__dfxtp_1 U_5673 (
     .CLK(clk),
     .D(w_4854),
-    .Q(\gen_ctrl_reg.opmode_q [3])
+    .Q(gen_ctrl_reg_opmode_q[3])
   );
   sky130_fd_sc_hd__dfxtp_1 U_5674 (
     .CLK(clk),
@@ -33954,7 +33954,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__dfxtp_1 U_5677 (
     .CLK(clk),
     .D(w_4855),
-    .Q(\gen_ctrl_reg.opmode_q [4])
+    .Q(gen_ctrl_reg_opmode_q[4])
   );
   sky130_fd_sc_hd__dfxtp_1 U_5678 (
     .CLK(clk),
@@ -33967,7 +33967,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Q(d_pipe[9])
   );
   sky130_fd_sc_hd__nand2_1 U_568 (
-    .A(\gen_ctrl_reg.signed_mode_q ),
+    .A(gen_ctrl_reg_signed_mode_q),
     .B(w_4240),
     .Y(w_4239)
   );
@@ -33979,7 +33979,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__dfxtp_1 U_5681 (
     .CLK(clk),
     .D(w_4856),
-    .Q(\gen_ctrl_reg.opmode_q [5])
+    .Q(gen_ctrl_reg_opmode_q[5])
   );
   sky130_fd_sc_hd__dfxtp_1 U_5682 (
     .CLK(clk),
@@ -34084,7 +34084,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2_1 U_570 (
     .A0(bcout[16]),
     .A1(b1_out[16]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4237)
   );
   sky130_fd_sc_hd__dfxtp_1 U_5700 (
@@ -34095,7 +34095,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__dfxtp_1 U_5701 (
     .CLK(clk),
     .D(w_4863),
-    .Q(\gen_ctrl_reg.simd_mode_q [0])
+    .Q(gen_ctrl_reg_simd_mode_q[0])
   );
   sky130_fd_sc_hd__dfxtp_1 U_5702 (
     .CLK(clk),
@@ -34110,7 +34110,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__dfxtp_1 U_5704 (
     .CLK(clk),
     .D(w_4721),
-    .Q(\gen_ctrl_reg.simd_mode_q [1])
+    .Q(gen_ctrl_reg_simd_mode_q[1])
   );
   sky130_fd_sc_hd__dfxtp_1 U_5705 (
     .CLK(clk),
@@ -34185,7 +34185,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__dfxtp_1 U_5718 (
     .CLK(clk),
     .D(w_4786),
-    .Q(\gen_ctrl_reg.opmode_q [6])
+    .Q(gen_ctrl_reg_opmode_q[6])
   );
   sky130_fd_sc_hd__dfxtp_1 U_5719 (
     .CLK(clk),
@@ -34231,7 +34231,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__dfxtp_1 U_5726 (
     .CLK(clk),
     .D(w_4788),
-    .Q(\gen_ctrl_reg.inmode_q [4])
+    .Q(gen_ctrl_reg_inmode_q[4])
   );
   sky130_fd_sc_hd__dfxtp_1 U_5727 (
     .CLK(clk),
@@ -34645,7 +34645,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2_1 U_580 (
     .A0(bcout[13]),
     .A1(b1_out[13]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4227)
   );
   sky130_fd_sc_hd__dfxtp_1 U_5800 (
@@ -34756,7 +34756,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2_1 U_582 (
     .A0(bcout[14]),
     .A1(b1_out[14]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4225)
   );
   sky130_fd_sc_hd__dfxtp_1 U_5820 (
@@ -34800,7 +34800,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .Q(ad_out[17])
   );
   sky130_fd_sc_hd__clkinv_1 U_5828 (
-    .A(\gen_ctrl_reg.sat_en_q ),
+    .A(gen_ctrl_reg_sat_en_q),
     .Y(w_4699)
   );
   sky130_fd_sc_hd__dfxtp_1 U_5829 (
@@ -34865,7 +34865,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2_1 U_584 (
     .A0(bcout[15]),
     .A1(b1_out[15]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4223)
   );
   sky130_fd_sc_hd__dfxtp_1 U_5840 (
@@ -35082,7 +35082,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2_1 U_606 (
     .A0(bcout[12]),
     .A1(b1_out[12]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4201)
   );
   sky130_fd_sc_hd__nand2_1 U_607 (
@@ -35093,7 +35093,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2_1 U_608 (
     .A0(bcout[11]),
     .A1(b1_out[11]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4199)
   );
   sky130_fd_sc_hd__nand2_1 U_609 (
@@ -35120,7 +35120,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2_1 U_612 (
     .A0(bcout[10]),
     .A1(b1_out[10]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4195)
   );
   sky130_fd_sc_hd__nand2_1 U_613 (
@@ -35130,7 +35130,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_614 (
     .A(ad_out[26]),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .C(w_4195),
     .Y(w_4193)
   );
@@ -35153,7 +35153,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_618 (
     .A(ad_out[26]),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .C(w_4199),
     .Y(w_4189)
   );
@@ -35169,7 +35169,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand4_1 U_620 (
     .A(ad_out[26]),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .C(w_4201),
     .D(w_4199),
     .Y(w_4187)
@@ -35326,7 +35326,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .X(w_4160)
   );
   sky130_fd_sc_hd__a21oi_1 U_648 (
-    .A1(\gen_ctrl_reg.signed_mode_q ),
+    .A1(gen_ctrl_reg_signed_mode_q),
     .A2(w_4193),
     .B1(w_4186),
     .Y(w_4159)
@@ -35376,7 +35376,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2_1 U_656 (
     .A0(bcout[4]),
     .A1(b1_out[4]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4151)
   );
   sky130_fd_sc_hd__nand2_1 U_657 (
@@ -35386,14 +35386,14 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_658 (
     .A(ad_out[26]),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .C(w_4151),
     .Y(w_4149)
   );
   sky130_fd_sc_hd__mux2_1 U_659 (
     .A0(bcout[5]),
     .A1(b1_out[5]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4148)
   );
   sky130_fd_sc_hd__nor2_1 U_66 (
@@ -35403,14 +35403,14 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_660 (
     .A(ad_out[26]),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .C(w_4148),
     .Y(w_4147)
   );
   sky130_fd_sc_hd__mux2_1 U_661 (
     .A0(bcout[6]),
     .A1(b1_out[6]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4146)
   );
   sky130_fd_sc_hd__nand2_1 U_662 (
@@ -35420,7 +35420,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand4_1 U_663 (
     .A(ad_out[26]),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .C(w_4148),
     .D(w_4146),
     .Y(w_4144)
@@ -35429,7 +35429,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .A1(w_4148),
     .A2(w_4146),
     .B1(w_4144),
-    .C1(\gen_ctrl_reg.signed_mode_q ),
+    .C1(gen_ctrl_reg_signed_mode_q),
     .D1(ad_out[26]),
     .Y(w_4143)
   );
@@ -35451,7 +35451,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2_1 U_668 (
     .A0(bcout[8]),
     .A1(b1_out[8]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4139)
   );
   sky130_fd_sc_hd__nand2_1 U_669 (
@@ -35467,14 +35467,14 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_670 (
     .A(ad_out[26]),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .C(w_4139),
     .Y(w_4137)
   );
   sky130_fd_sc_hd__mux2_1 U_671 (
     .A0(bcout[9]),
     .A1(b1_out[9]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4136)
   );
   sky130_fd_sc_hd__nand2_1 U_672 (
@@ -35485,7 +35485,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2_1 U_673 (
     .A0(bcout[7]),
     .A1(b1_out[7]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4134)
   );
   sky130_fd_sc_hd__nand2_1 U_674 (
@@ -35505,7 +35505,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .X(w_4131)
   );
   sky130_fd_sc_hd__nand2_1 U_677 (
-    .A(\gen_ctrl_reg.signed_mode_q ),
+    .A(gen_ctrl_reg_signed_mode_q),
     .B(w_4138),
     .Y(w_4130)
   );
@@ -35518,7 +35518,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_679 (
     .A(ad_out[26]),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .C(w_4134),
     .Y(w_4128)
   );
@@ -35668,7 +35668,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_703 (
     .A(ad_out[26]),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .C(w_4227),
     .Y(w_4104)
   );
@@ -35773,7 +35773,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2_1 U_721 (
     .A0(bcout[0]),
     .A1(b1_out[0]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4086)
   );
   sky130_fd_sc_hd__nand2_1 U_722 (
@@ -35783,7 +35783,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_723 (
     .A(ad_out[26]),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .C(w_4086),
     .Y(w_4084)
   );
@@ -35796,7 +35796,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2_1 U_725 (
     .A0(bcout[3]),
     .A1(b1_out[3]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4082)
   );
   sky130_fd_sc_hd__nand2_1 U_726 (
@@ -35807,7 +35807,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2_1 U_727 (
     .A0(bcout[2]),
     .A1(b1_out[2]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4080)
   );
   sky130_fd_sc_hd__nand2_1 U_728 (
@@ -35817,7 +35817,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_729 (
     .A(ad_out[26]),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .C(w_4080),
     .Y(w_4078)
   );
@@ -35829,7 +35829,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_730 (
     .A(ad_out[26]),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .C(w_4082),
     .Y(w_4077)
   );
@@ -35841,7 +35841,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   sky130_fd_sc_hd__mux2_1 U_732 (
     .A0(bcout[1]),
     .A1(b1_out[1]),
-    .S(\gen_ctrl_reg.inmode_q [4]),
+    .S(gen_ctrl_reg_inmode_q[4]),
     .X(w_4075)
   );
   sky130_fd_sc_hd__nand2_1 U_733 (
@@ -35851,7 +35851,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_734 (
     .A(ad_out[26]),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .C(w_4075),
     .Y(w_4073)
   );
@@ -35871,7 +35871,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .A1(w_4082),
     .A2(w_4080),
     .A3(w_4075),
-    .B1(\gen_ctrl_reg.signed_mode_q ),
+    .B1(gen_ctrl_reg_signed_mode_q),
     .C1(ad_out[26]),
     .Y(w_4070)
   );
@@ -35995,7 +35995,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand3_1 U_758 (
     .A(ad_out[26]),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .C(w_4225),
     .Y(w_4049)
   );
@@ -36012,7 +36012,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
   );
   sky130_fd_sc_hd__nand4_1 U_760 (
     .A(ad_out[26]),
-    .B(\gen_ctrl_reg.signed_mode_q ),
+    .B(gen_ctrl_reg_signed_mode_q),
     .C(w_4225),
     .D(w_4223),
     .Y(w_4047)
@@ -36270,7 +36270,7 @@ module dsp_core_top(clk, rst_n, ce_a1, ce_a2, ce_b1, ce_b2, ce_c, ce_d, ce_ad, c
     .A1(w_4225),
     .A2(w_4223),
     .B1(ad_out[26]),
-    .C1(\gen_ctrl_reg.signed_mode_q ),
+    .C1(gen_ctrl_reg_signed_mode_q),
     .Y(w_4004)
   );
   sky130_fd_sc_hd__a21oi_1 U_804 (

@@ -1,0 +1,222 @@
+[
+    {
+        "RTL Name": "clk",
+        "Netlist Name": "clk"
+    },
+    {
+        "RTL Name": "rst_n",
+        "Netlist Name": "rst_n"
+    },
+    {
+        "RTL Name": "ce_ctrl",
+        "Netlist Name": "ce_ctrl"
+    },
+    {
+        "RTL Name": "opmode",
+        "Netlist Name": "opmode"
+    },
+    {
+        "RTL Name": "alumode",
+        "Netlist Name": "alumode"
+    },
+    {
+        "RTL Name": "carryinsel",
+        "Netlist Name": "carryinsel"
+    },
+    {
+        "RTL Name": "simd_mode",
+        "Netlist Name": "simd_mode"
+    },
+    {
+        "RTL Name": "signed_mode",
+        "Netlist Name": "signed_mode"
+    },
+    {
+        "RTL Name": "round_mode",
+        "Netlist Name": "round_mode"
+    },
+    {
+        "RTL Name": "sat_en",
+        "Netlist Name": "sat_en"
+    },
+    {
+        "RTL Name": "inmode",
+        "Netlist Name": "inmode"
+    },
+    {
+        "RTL Name": "a_in",
+        "Netlist Name": "a_in"
+    },
+    {
+        "RTL Name": "b_in",
+        "Netlist Name": "b_in"
+    },
+    {
+        "RTL Name": "c_in",
+        "Netlist Name": "c_in"
+    },
+    {
+        "RTL Name": "d_in",
+        "Netlist Name": "d_in"
+    },
+    {
+        "RTL Name": "carry_in",
+        "Netlist Name": "carry_in"
+    },
+    {
+        "RTL Name": "acin",
+        "Netlist Name": "acin"
+    },
+    {
+        "RTL Name": "bcin",
+        "Netlist Name": "bcin"
+    },
+    {
+        "RTL Name": "pcin",
+        "Netlist Name": "pcin"
+    },
+    {
+        "RTL Name": "carry_cas_in",
+        "Netlist Name": "carry_cas_in"
+    },
+    {
+        "RTL Name": "p_out",
+        "Netlist Name": "p_out"
+    },
+    {
+        "RTL Name": "carry_out",
+        "Netlist Name": "carry_out"
+    },
+    {
+        "RTL Name": "overflow",
+        "Netlist Name": "overflow"
+    },
+    {
+        "RTL Name": "underflow",
+        "Netlist Name": "underflow"
+    },
+    {
+        "RTL Name": "pattern_detect",
+        "Netlist Name": "pattern_detect"
+    },
+    {
+        "RTL Name": "pattern_b_detect",
+        "Netlist Name": "pattern_b_detect"
+    },
+    {
+        "RTL Name": "acout",
+        "Netlist Name": "acout"
+    },
+    {
+        "RTL Name": "bcout",
+        "Netlist Name": "bcout"
+    },
+    {
+        "RTL Name": "pcout",
+        "Netlist Name": "pcout"
+    },
+    {
+        "RTL Name": "carry_cas_out",
+        "Netlist Name": "carry_cas_out"
+    },
+    {
+        "RTL Name": "gen_ctrl_reg_inmode_q",
+        "Netlist Name": "gen_ctrl_reg_inmode_q"
+    },
+    {
+        "RTL Name": "gen_ctrl_reg_opmode_q",
+        "Netlist Name": "gen_ctrl_reg_opmode_q"
+    },
+    {
+        "RTL Name": "gen_ctrl_reg_alumode_q",
+        "Netlist Name": "w_0"
+    },
+    {
+        "RTL Name": "gen_ctrl_reg_carryinsel_q",
+        "Netlist Name": "w_1"
+    },
+    {
+        "RTL Name": "gen_ctrl_reg_simd_mode_q",
+        "Netlist Name": "w_2"
+    },
+    {
+        "RTL Name": "gen_ctrl_reg_signed_mode_q",
+        "Netlist Name": "gen_ctrl_reg_signed_mode_q"
+    },
+    {
+        "RTL Name": "gen_ctrl_reg_round_mode_q",
+        "Netlist Name": "w_3"
+    },
+    {
+        "RTL Name": "gen_ctrl_reg_sat_en_q",
+        "Netlist Name": "gen_ctrl_reg_sat_en_q"
+    },
+    {
+        "RTL Name": "m_ext",
+        "Netlist Name": "m_ext"
+    },
+    {
+        "RTL Name": "mult_sign_out",
+        "Netlist Name": "mult_sign_out"
+    },
+    {
+        "RTL Name": "alu_res",
+        "Netlist Name": "alu_res"
+    },
+    {
+        "RTL Name": "alu_carry_out",
+        "Netlist Name": "alu_carry_out"
+    },
+    {
+        "RTL Name": "z_sign",
+        "Netlist Name": "z_sign"
+    },
+    {
+        "RTL Name": "xy_sign",
+        "Netlist Name": "xy_sign"
+    },
+    {
+        "RTL Name": "alumode_norm",
+        "Netlist Name": "alumode_norm"
+    },
+    {
+        "RTL Name": "p_fb",
+        "Netlist Name": "p_fb"
+    },
+    {
+        "RTL Name": "carry_cas_fb",
+        "Netlist Name": "carry_cas_fb"
+    },
+    {
+        "RTL Name": "c_pipe",
+        "Netlist Name": "c_pipe"
+    },
+    {
+        "RTL Name": "ab_concat",
+        "Netlist Name": "ab_concat"
+    },
+    {
+        "RTL Name": "ad_out",
+        "Netlist Name": "ad_out"
+    },
+    {
+        "RTL Name": "a1_out",
+        "Netlist Name": "a1_out"
+    },
+    {
+        "RTL Name": "a2_out",
+        "Netlist Name": "a2_out"
+    },
+    {
+        "RTL Name": "b1_out",
+        "Netlist Name": "b1_out"
+    },
+    {
+        "RTL Name": "b2_out",
+        "Netlist Name": "b2_out"
+    },
+    {
+        "RTL Name": "d_pipe",
+        "Netlist Name": "d_pipe"
+    }
+]

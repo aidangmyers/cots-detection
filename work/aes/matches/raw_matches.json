@@ -1,0 +1,250 @@
+[
+    {
+        "RTL Name": "clk",
+        "Netlist Name": "clk"
+    },
+    {
+        "RTL Name": "rst_n",
+        "Netlist Name": "rst_n"
+    },
+    {
+        "RTL Name": "zeroize",
+        "Netlist Name": "zeroize"
+    },
+    {
+        "RTL Name": "scan_en",
+        "Netlist Name": "scan_en"
+    },
+    {
+        "RTL Name": "enc_dec",
+        "Netlist Name": "enc_dec"
+    },
+    {
+        "RTL Name": "key_len",
+        "Netlist Name": "key_len"
+    },
+    {
+        "RTL Name": "key_valid",
+        "Netlist Name": "key_valid"
+    },
+    {
+        "RTL Name": "key_ready",
+        "Netlist Name": "key_ready"
+    },
+    {
+        "RTL Name": "key_exp_done",
+        "Netlist Name": "key_exp_done"
+    },
+    {
+        "RTL Name": "data_in_valid",
+        "Netlist Name": "data_in_valid"
+    },
+    {
+        "RTL Name": "data_in_ready",
+        "Netlist Name": "data_in_ready"
+    },
+    {
+        "RTL Name": "data_out_valid",
+        "Netlist Name": "data_out_valid"
+    },
+    {
+        "RTL Name": "data_out_ready",
+        "Netlist Name": "data_out_ready"
+    },
+    {
+        "RTL Name": "busy",
+        "Netlist Name": "busy"
+    },
+    {
+        "RTL Name": "fsm_state",
+        "Netlist Name": "fsm_state"
+    },
+    {
+        "RTL Name": "scrub_en",
+        "Netlist Name": "scrub_en"
+    },
+    {
+        "RTL Name": "key_load",
+        "Netlist Name": "key_load"
+    },
+    {
+        "RTL Name": "key_exp_en",
+        "Netlist Name": "key_exp_en"
+    },
+    {
+        "RTL Name": "key_exp_last",
+        "Netlist Name": "key_exp_last"
+    },
+    {
+        "RTL Name": "key_len_r",
+        "Netlist Name": "key_len_r"
+    },
+    {
+        "RTL Name": "enc_dec_r",
+        "Netlist Name": "enc_dec_r"
+    },
+    {
+        "RTL Name": "round_cnt",
+        "Netlist Name": "round_cnt"
+    },
+    {
+        "RTL Name": "rf_we",
+        "Netlist Name": "rf_we"
+    },
+    {
+        "RTL Name": "rf_waddr",
+        "Netlist Name": "rf_waddr"
+    },
+    {
+        "RTL Name": "rf_re",
+        "Netlist Name": "rf_re"
+    },
+    {
+        "RTL Name": "rf_raddr",
+        "Netlist Name": "rf_raddr"
+    },
+    {
+        "RTL Name": "data_load",
+        "Netlist Name": "data_load"
+    },
+    {
+        "RTL Name": "out_clear",
+        "Netlist Name": "out_clear"
+    },
+    {
+        "RTL Name": "sbox_en",
+        "Netlist Name": "sbox_en"
+    },
+    {
+        "RTL Name": "sbox_in_word",
+        "Netlist Name": "sbox_in_word"
+    },
+    {
+        "RTL Name": "sbox_out_word",
+        "Netlist Name": "sbox_out_word"
+    },
+    {
+        "RTL Name": "rk_wdata",
+        "Netlist Name": "rk_wdata"
+    },
+    {
+        "RTL Name": "kw0",
+        "Netlist Name": "u_key_exp_kw0"
+    },
+    {
+        "RTL Name": "kw1",
+        "Netlist Name": "u_key_exp_kw1"
+    },
+    {
+        "RTL Name": "kw2",
+        "Netlist Name": "u_key_exp_kw2"
+    },
+    {
+        "RTL Name": "kw3",
+        "Netlist Name": "u_key_exp_kw3"
+    },
+    {
+        "RTL Name": "kw4",
+        "Netlist Name": "u_key_exp_kw4"
+    },
+    {
+        "RTL Name": "kw5",
+        "Netlist Name": "u_key_exp_kw5"
+    },
+    {
+        "RTL Name": "kw6",
+        "Netlist Name": "u_key_exp_kw6"
+    },
+    {
+        "RTL Name": "kw7",
+        "Netlist Name": "u_key_exp_kw7"
+    },
+    {
+        "RTL Name": "rcon",
+        "Netlist Name": "u_key_exp_rcon"
+    },
+    {
+        "RTL Name": "phase_192",
+        "Netlist Name": "u_key_exp_phase_192"
+    },
+    {
+        "RTL Name": "rk_mem_0",
+        "Netlist Name": "u_key_rf_rk_mem_0_"
+    },
+    {
+        "RTL Name": "rk_mem_1",
+        "Netlist Name": "u_key_rf_rk_mem_1_"
+    },
+    {
+        "RTL Name": "rk_mem_2",
+        "Netlist Name": "u_key_rf_rk_mem_2_"
+    },
+    {
+        "RTL Name": "rk_mem_3",
+        "Netlist Name": "u_key_rf_rk_mem_3_"
+    },
+    {
+        "RTL Name": "rk_mem_4",
+        "Netlist Name": "u_key_rf_rk_mem_4_"
+    },
+    {
+        "RTL Name": "rk_mem_5",
+        "Netlist Name": "u_key_rf_rk_mem_5_"
+    },
+    {
+        "RTL Name": "rk_mem_6",
+        "Netlist Name": "u_key_rf_rk_mem_6_"
+    },
+    {
+        "RTL Name": "rk_mem_7",
+        "Netlist Name": "u_key_rf_rk_mem_7_"
+    },
+    {
+        "RTL Name": "rk_mem_8",
+        "Netlist Name": "u_key_rf_rk_mem_8_"
+    },
+    {
+        "RTL Name": "rk_mem_9",
+        "Netlist Name": "u_key_rf_rk_mem_9_"
+    },
+    {
+        "RTL Name": "rk_mem_10",
+        "Netlist Name": "u_key_rf_rk_mem_10_"
+    },
+    {
+        "RTL Name": "rk_mem_11",
+        "Netlist Name": "u_key_rf_rk_mem_11_"
+    },
+    {
+        "RTL Name": "rk_mem_12",
+        "Netlist Name": "u_key_rf_rk_mem_12_"
+    },
+    {
+        "RTL Name": "rk_mem_13",
+        "Netlist Name": "u_key_rf_rk_mem_13_"
+    },
+    {
+        "RTL Name": "rk_mem_14",
+        "Netlist Name": "u_key_rf_rk_mem_14_"
+    },
+    {
+        "RTL Name": "data_in_buf",
+        "Netlist Name": "u_round_dp_data_in_buf"
+    },
+    {
+        "RTL Name": "data_out_reg",
+        "Netlist Name": "u_round_dp_data_out_reg"
+    },
+    {
+        "RTL Name": "state_reg",
+        "Netlist Name": "u_round_dp_state_reg"
+    },
+    {
+        "RTL Name": "state_q",
+        "Netlist Name": "u_ctrl_state_q"
+    },
+    {
+        "RTL Name": "scan_en_d",
+        "Netlist Name": "u_ctrl_scan_en_d"
+    }
+]

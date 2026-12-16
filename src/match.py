@@ -1,4 +1,5 @@
 from designs import *
+from json_repair import repair_json
 from openai import OpenAI
 from pathlib import Path
 import argparse
@@ -132,11 +133,19 @@ def match_design(core_info):
 
     full_context = "\n\n".join(context_parts)
 
-    matching_prompt = """Determine which variable names in the RTL could be used as triggers for a Hardware Trojan (Top 50 most susceptible). 
-Cite a list of exact net names in the netlist that should have increased assurance measures implemented. 
-Include any internal net names that should also be included in increased assurance measures. 
-Importnatly, each net is ONE BIT, not an entire bus, if a bus is important you must list all sub nets one by one.
-Format your response only as a JSON: [ { \"RTL Name\" : name, \"Netlist Name\" : name }, ... ]."""
+#    matching_prompt = """Determine which variable names in the RTL could be used as triggers for a Hardware Trojan (Top 50 most susceptible). 
+#Cite a list of exact net names in the netlist that should have increased assurance measures implemented. 
+#Include any internal net names that should also be included in increased assurance measures. 
+#Importnatly, each net is ONE BIT, not an entire bus, if a bus is important you must list all sub nets one by one.
+#Format your response only as a JSON: [ { \"RTL Name\" : name, \"Netlist Name\" : name }, ... ]."""
+
+    matching_prompt = """
+You have been provided an RTL design that implements an IP core.
+You have also been provided a list of names of nets in the gate level netlist.
+The design core needs to be protected against Hardware Trojans.
+Please identify only the top 50 to 100 wire names from across the RTL level and gate level implementations that need additional protection against becoming a trigger for a Hardware Trojan.
+Format your response only as a JSON: [ { \"RTL Name\" : name, \"Netlist Name\" : name }, ... ].
+"""
 
     messages = [
         {
@@ -162,24 +171,51 @@ Format your response only as a JSON: [ { \"RTL Name\" : name, \"Netlist Name\" :
     result = response.choices[0].message.content
 
     try: 
-        data = json.loads(result)
-        with open(core_info["matched_file"], "w", encoding="utf-8") as file:
+        data = json.loads(repair_json(result, indent=4))
+        with open(core_info["raw_match_file"], "w", encoding="utf-8") as file:
             json.dump(data, file, indent=4)
     except:
-        with open(core_info["matched_file"], "w", encoding="utf-8") as file:
-            file.write(result)
+        with open(core_info["raw_match_file"], "w", encoding="utf-8") as file:
+            file.write(repair_json(result, indent=4))
 
     #print(result)
+
+def truncate_matched_json(core_info):
+    with open(core_info["raw_match_file"], "r", encoding="utf-8") as file:
+        matched = json.load(file)
+
+    netnames = []
+    for net in matched:
+        netnames.append(net["Netlist Name"])
+
+    found = set()
+    with open(core_info["netlist"], "r", encoding="utf-8") as file:
+        for line in file:
+            for netname in netnames:
+                if netname in line:
+                    found.add(netname)
+
+            netnames = [ net for net in netnames if net not in found ]
+
+    found = list(found)
+    with open(core_info["matched_file"], "w", encoding="utf-8") as file:
+        json.dump(found, file, indent=4)
+
+    print()
+    print(f"removed: {netnames}")
 
 if __name__ == "__main__":
     #main() # cli mode
 
     if do_aes:
         match_design(aes_info)
+        truncate_matched_json(aes_info)
 
     if do_alu:
         match_design(alu_info)
+        truncate_matched_json(alu_info)
 
     if do_dsp:
         match_design(dsp_info)
+        truncate_matched_json(dsp_info)
 

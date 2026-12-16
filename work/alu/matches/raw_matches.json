@@ -1,5 +1,21 @@
 [
     {
+        "RTL Name": "clk",
+        "Netlist Name": "clk"
+    },
+    {
+        "RTL Name": "rst_n",
+        "Netlist Name": "rst_n"
+    },
+    {
+        "RTL Name": "ce",
+        "Netlist Name": "ce"
+    },
+    {
+        "RTL Name": "valid_in",
+        "Netlist Name": "valid_in"
+    },
+    {
         "RTL Name": "opcode",
         "Netlist Name": "opcode"
     },
@@ -26,26 +42,6 @@
     {
         "RTL Name": "round_avg",
         "Netlist Name": "round_avg"
-    },
-    {
-        "RTL Name": "clk",
-        "Netlist Name": "clk"
-    },
-    {
-        "RTL Name": "rst_n",
-        "Netlist Name": "rst_n"
-    },
-    {
-        "RTL Name": "ce",
-        "Netlist Name": "ce"
-    },
-    {
-        "RTL Name": "valid_in",
-        "Netlist Name": "valid_in"
-    },
-    {
-        "RTL Name": "valid_out",
-        "Netlist Name": "valid_out"
     },
     {
         "RTL Name": "result",

@@ -5,7 +5,7 @@ read_verilog -sv ./designs/dsp_core/rtl/dsp_multiplier.v
 read_verilog -sv ./designs/dsp_core/rtl/dsp_post_proc.v
 read_verilog -sv ./designs/dsp_core/rtl/dsp_pre_adder.v
 hierarchy -top dsp_core_top
-flatten
+flatten -separator _
 proc
 opt_clean
 synth
@@ -17,4 +17,5 @@ abc -liberty sky130/synth/sky130_fd_sc_hd__tt_025C_1v80.lib
 opt_clean -purge
 rename -enumerate -pattern w_% w:*
 rename -enumerate -pattern U_% c:*
+rename -unescape
 write_verilog -noattr ./work/dsp/netlist.v

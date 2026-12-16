@@ -1,0 +1,23 @@
+[
+    "simd_mode",
+    "signed_mode",
+    "simd_c",
+    "result",
+    "op_b",
+    "op_a",
+    "flag_v",
+    "clk",
+    "rst_n",
+    "ce",
+    "carry_in",
+    "flag_z",
+    "valid_in",
+    "round_avg",
+    "invalid_op",
+    "flag_c",
+    "flag_n",
+    "simd_z",
+    "opcode",
+    "flag_p",
+    "flag_sat"
+]
