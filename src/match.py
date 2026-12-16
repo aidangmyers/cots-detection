@@ -202,8 +202,8 @@ def truncate_matched_json(core_info):
     with open(core_info["matched_file"], "w", encoding="utf-8") as file:
         json.dump(found, file, indent=4)
 
-    print()
-    print(f"removed: {netnames}")
+    #print()
+    #print(f"removed: {netnames}")
 
 def netnames_to_uport(core_info, netnames):
 
@@ -214,10 +214,14 @@ def netnames_to_uport(core_info, netnames):
     uport = []
 
     targets = []
+    total = 0
     for netname in netnames:
         net_data = ir_netlist["modules"][top]["netnames"][netname]
         targets.extend(net_data["bits"])
+        total += 1
+    #print(len(targets))
 
+    total = 0
     for gate_name, gate_data in ir_netlist["modules"][top]["cells"].items():
         for port_name, bits in gate_data["connections"].items():
             if port_name not in ["X", "Y", "Q"]:
@@ -227,10 +231,12 @@ def netnames_to_uport(core_info, netnames):
             for bit in bits:
                 if bit in targets:
                     valid = True
+                    total += 1
                     break
 
             if valid:
                 uport.append(f"{gate_name}/{port_name}")
+    #print(total)
 
     return uport
 
