@@ -1,5 +1,17 @@
 [
     {
+        "RTL Name": "opcode",
+        "Netlist Name": "opcode"
+    },
+    {
+        "RTL Name": "op_a",
+        "Netlist Name": "op_a"
+    },
+    {
+        "RTL Name": "op_b",
+        "Netlist Name": "op_b"
+    },
+    {
         "RTL Name": "clk",
         "Netlist Name": "clk"
     },
@@ -14,18 +26,6 @@
     {
         "RTL Name": "valid_in",
         "Netlist Name": "valid_in"
-    },
-    {
-        "RTL Name": "op_a",
-        "Netlist Name": "op_a"
-    },
-    {
-        "RTL Name": "op_b",
-        "Netlist Name": "op_b"
-    },
-    {
-        "RTL Name": "opcode",
-        "Netlist Name": "opcode"
     },
     {
         "RTL Name": "carry_in",
@@ -82,5 +82,137 @@
     {
         "RTL Name": "invalid_op",
         "Netlist Name": "invalid_op"
+    },
+    {
+        "RTL Name": "arith_res",
+        "Netlist Name": "w_1000"
+    },
+    {
+        "RTL Name": "arith_cout",
+        "Netlist Name": "w_1001"
+    },
+    {
+        "RTL Name": "arith_v",
+        "Netlist Name": "w_1002"
+    },
+    {
+        "RTL Name": "arith_sat",
+        "Netlist Name": "w_1003"
+    },
+    {
+        "RTL Name": "arith_simd_c",
+        "Netlist Name": "w_1004"
+    },
+    {
+        "RTL Name": "logic_res",
+        "Netlist Name": "w_1005"
+    },
+    {
+        "RTL Name": "shift_res",
+        "Netlist Name": "w_1006"
+    },
+    {
+        "RTL Name": "shift_c",
+        "Netlist Name": "w_1007"
+    },
+    {
+        "RTL Name": "shift_v",
+        "Netlist Name": "w_1008"
+    },
+    {
+        "RTL Name": "bm_res",
+        "Netlist Name": "w_1009"
+    },
+    {
+        "RTL Name": "arith_res_m",
+        "Netlist Name": "w_1010"
+    },
+    {
+        "RTL Name": "arith_cout_m",
+        "Netlist Name": "w_1011"
+    },
+    {
+        "RTL Name": "arith_v_m",
+        "Netlist Name": "w_1012"
+    },
+    {
+        "RTL Name": "arith_sat_m",
+        "Netlist Name": "w_1013"
+    },
+    {
+        "RTL Name": "arith_simd_c_m",
+        "Netlist Name": "w_1014"
+    },
+    {
+        "RTL Name": "logic_res_m",
+        "Netlist Name": "w_1015"
+    },
+    {
+        "RTL Name": "shift_res_m",
+        "Netlist Name": "w_1016"
+    },
+    {
+        "RTL Name": "shift_c_m",
+        "Netlist Name": "w_1017"
+    },
+    {
+        "RTL Name": "shift_v_m",
+        "Netlist Name": "w_1018"
+    },
+    {
+        "RTL Name": "bm_res_m",
+        "Netlist Name": "w_1019"
+    },
+    {
+        "RTL Name": "opcode_m",
+        "Netlist Name": "w_1020"
+    },
+    {
+        "RTL Name": "invalid_op_m",
+        "Netlist Name": "w_1021"
+    },
+    {
+        "RTL Name": "valid_m",
+        "Netlist Name": "w_1022"
+    },
+    {
+        "RTL Name": "result_comb",
+        "Netlist Name": "w_1023"
+    },
+    {
+        "RTL Name": "flag_z_comb",
+        "Netlist Name": "w_1024"
+    },
+    {
+        "RTL Name": "flag_n_comb",
+        "Netlist Name": "w_1025"
+    },
+    {
+        "RTL Name": "flag_c_comb",
+        "Netlist Name": "w_1026"
+    },
+    {
+        "RTL Name": "flag_v_comb",
+        "Netlist Name": "w_1027"
+    },
+    {
+        "RTL Name": "flag_p_comb",
+        "Netlist Name": "w_1028"
+    },
+    {
+        "RTL Name": "flag_sat_comb",
+        "Netlist Name": "w_1029"
+    },
+    {
+        "RTL Name": "simd_z_comb",
+        "Netlist Name": "w_1030"
+    },
+    {
+        "RTL Name": "simd_c_comb",
+        "Netlist Name": "w_1031"
+    },
+    {
+        "RTL Name": "invalid_op_comb",
+        "Netlist Name": "w_1032"
     }
 ]
