@@ -159,11 +159,9 @@ def gen_testgen_script(
         f"read_netlist {netlist}",
         f"set_build -nodelete_unused_gates -merge noglobal_tie_propagate",
         f"run_build_model {top}",
-        #f"set_pindata -scoap_data",
         f"set_pindata -seq_sim_data",
+        f"add_clocks 0 clk", # TODO
         f"run_drc",
-        f"set_atpg -capture_cycles 10 -full_seq_atpg",
-        #f"add_cell_constraints 0 -all",
         f"set_faults -model stuck"
     ])
 
@@ -172,17 +170,13 @@ def gen_testgen_script(
         if value == 1:
             script.append("add_faults " + f"{sanitized_key}" + "")
             # -full_sequential -set { %s 1 } -verbose -store
-            #script.append(f"run_justification -set {{ {sanitized_key} 1 }}")
-            #script.append(f"run_justification -set {{ {sanitized_key} 0 }}")
          
     form = results_path.split(".")[-1]
     script.extend([
-        #f"report_faults -all > atpg_faults.rpt",
-        #f"set_patterns -internal",
-        f"set_atpg -merge off -fill X -abort_limit 1",
+        f"set_atpg -capture_cycles 10 -full_seq_atpg -merge off -fill X -abort_limit 1",
         f"run_atpg",
         f"write_patterns {results_path} -format {form} -replace",
-        f"exit"
+        #f"exit" # TODO
     ])
 
     try: 

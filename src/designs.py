@@ -1,6 +1,6 @@
-do_aes = True
+do_aes = False
 do_alu = True
-do_dsp = True
+do_dsp = False
 
 work_dir    = "./work"
 
@@ -8,7 +8,7 @@ pdk_dir     = "./sky130"
 synth_dir   = f"{pdk_dir}/synth"
 sim_dir     = f"{pdk_dir}/sim"
 synth_files = [ f"{synth_dir}/sky130_fd_sc_hd__tt_025C_1v80.db", f"{synth_dir}/sky130_fd_sc_hd__tt_025C_1v80.lib" ]
-sim_files   = [ f"{sim_dir}/primitives.v", f"{sim_dir}/sky130_fd_sc_hd_tmax.v" ]
+sim_files   = [ f"{sim_dir}/primitives.v", f"{sim_dir}/sky130_fd_sc_hd_tmax.v", f"{sim_dir}/sky130_tmax_seq.v" ]
 
 aes_src     = f"./designs/aes_core/rtl"
 aes_work    = f"{work_dir}/aes"
