@@ -6,10 +6,15 @@ Also assumes there are identified testing nodes from the AI pipeline
 """
 from designs import *
 from testing import *
+import json
 
 def generate_init_test_scripts(top_info):
+    #rares = top_info["get_rares"]()
+
+    with open(top_info["matched_file"], "r") as file:
+        rares = json.load(file)
+
     rare_refrence = {}
-    rares = top_info["get_rares"]()
     for rare_net in rares:
         rare_refrence[rare_net] = True
 

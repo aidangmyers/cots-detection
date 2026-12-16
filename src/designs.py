@@ -1,5 +1,3 @@
-from source_nets import get_aes, get_alu, get_dsp
-
 do_aes = True
 do_alu = True
 do_dsp = True
@@ -38,7 +36,6 @@ aes_info = {
     # init test_gen
     "library"        : sim_files,
     "testgen_path"   : f"{aes_scripts}/get_init_tests.tcl",
-    "get_rares"      : get_aes,
     "init_test_path" : f"{aes_tests}/init_tests.stil",
 
     # match rtl to netlist (get target nets)
@@ -73,7 +70,6 @@ alu_info = {
     # init test_gen
     "library"        : sim_files,
     "testgen_path"   : f"{alu_scripts}/get_init_tests.tcl",
-    "get_rares"      : get_alu,
     "init_test_path" : f"{alu_tests}/init_tests.stil",
 
     # match rtl to netlist (get target nets)
@@ -107,7 +103,6 @@ dsp_info = {
     # init test_gen
     "library"        : sim_files,
     "testgen_path"   : f"{dsp_scripts}/get_init_tests.tcl",
-    "get_rares"      : get_dsp,
     "init_test_path" : f"{dsp_tests}/init_tests.stil",
 
     # match rtl to netlist (get target nets)

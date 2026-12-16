@@ -222,7 +222,15 @@ def netnames_to_uport(core_info, netnames):
         for port_name, bits in gate_data["connections"].items():
             if port_name not in ["X", "Y", "Q"]:
                 continue
-            uport.append(f"{gate_name}/{port_name}")
+
+            valid = False
+            for bit in bits:
+                if bit in targets:
+                    valid = True
+                    break
+
+            if valid:
+                uport.append(f"{gate_name}/{port_name}")
 
     return uport
 
