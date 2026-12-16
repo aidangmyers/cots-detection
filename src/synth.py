@@ -10,7 +10,7 @@ import sys
 import subprocess
 
 # may have to high-jack later to get hierarchy with : tee -o hierarchy.json stat -json (happens after the autotop)
-def _make_script(paths, top, output_file, script_name="TEMP.ys"):
+def _make_script(paths, top, output_file, json_file, script_name="TEMP.ys"):
     liberty_file = "sky130/synth/sky130_fd_sc_hd__tt_025C_1v80.lib"
     script = []
 
@@ -36,6 +36,7 @@ def _make_script(paths, top, output_file, script_name="TEMP.ys"):
             "rename -enumerate -pattern U_% c:*",
             "rename -unescape",
             f"write_verilog -noattr {output_file}",
+            f"write_json {json_file}",
     ])
     print(script)
 
@@ -58,6 +59,7 @@ def synth(core_info):
         paths       = core_info["paths"], 
         top         = core_info["top"], 
         output_file = core_info["netlist"], 
+        json_file   = core_info["ir_netlist"],
         script_name = core_info["synth_script"]
     )
     _run_script(core_info["synth_script"])

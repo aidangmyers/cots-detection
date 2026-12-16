@@ -33,6 +33,7 @@ aes_info = {
         f"{aes_src}/aes_top.sv",
     ],
     "netlist"        : f"{aes_work}/netlist.v",
+    "ir_netlist"     : f"{aes_work}/netlist.json",
 
     # init test_gen
     "library"        : sim_files,
@@ -67,6 +68,7 @@ alu_info = {
         f"{alu_src}/alu_shifter.sv",
     ],
     "netlist"        : f"{alu_work}/netlist.v",
+    "ir_netlist"     : f"{alu_work}/netlist.json",
 
     # init test_gen
     "library"        : sim_files,
@@ -100,6 +102,7 @@ dsp_info = {
         f"{dsp_src}/dsp_pre_adder.v",
     ],
     "netlist"        : f"{dsp_work}/netlist.v",
+    "ir_netlist"     : f"{dsp_work}/netlist.json",
 
     # init test_gen
     "library"        : sim_files,

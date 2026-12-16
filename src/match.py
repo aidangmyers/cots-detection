@@ -197,12 +197,34 @@ def truncate_matched_json(core_info):
 
             netnames = [ net for net in netnames if net not in found ]
 
-    found = list(found)
+    found = netnames_to_uport(core_info, list(found))
+
     with open(core_info["matched_file"], "w", encoding="utf-8") as file:
         json.dump(found, file, indent=4)
 
     print()
     print(f"removed: {netnames}")
+
+def netnames_to_uport(core_info, netnames):
+
+    with open(core_info["ir_netlist"], "r", encoding="utf-8") as file:
+        ir_netlist = json.loads(file)
+    top = core_info["top"]
+
+    uport = []
+
+    targets = []
+    for netname in netnames:
+        net_data = ir_netlist["modules"][top]["netnames"][netname]
+        targets.extned(net_data["bits"])
+
+    for gate_name, gate_data in ir_netlist["modules"][top]["cells"].items():
+        for port_name, bits in gate_data["connections"].items():
+            if port_name not in ["X", "Y", "Q"]:
+                continue
+            uport.append(f"{gate_name}/{port_name}")
+
+    return uport
 
 if __name__ == "__main__":
     #main() # cli mode

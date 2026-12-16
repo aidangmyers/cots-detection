@@ -20,3 +20,4 @@ rename -enumerate -pattern w_% w:*
 rename -enumerate -pattern U_% c:*
 rename -unescape
 write_verilog -noattr ./work/aes/netlist.v
+write_json ./work/aes/netlist.json

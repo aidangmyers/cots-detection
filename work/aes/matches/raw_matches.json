@@ -28,32 +28,12 @@
         "Netlist Name": "key_valid"
     },
     {
-        "RTL Name": "key_ready",
-        "Netlist Name": "key_ready"
-    },
-    {
-        "RTL Name": "key_exp_done",
-        "Netlist Name": "key_exp_done"
-    },
-    {
         "RTL Name": "data_in_valid",
         "Netlist Name": "data_in_valid"
     },
     {
-        "RTL Name": "data_in_ready",
-        "Netlist Name": "data_in_ready"
-    },
-    {
-        "RTL Name": "data_out_valid",
-        "Netlist Name": "data_out_valid"
-    },
-    {
         "RTL Name": "data_out_ready",
         "Netlist Name": "data_out_ready"
-    },
-    {
-        "RTL Name": "busy",
-        "Netlist Name": "busy"
     },
     {
         "RTL Name": "fsm_state",
@@ -110,6 +90,26 @@
     {
         "RTL Name": "out_clear",
         "Netlist Name": "out_clear"
+    },
+    {
+        "RTL Name": "key_ready",
+        "Netlist Name": "key_ready"
+    },
+    {
+        "RTL Name": "key_exp_done",
+        "Netlist Name": "key_exp_done"
+    },
+    {
+        "RTL Name": "data_in_ready",
+        "Netlist Name": "data_in_ready"
+    },
+    {
+        "RTL Name": "data_out_valid",
+        "Netlist Name": "data_out_valid"
+    },
+    {
+        "RTL Name": "busy",
+        "Netlist Name": "busy"
     },
     {
         "RTL Name": "u_ctrl_scan_en_d",
