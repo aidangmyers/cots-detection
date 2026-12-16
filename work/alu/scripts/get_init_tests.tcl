@@ -1,4 +1,5 @@
-read_netlist ./global_files/simcells.v -library
+read_netlist ./sky130/sim/primitives.v -library
+read_netlist ./sky130/sim/sky130_fd_sc_hd_tmax.v -library
 read_netlist ./work/alu/netlist.v
 set_build -nodelete_unused_gates -merge noglobal_tie_propagate
 run_build_model alu_core_top

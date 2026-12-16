@@ -136,7 +136,8 @@ TMAX = "tmax" # TetraMAX executable instance
 def run_tcl_script(
     path : str  #  INPUT: path to tcl scrip to run with TetraMAX
 )       -> int: # OUTPUT: status of run
-    return subprocess.run([TMAX, "-shell", "-tcl", path], stdout=subprocess.DEVNULL).returncode
+    #return subprocess.run([TMAX, "-shell", "-tcl", path], stdout=subprocess.DEVNULL).returncode
+    return subprocess.run([TMAX, "-shell", "-tcl", path]).returncode
     #try:
     #    return subprocess.run([TMAX, "-shell", "-tcl", path]).returncode
     #except:

@@ -22,15 +22,21 @@ def generate_init_test_scripts(top_info):
         results_path   = top_info["init_test_path"]
     )
 
+def generate_init_tests(core_info):
+    run_tcl_script(core_info["testgen_path"])
+
 if __name__ == "__main__":
 
     if do_aes:
         generate_init_test_scripts(aes_info)
+        generate_init_tests(aes_info)
 
     if do_alu:
         generate_init_test_scripts(alu_info)
+        generate_init_tests(alu_info)
 
     if do_dsp:
         generate_init_test_scripts(dsp_info)
+        generate_init_tests(dsp_info)
 
 

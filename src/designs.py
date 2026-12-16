@@ -4,7 +4,13 @@ do_aes = True
 do_alu = True
 do_dsp = True
 
-work_dir = "./work"
+work_dir    = "./work"
+
+pdk_dir     = "./sky130"
+synth_dir   = f"{pdk_dir}/synth"
+sim_dir     = f"{pdk_dir}/sim"
+synth_files = [ f"{synth_dir}/sky130_fd_sc_hd__tt_025C_1v80.db", f"{synth_dir}/sky130_fd_sc_hd__tt_025C_1v80.lib" ]
+sim_files   = [ f"{sim_dir}/primitives.v", f"{sim_dir}/sky130_fd_sc_hd_tmax.v" ]
 
 aes_src     = f"./designs/aes_core/rtl"
 aes_work    = f"{work_dir}/aes"
@@ -29,7 +35,7 @@ aes_info = {
     "netlist"        : f"{aes_work}/netlist.v",
 
     # init test_gen
-    "library"        : ["./global_files/simcells.v"],
+    "library"        : sim_files,
     "testgen_path"   : f"{aes_scripts}/get_init_tests.tcl",
     "get_rares"      : get_aes,
     "init_test_path" : f"{aes_tests}/init_tests.stil",
@@ -63,7 +69,7 @@ alu_info = {
     "netlist"        : f"{alu_work}/netlist.v",
 
     # init test_gen
-    "library"        : ["./global_files/simcells.v"],
+    "library"        : sim_files,
     "testgen_path"   : f"{alu_scripts}/get_init_tests.tcl",
     "get_rares"      : get_alu,
     "init_test_path" : f"{alu_tests}/init_tests.stil",
@@ -96,7 +102,7 @@ dsp_info = {
     "netlist"        : f"{dsp_work}/netlist.v",
 
     # init test_gen
-    "library"        : ["./global_files/simcells.v"],
+    "library"        : sim_files,
     "testgen_path"   : f"{dsp_scripts}/get_init_tests.tcl",
     "get_rares"      : get_dsp,
     "init_test_path" : f"{dsp_tests}/init_tests.stil",
