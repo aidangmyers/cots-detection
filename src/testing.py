@@ -161,6 +161,7 @@ def gen_testgen_script(
         f"run_build_model {top}",
         f"set_pindata -seq_sim_data",
         f"add_clocks 0 clk", # TODO
+        f"set_scan_ability on -all",
         f"run_drc",
         f"set_faults -model stuck"
     ])

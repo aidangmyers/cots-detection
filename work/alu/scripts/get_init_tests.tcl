@@ -6,6 +6,7 @@ set_build -nodelete_unused_gates -merge noglobal_tie_propagate
 run_build_model alu_core_top
 set_pindata -seq_sim_data
 add_clocks 0 clk
+set_scan_ability on -all
 run_drc
 set_faults -model stuck
 add_faults U_3175/Q
