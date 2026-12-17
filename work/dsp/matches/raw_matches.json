@@ -32,16 +32,16 @@
         "Netlist Name": "signed_mode"
     },
     {
+        "RTL Name": "inmode",
+        "Netlist Name": "inmode"
+    },
+    {
         "RTL Name": "round_mode",
         "Netlist Name": "round_mode"
     },
     {
         "RTL Name": "sat_en",
         "Netlist Name": "sat_en"
-    },
-    {
-        "RTL Name": "inmode",
-        "Netlist Name": "inmode"
     },
     {
         "RTL Name": "a_in",
@@ -104,6 +104,14 @@
         "Netlist Name": "pattern_b_detect"
     },
     {
+        "RTL Name": "acout",
+        "Netlist Name": "acout"
+    },
+    {
+        "RTL Name": "bcout",
+        "Netlist Name": "bcout"
+    },
+    {
         "RTL Name": "pcout",
         "Netlist Name": "pcout"
     },
@@ -112,12 +120,44 @@
         "Netlist Name": "carry_cas_out"
     },
     {
-        "RTL Name": "acout",
-        "Netlist Name": "acout"
+        "RTL Name": "a1_out",
+        "Netlist Name": "a1_out"
     },
     {
-        "RTL Name": "bcout",
-        "Netlist Name": "bcout"
+        "RTL Name": "a2_out",
+        "Netlist Name": "a2_out"
+    },
+    {
+        "RTL Name": "b1_out",
+        "Netlist Name": "b1_out"
+    },
+    {
+        "RTL Name": "b2_out",
+        "Netlist Name": "b2_out"
+    },
+    {
+        "RTL Name": "c_pipe",
+        "Netlist Name": "c_pipe"
+    },
+    {
+        "RTL Name": "d_pipe",
+        "Netlist Name": "d_pipe"
+    },
+    {
+        "RTL Name": "ab_concat",
+        "Netlist Name": "ab_concat"
+    },
+    {
+        "RTL Name": "ad_out",
+        "Netlist Name": "ad_out"
+    },
+    {
+        "RTL Name": "m_ext",
+        "Netlist Name": "m_ext"
+    },
+    {
+        "RTL Name": "mult_sign_out",
+        "Netlist Name": "mult_sign_out"
     },
     {
         "RTL Name": "p_fb",
@@ -146,46 +186,6 @@
     {
         "RTL Name": "alumode_norm",
         "Netlist Name": "alumode_norm"
-    },
-    {
-        "RTL Name": "m_ext",
-        "Netlist Name": "m_ext"
-    },
-    {
-        "RTL Name": "mult_sign_out",
-        "Netlist Name": "mult_sign_out"
-    },
-    {
-        "RTL Name": "ab_concat",
-        "Netlist Name": "ab_concat"
-    },
-    {
-        "RTL Name": "c_pipe",
-        "Netlist Name": "c_pipe"
-    },
-    {
-        "RTL Name": "d_pipe",
-        "Netlist Name": "d_pipe"
-    },
-    {
-        "RTL Name": "ad_out",
-        "Netlist Name": "ad_out"
-    },
-    {
-        "RTL Name": "a1_out",
-        "Netlist Name": "a1_out"
-    },
-    {
-        "RTL Name": "a2_out",
-        "Netlist Name": "a2_out"
-    },
-    {
-        "RTL Name": "b1_out",
-        "Netlist Name": "b1_out"
-    },
-    {
-        "RTL Name": "b2_out",
-        "Netlist Name": "b2_out"
     },
     {
         "RTL Name": "gen_ctrl_reg_inmode_q",

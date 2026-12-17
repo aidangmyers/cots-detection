@@ -13,10 +13,10 @@ clean -purge
 opt_clean
 techmap
 dfflibmap -liberty sky130/synth/sky130_fd_sc_hd__tt_025C_1v80.lib
-abc -liberty sky130/synth/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty sky130/synth/sky130_fd_sc_hd__tt_025C_1v80.lib -dont_use sky130_fd_sc_hd__lpflow_* -dont_use sky130_fd_sc_hd__probe_*
 opt_clean -purge
 rename -enumerate -pattern w_% w:*
 rename -enumerate -pattern U_% c:*
 rename -unescape
-write_verilog -noattr ./work/dsp/netlist.v
-write_json ./work/dsp/netlist.json
+write_verilog -noattr ./work/dsp/netlists/netlist.v
+write_json ./work/dsp/netlists/netlist.json

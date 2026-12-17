@@ -29,7 +29,7 @@ def _make_script(paths, top, output_file, json_file, script_name="TEMP.ys"):
             "opt_clean",
             "techmap",
             f"dfflibmap -liberty {liberty_file}",
-            f"abc -liberty {liberty_file}",
+            f"abc -liberty {liberty_file} -dont_use sky130_fd_sc_hd__lpflow_* -dont_use sky130_fd_sc_hd__probe_*",
             "opt_clean -purge",
             #"rename -src",
             "rename -enumerate -pattern w_% w:*",
