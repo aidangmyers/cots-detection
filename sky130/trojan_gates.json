@@ -1,0 +1,12 @@
+{
+	"and" : {
+		"name" : "sky130_fd_sc_hd__and2_0",
+		"ins"  : ["A", "B"],
+		"out"  : "X"
+	},
+	"xor" : {
+		"name" : "sky130_fd_sc_hd__xor2_1",
+		"ins"  : ["A", "B"],
+		"out"  : "X"
+	}
+}

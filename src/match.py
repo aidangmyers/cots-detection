@@ -197,6 +197,9 @@ def truncate_matched_json(core_info):
 
             netnames = [ net for net in netnames if net not in found ]
 
+    with open(core_info["netname_file"], "w", encoding="utf-8") as file:
+        json.dump(list(found), file, indent=4)
+
     found = netnames_to_uport(core_info, list(found))
 
     with open(core_info["matched_file"], "w", encoding="utf-8") as file:

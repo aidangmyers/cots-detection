@@ -1,0 +1,5 @@
+This directory gets automatically filled with potentially hundreds of files.
+
+The indcluded .gitignore file should ignore all of these files, except for this txt.
+
+This helps keep the repository clean while maintaining the required folder structure.

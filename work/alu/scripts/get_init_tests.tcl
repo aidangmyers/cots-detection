@@ -1,30 +1,69 @@
 read_netlist ./sky130/sim/primitives.v -library
 read_netlist ./sky130/sim/sky130_fd_sc_hd_tmax.v -library
 read_netlist ./sky130/sim/sky130_tmax_seq.v -library
-read_netlist ./work/alu/netlist.v
+read_netlist ./work/alu/netlists/scan_netlist.v
 set_build -nodelete_unused_gates -merge noglobal_tie_propagate
 run_build_model alu_core_top
 set_pindata -seq_sim_data
 add_clocks 0 clk
-set_scan_ability on -all
-run_drc
+run_drc ./work/alu/netlists/scan_netlist.spf
 set_faults -model stuck
-add_faults U_3175/Q
-add_faults U_3177/Q
-add_faults U_3178/Q
-add_faults U_3179/Q
-add_faults U_3180/Q
-add_faults U_3181/Q
-add_faults U_3182/Q
-add_faults U_3183/Q
-add_faults U_3184/Q
-add_faults U_3185/Q
-add_faults U_3187/Q
-add_faults U_3188/Q
-add_faults U_3189/Q
-add_faults U_3190/Q
+add_faults U_1966/Y
+add_faults U_1967/Y
+add_faults U_1968/Y
+add_faults U_1969/Y
+add_faults U_1970/Y
+add_faults U_1971/Y
+add_faults U_1972/Y
+add_faults U_1973/Y
+add_faults U_1974/X
+add_faults U_1975/Y
+add_faults U_1976/X
+add_faults U_1977/Y
+add_faults U_1978/Y
+add_faults U_1979/Y
+add_faults U_1980/Y
+add_faults U_1981/Y
+add_faults U_1982/Y
+add_faults U_1983/Y
+add_faults U_1984/Y
+add_faults U_1985/Y
+add_faults U_1986/Y
+add_faults U_1987/Y
+add_faults U_1988/Y
+add_faults U_1989/Y
+add_faults U_1990/Y
+add_faults U_1991/Y
+add_faults U_1992/Y
+add_faults U_1993/Y
+add_faults U_1994/Y
+add_faults U_1995/Y
+add_faults U_1996/Y
+add_faults U_1997/Y
+add_faults U_1998/Y
+add_faults U_1999/Y
+add_faults U_2000/Y
+add_faults U_2001/Y
+add_faults U_2002/X
+add_faults U_2003/Y
+add_faults U_2004/Y
+add_faults U_2005/X
+add_faults U_2006/X
+add_faults U_2007/Y
+add_faults U_2008/Y
+add_faults U_2009/Y
+add_faults U_2010/Y
+add_faults U_2011/Y
+add_faults U_2012/Y
+add_faults U_2013/Y
+add_faults U_2014/Y
+add_faults U_2015/Y
+add_faults U_2016/Y
+add_faults U_2017/Y
+add_faults U_2018/Y
+add_faults U_2019/Y
+add_faults U_2020/Y
 add_faults U_3191/Q
-add_faults U_3192/Q
 add_faults U_3193/Q
 add_faults U_3194/Q
 add_faults U_3195/Q
@@ -34,27 +73,42 @@ add_faults U_3198/Q
 add_faults U_3199/Q
 add_faults U_3200/Q
 add_faults U_3201/Q
-add_faults U_3202/Q
 add_faults U_3203/Q
 add_faults U_3204/Q
+add_faults U_3205/Q
 add_faults U_3206/Q
 add_faults U_3207/Q
 add_faults U_3208/Q
 add_faults U_3209/Q
 add_faults U_3210/Q
 add_faults U_3211/Q
+add_faults U_3212/Q
 add_faults U_3213/Q
+add_faults U_3214/Q
 add_faults U_3215/Q
 add_faults U_3216/Q
 add_faults U_3217/Q
 add_faults U_3218/Q
 add_faults U_3219/Q
 add_faults U_3220/Q
-add_faults U_3221/Q
+add_faults U_3222/Q
 add_faults U_3223/Q
 add_faults U_3224/Q
 add_faults U_3225/Q
 add_faults U_3226/Q
+add_faults U_3227/Q
+add_faults U_3229/Q
+add_faults U_3231/Q
+add_faults U_3232/Q
+add_faults U_3233/Q
+add_faults U_3234/Q
+add_faults U_3235/Q
+add_faults U_3236/Q
+add_faults U_3237/Q
+add_faults U_3239/Q
+add_faults U_3240/Q
+add_faults U_3241/Q
+add_faults U_3242/Q
 set_atpg -capture_cycles 10 -full_seq_atpg -merge off -fill X -abort_limit 1
 run_atpg
 write_patterns ./work/alu/tests/init_tests.stil -format stil -replace

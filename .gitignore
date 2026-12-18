@@ -2,3 +2,6 @@
 cds.lib
 command.log
 default.svf
+
+work/*/trojans/*/*
+!work/*/trojans/*/info.txt

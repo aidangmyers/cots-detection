@@ -19,11 +19,12 @@ def generate_init_test_scripts(top_info):
         rare_refrence[rare_net] = True
 
     gen_testgen_script(
-        netlist        = top_info["netlist"],
+        netlist        = top_info["scan_netlist"],
         library        = top_info["library"],
         top            = top_info["top"], 
         path           = top_info["testgen_path"], 
-        rare_refrence = rare_refrence,
+        spf            = top_info["procedure_file"],
+        rare_refrence  = rare_refrence,
         results_path   = top_info["init_test_path"]
     )
 

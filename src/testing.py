@@ -76,68 +76,69 @@ def run_tb(
     #else:
     #    subprocess.run([f"./{simfile}", "+vcs+nostdout", "-l", output])
 
-def run_stil(
-    library   : list,   #  INPUT: list of library file paths
-    stil_tb   : str,    #  INPUT: stil file path
-    netlist   : str,    #  INPUT: netlist file path
-    proc_id   = "main",#  INPUT: main if cpu run, if subprocess then it'll be an int
-    mode      = "normal"#  INPUT: normal, validation. coverage, (# fails, # total tests)
-)            -> bool:   # OUTPUT: True if testbench had no errors, False otherwise
+# overridden run_stil (not using typical exlatent flow)
+def run_stil(core_info, netlist, spf_file, stil_file, log_file, script_name):
+    top_name     = core_info["top"]
+    scan_netlist = netlist
+    spf_path     = spf_file
+    log_file     = log_file
 
-    simfile = "simv" + str(proc_id)
-
-    # takes path  : "outputs/example_test_final.stil"
-    name_base  = stil_tb.split("/")[-1].split(".")[0] + f"_{proc_id}"
-    verilog_tb = "tb/" + name_base + "_tb"
-    # should look : "tb/example_test_final_tb"
-
-    cmd = [
-        f"stil2verilog",
-        f"{stil_tb}",
-        f"{verilog_tb}",
-        f"-replace"
+    script = [
+        f"set top_module   \"{top_name}\"",
+        f"set netlist      \"{scan_netlist}\"",
+        f"set stil_file    \"{stil_file}\"",
+        f"set log_file     \"{log_file}\"",
     ]
 
-    #print(f"\033[32m {mode} stil2verilog {stil_tb} {verilog_tb} \033[0m")
+    if spf_file != None:
+        script.append(f"set spf_file     \"{spf_path}\"")
 
-    subprocess.run(cmd, stdout=subprocess.DEVNULL)
-    #subprocess.run(cmd)
+    script.extend([
+        f"file mkdir [file dirname $log_file]",
+        f"set_messages -log $log_file -replace"
+    ])
 
-    # can add to below function, have param to write to file not std out
-    log_path = "mp-scratch/" + name_base + ".log"
-    run_tb(
-        library   = library,
-        testbench = verilog_tb + ".v",
-        top       = "does not matter",
-        netlist   = netlist,
-        output    = log_path,
-        simfile   = simfile,
-        proc_id   = proc_id
-    )
+    for path in core_info["library"]:
+        script.append(f"read_netlist {path} -library")
 
-    with open(log_path, "r") as file:
-        lines = file.readlines()
+    script.extend([
+        f"read_netlist $netlist",
 
-        size = len(lines)
-        for i in range(size):
-            line = lines[size - i - 1]
-            ll = line.split()
-            if len(ll) < 7:
-                continue
+        f"set_build -nodelete_unused_gates -merge noglobal_tie_propagate",
+        f"run_build_model $top_module",
 
-            if ll[0] == "XTB:":
-                if mode == "coverage":
-                    return (int(ll[3]), int(ll[7]))
+        f"run_drc $spf_file",
+        f"report_scan_chains",
+        f"report_nonscan_cells",
 
-                return ll[7] == str('0')
+        f"set_patterns -external $stil_file",
+        f"report_patterns -summary",
+
+        f"run_simulation -max_fails 1",
+
+        f"set_faults -model stuck",
+        f"set_faults -summary verbose -fault_coverage",
+        f"add_faults -all",
+        f"run_fault_sim",
+
+        f"report_summaries",
+
+        f"quit",
+    ])
+
+    with open(script_name, "w") as file:
+        for line in script:
+            file.write(line + "\n")
+
+    run_tcl_script(script_name)
 
 TMAX = "tmax" # TetraMAX executable instance
 # runs a tcl script
 def run_tcl_script(
     path : str  #  INPUT: path to tcl scrip to run with TetraMAX
 )       -> int: # OUTPUT: status of run
-    #return subprocess.run([TMAX, "-shell", "-tcl", path], stdout=subprocess.DEVNULL).returncode
-    return subprocess.run([TMAX, "-shell", "-tcl", path]).returncode
+    return subprocess.run([TMAX, "-shell", "-tcl", path], stdout=subprocess.DEVNULL).returncode
+    #return subprocess.run([TMAX, "-shell", "-tcl", path]).returncode
     #try:
     #    return subprocess.run([TMAX, "-shell", "-tcl", path]).returncode
     #except:
@@ -148,6 +149,7 @@ def gen_testgen_script(
     library       : list, #  INPUT: list of relevant libraries from synthesis
     top           : str,  #  INPUT: top module name 
     path          : str,  #  INPUT: path to where testgen script will be made
+    spf           : str,  #  INPUT: path to the procedure file
     rare_refrence : dict, #  INPUT: {netname : bool if rare}
     results_path  : str,  #  INPUT: path to where tests are generated
 )                -> str:  # OUTPUT: path to where tests are generated
@@ -161,8 +163,7 @@ def gen_testgen_script(
         f"run_build_model {top}",
         f"set_pindata -seq_sim_data",
         f"add_clocks 0 clk", # TODO
-        f"set_scan_ability on -all",
-        f"run_drc",
+        f"run_drc {spf}",
         f"set_faults -model stuck"
     ])
 

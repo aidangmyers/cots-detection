@@ -3,7 +3,7 @@ STIL 1.0 {
 }
 Header {
     Title "Minimal STIL for design `alu_core_top'";
-    Date "Thu Dec 17 14:48:03 2026";
+    Date "Thu Dec 17 15:08:35 2026";
     Source "DFT Compiler W-2024.09-SP5-1";
 }
 Signals {
@@ -139,6 +139,12 @@ Signals {
     "scan_out" Out;
 }
 SignalGroups {
+    "_si" = '"scan_in"' {
+        ScanIn;
+    }
+    "_so" = '"scan_out"' {
+        ScanOut;
+    }
     "_clk" = '"clk"';
     "all_inputs" = '"carry_in" + "ce" + "clk" + "op_a[0]" + "op_a[10]" + 
     "op_a[11]" + "op_a[12]" + "op_a[13]" + "op_a[14]" + "op_a[15]" + "op_a[16]" 
@@ -165,11 +171,41 @@ SignalGroups {
     "result[6]" + "result[7]" + "result[8]" + "result[9]" + "simd_c[0]" + 
     "simd_c[1]" + "simd_c[2]" + "simd_c[3]" + "simd_z[0]" + "simd_z[1]" + 
     "simd_z[2]" + "simd_z[3]" + "valid_out" + "scan_out"';
-    "_pi" = '"all_inputs"';
-    "_po" = '"all_outputs"';
     "all_ports" = '"all_inputs" + "all_outputs"';
+    "_pi" = '"carry_in" + "ce" + "clk" + "op_a[0]" + "op_a[10]" + "op_a[11]" + 
+    "op_a[12]" + "op_a[13]" + "op_a[14]" + "op_a[15]" + "op_a[16]" + "op_a[17]" 
+    + "op_a[18]" + "op_a[19]" + "op_a[1]" + "op_a[20]" + "op_a[21]" + "op_a[22]" 
+    + "op_a[23]" + "op_a[24]" + "op_a[25]" + "op_a[26]" + "op_a[27]" + 
+    "op_a[28]" + "op_a[29]" + "op_a[2]" + "op_a[30]" + "op_a[31]" + "op_a[3]" + 
+    "op_a[4]" + "op_a[5]" + "op_a[6]" + "op_a[7]" + "op_a[8]" + "op_a[9]" + 
+    "op_b[0]" + "op_b[10]" + "op_b[11]" + "op_b[12]" + "op_b[13]" + "op_b[14]" + 
+    "op_b[15]" + "op_b[16]" + "op_b[17]" + "op_b[18]" + "op_b[19]" + "op_b[1]" + 
+    "op_b[20]" + "op_b[21]" + "op_b[22]" + "op_b[23]" + "op_b[24]" + "op_b[25]" 
+    + "op_b[26]" + "op_b[27]" + "op_b[28]" + "op_b[29]" + "op_b[2]" + "op_b[30]" 
+    + "op_b[31]" + "op_b[3]" + "op_b[4]" + "op_b[5]" + "op_b[6]" + "op_b[7]" + 
+    "op_b[8]" + "op_b[9]" + "opcode[0]" + "opcode[1]" + "opcode[2]" + 
+    "opcode[3]" + "opcode[4]" + "opcode[5]" + "round_avg" + "rst_n" + 
+    "signed_mode" + "simd_mode[0]" + "simd_mode[1]" + "valid_in" + "scan_en" + 
+    "scan_in"';
+    "_po" = '"flag_c" + "flag_n" + "flag_p" + "flag_sat" + "flag_v" + "flag_z" + 
+    "invalid_op" + "result[0]" + "result[10]" + "result[11]" + "result[12]" + 
+    "result[13]" + "result[14]" + "result[15]" + "result[16]" + "result[17]" + 
+    "result[18]" + "result[19]" + "result[1]" + "result[20]" + "result[21]" + 
+    "result[22]" + "result[23]" + "result[24]" + "result[25]" + "result[26]" + 
+    "result[27]" + "result[28]" + "result[29]" + "result[2]" + "result[30]" + 
+    "result[31]" + "result[3]" + "result[4]" + "result[5]" + "result[6]" + 
+    "result[7]" + "result[8]" + "result[9]" + "simd_c[0]" + "simd_c[1]" + 
+    "simd_c[2]" + "simd_c[3]" + "simd_z[0]" + "simd_z[1]" + "simd_z[2]" + 
+    "simd_z[3]" + "valid_out" + "scan_out"';
 }
 ScanStructures {
+    ScanChain "1" {
+        ScanLength 47;
+        ScanIn "scan_in";
+        ScanOut "scan_out";
+        ScanEnable "scan_en";
+        ScanMasterClock "clk";
+    }
 }
 Timing {
     WaveformTable "_default_WFT_" {
@@ -457,243 +493,72 @@ Procedures {
     "multiclock_capture" {
         W "_multiclock_capture_WFT_";
         C {
-            "clk" = 0;
-            "flag_c" = X;
-            "flag_n" = X;
-            "flag_p" = X;
-            "flag_sat" = X;
-            "flag_v" = X;
-            "flag_z" = X;
-            "invalid_op" = X;
-            "result[0]" = X;
-            "result[10]" = X;
-            "result[11]" = X;
-            "result[12]" = X;
-            "result[13]" = X;
-            "result[14]" = X;
-            "result[15]" = X;
-            "result[16]" = X;
-            "result[17]" = X;
-            "result[18]" = X;
-            "result[19]" = X;
-            "result[1]" = X;
-            "result[20]" = X;
-            "result[21]" = X;
-            "result[22]" = X;
-            "result[23]" = X;
-            "result[24]" = X;
-            "result[25]" = X;
-            "result[26]" = X;
-            "result[27]" = X;
-            "result[28]" = X;
-            "result[29]" = X;
-            "result[2]" = X;
-            "result[30]" = X;
-            "result[31]" = X;
-            "result[3]" = X;
-            "result[4]" = X;
-            "result[5]" = X;
-            "result[6]" = X;
-            "result[7]" = X;
-            "result[8]" = X;
-            "result[9]" = X;
-            "simd_c[0]" = X;
-            "simd_c[1]" = X;
-            "simd_c[2]" = X;
-            "simd_c[3]" = X;
-            "simd_z[0]" = X;
-            "simd_z[1]" = X;
-            "simd_z[2]" = X;
-            "simd_z[3]" = X;
-            "valid_out" = X;
-            "scan_out" = X;
+            "all_inputs" = NN0 \r78 N;
+            "all_outputs" = \r49 X;
         }
         V {
-            "_po" = \r49 #;
             "_pi" = \r81 #;
+            "_po" = \r49 #;
         }
     }
     "allclock_capture" {
         W "_allclock_capture_WFT_";
         C {
-            "clk" = 0;
-            "flag_c" = X;
-            "flag_n" = X;
-            "flag_p" = X;
-            "flag_sat" = X;
-            "flag_v" = X;
-            "flag_z" = X;
-            "invalid_op" = X;
-            "result[0]" = X;
-            "result[10]" = X;
-            "result[11]" = X;
-            "result[12]" = X;
-            "result[13]" = X;
-            "result[14]" = X;
-            "result[15]" = X;
-            "result[16]" = X;
-            "result[17]" = X;
-            "result[18]" = X;
-            "result[19]" = X;
-            "result[1]" = X;
-            "result[20]" = X;
-            "result[21]" = X;
-            "result[22]" = X;
-            "result[23]" = X;
-            "result[24]" = X;
-            "result[25]" = X;
-            "result[26]" = X;
-            "result[27]" = X;
-            "result[28]" = X;
-            "result[29]" = X;
-            "result[2]" = X;
-            "result[30]" = X;
-            "result[31]" = X;
-            "result[3]" = X;
-            "result[4]" = X;
-            "result[5]" = X;
-            "result[6]" = X;
-            "result[7]" = X;
-            "result[8]" = X;
-            "result[9]" = X;
-            "simd_c[0]" = X;
-            "simd_c[1]" = X;
-            "simd_c[2]" = X;
-            "simd_c[3]" = X;
-            "simd_z[0]" = X;
-            "simd_z[1]" = X;
-            "simd_z[2]" = X;
-            "simd_z[3]" = X;
-            "valid_out" = X;
-            "scan_out" = X;
+            "all_inputs" = NN0 \r78 N;
+            "all_outputs" = \r49 X;
         }
         V {
-            "_po" = \r49 #;
             "_pi" = \r81 #;
+            "_po" = \r49 #;
         }
     }
     "allclock_launch" {
         W "_allclock_launch_WFT_";
         C {
-            "clk" = 0;
-            "flag_c" = X;
-            "flag_n" = X;
-            "flag_p" = X;
-            "flag_sat" = X;
-            "flag_v" = X;
-            "flag_z" = X;
-            "invalid_op" = X;
-            "result[0]" = X;
-            "result[10]" = X;
-            "result[11]" = X;
-            "result[12]" = X;
-            "result[13]" = X;
-            "result[14]" = X;
-            "result[15]" = X;
-            "result[16]" = X;
-            "result[17]" = X;
-            "result[18]" = X;
-            "result[19]" = X;
-            "result[1]" = X;
-            "result[20]" = X;
-            "result[21]" = X;
-            "result[22]" = X;
-            "result[23]" = X;
-            "result[24]" = X;
-            "result[25]" = X;
-            "result[26]" = X;
-            "result[27]" = X;
-            "result[28]" = X;
-            "result[29]" = X;
-            "result[2]" = X;
-            "result[30]" = X;
-            "result[31]" = X;
-            "result[3]" = X;
-            "result[4]" = X;
-            "result[5]" = X;
-            "result[6]" = X;
-            "result[7]" = X;
-            "result[8]" = X;
-            "result[9]" = X;
-            "simd_c[0]" = X;
-            "simd_c[1]" = X;
-            "simd_c[2]" = X;
-            "simd_c[3]" = X;
-            "simd_z[0]" = X;
-            "simd_z[1]" = X;
-            "simd_z[2]" = X;
-            "simd_z[3]" = X;
-            "valid_out" = X;
-            "scan_out" = X;
+            "all_inputs" = NN0 \r78 N;
+            "all_outputs" = \r49 X;
         }
         V {
-            "_po" = \r49 #;
             "_pi" = \r81 #;
+            "_po" = \r49 #;
         }
     }
     "allclock_launch_capture" {
         W "_allclock_launch_capture_WFT_";
         C {
-            "clk" = 0;
-            "flag_c" = X;
-            "flag_n" = X;
-            "flag_p" = X;
-            "flag_sat" = X;
-            "flag_v" = X;
-            "flag_z" = X;
-            "invalid_op" = X;
-            "result[0]" = X;
-            "result[10]" = X;
-            "result[11]" = X;
-            "result[12]" = X;
-            "result[13]" = X;
-            "result[14]" = X;
-            "result[15]" = X;
-            "result[16]" = X;
-            "result[17]" = X;
-            "result[18]" = X;
-            "result[19]" = X;
-            "result[1]" = X;
-            "result[20]" = X;
-            "result[21]" = X;
-            "result[22]" = X;
-            "result[23]" = X;
-            "result[24]" = X;
-            "result[25]" = X;
-            "result[26]" = X;
-            "result[27]" = X;
-            "result[28]" = X;
-            "result[29]" = X;
-            "result[2]" = X;
-            "result[30]" = X;
-            "result[31]" = X;
-            "result[3]" = X;
-            "result[4]" = X;
-            "result[5]" = X;
-            "result[6]" = X;
-            "result[7]" = X;
-            "result[8]" = X;
-            "result[9]" = X;
-            "simd_c[0]" = X;
-            "simd_c[1]" = X;
-            "simd_c[2]" = X;
-            "simd_c[3]" = X;
-            "simd_z[0]" = X;
-            "simd_z[1]" = X;
-            "simd_z[2]" = X;
-            "simd_z[3]" = X;
-            "valid_out" = X;
-            "scan_out" = X;
+            "all_inputs" = NN0 \r78 N;
+            "all_outputs" = \r49 X;
         }
         V {
-            "_po" = \r49 #;
             "_pi" = \r81 #;
+            "_po" = \r49 #;
+        }
+    }
+    "load_unload" {
+        W "_default_WFT_";
+        C {
+            "all_inputs" = NN0 \r78 N;
+            "all_outputs" = \r49 X;
+        }
+        "Internal_scan_pre_shift" : V {
+            "scan_en" = 1;
+        }
+        Shift {
+            V {
+                "_clk" = P;
+                "_si" = #;
+                "_so" = #;
+            }
         }
     }
 }
 MacroDefs {
     "test_setup" {
         W "_default_WFT_";
+        C {
+            "all_inputs" = \r81 N;
+            "all_outputs" = \r49 X;
+        }
         V {
             "clk" = 0;
         }

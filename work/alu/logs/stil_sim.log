@@ -1,0 +1,173 @@
+read_netlist ./sky130/sim/primitives.v -library
+ Begin reading netlist ( ./sky130/sim/primitives.v )...
+ End parsing Verilog file ./sky130/sim/primitives.v with 0 errors.
+ End reading netlist: #modules=23, top=sky130_fd_sc_hd__udp_pwrgood_pp$PG, #lines=1681, CPU_time=0.01 sec, Memory=0MB
+read_netlist ./sky130/sim/sky130_fd_sc_hd_tmax.v -library
+ Begin reading netlist ( ./sky130/sim/sky130_fd_sc_hd_tmax.v )...
+ Warning: Rule N2 (unsupported construct) was violated 293 times.
+ End parsing Verilog file ./sky130/sim/sky130_fd_sc_hd_tmax.v with 0 errors.
+ End reading netlist: #modules=446, top=sky130_fd_sc_hd__xor3_4, #lines=150936, CPU_time=0.19 sec, Memory=1MB
+read_netlist ./sky130/sim/sky130_tmax_seq.v -library
+ Begin reading netlist ( ./sky130/sim/sky130_tmax_seq.v )...
+ Warning: Rule N5 (redefined module) was violated 40 times.
+ End parsing Verilog file ./sky130/sim/sky130_tmax_seq.v with 0 errors.
+ End reading netlist: #modules=0, top=sky130_fd_sc_hd__xor3_4, #lines=363, CPU_time=0.00 sec, Memory=0MB
+read_netlist $netlist
+ Begin reading netlist ( ./work/alu/netlists/scan_netlist.v )...
+ End parsing Verilog file ./work/alu/netlists/scan_netlist.v with 0 errors.
+ End reading netlist: #modules=1, top=alu_core_top, #lines=5608, CPU_time=0.02 sec, Memory=1MB
+set_build -nodelete_unused_gates -merge noglobal_tie_propagate
+run_build_model $top_module
+ ------------------------------------------------------------------------------
+ Begin build model for topcut = alu_core_top ...
+ ------------------------------------------------------------------------------
+ There were 3808 primitives and 0 faultable pins removed during model optimizations
+ Warning: Rule B10 (unconnected module internal net) was violated 276 times.
+ End build model: #primitives=5419, CPU_time=0.01 sec, Memory=2MB
+ ------------------------------------------------------------------------------
+ Begin learning analyses...
+ End learning analyses, total learning CPU time=0.02 sec.
+ ------------------------------------------------------------------------------
+run_drc $spf_file
+ ------------------------------------------------------------------------------
+ Begin scan design rules checking...
+ ------------------------------------------------------------------------------
+ Begin reading test protocol file ./work/alu/netlists/scan_netlist.spf...
+ End parsing STIL file ./work/alu/netlists/scan_netlist.spf with 0 errors.
+ Test protocol file reading completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin simulating test protocol procedures...
+ Test protocol simulation completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin scan chain operation checking...
+ Chain 1 successfully traced with 47 scan_cells.
+ Scan chain operation checking completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin clock rules checking...
+ Clock rules checking completed, CPU time=0.00 sec.
+ Performing clock grouping analysis for 1 clock.
+ Clock grouping results: #pairs=0, #groups=0, #serial_pairs=0, #disturbed_pairs=0, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin tracing connection cones...
+ Tracing connection cones completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin nonscan rules checking...
+ Nonscan cell summary: #DFF=0  #DLAT=0  #RAM_outs=0  tla_usage_type=none
+ Nonscan rules checking completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin DRC dependent learning...
+ Fast-sequential depth results: control=0(0), observe=0(0), detect=0(0), CPU time=0.00 sec
+ DRC dependent learning completed, CPU time=0.01 sec.
+ ------------------------------------------------------------------------------
+ Begin set operation for load unload constant latches...
+ Set operation for load unload constant latches completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ DRC Summary Report
+ ------------------------------------------------------------------------------
+ No violations occurred during DRC process.
+ Design rules checking was successful, total CPU time=0.01 sec.
+ ------------------------------------------------------------------------------
+report_scan_chains
+ chain             group  length  input_pin           output_pin
+ ----------------  -----  ------  ------------------  ------------------
+ 1                 sg0        47  scan_in             scan_out          
+report_nonscan_cells
+ Nonscan cell summary: #DFF=0  #DLAT=0  #RAM_outs=0  tla_usage_type=none
+set_patterns -external $stil_file
+ End parsing STIL file ./work/alu/tests/merged_tests.stil with 0 errors.
+ End reading 38001 patterns, CPU_time = 0.85 sec, Memory = 7MB
+report_patterns -summary
+            Pattern Summary Report
+ -----------------------------------------------
+ #internal patterns                           0
+ #external patterns (./work/alu/tests/merged_tests.stil)  38001
+     #basic_scan patterns                 38001
+ -----------------------------------------------
+run_simulation -max_fails 1
+ Begin good simulation of 38001 external patterns.
+ Simulation completed: #patterns=38001, #fail_pats=0(0), #failing_meas=0(0), #rejected_pats=0, CPU time=0.32
+set_faults -model stuck
+set_faults -summary verbose -fault_coverage
+add_faults -all
+ 25524 faults were added to fault list.
+run_fault_sim
+ Simulation performed for 25188 faults on circuit size of 5419 gates.
+ --------------------------------------------
+ #patterns     #faults     test      process
+ simulated  detect/active  coverage  CPU time
+ ---------  -------------  --------  --------
+ 32            233  24955     2.26%      0.01
+ 1024          207  24748     3.08%      0.20
+ 1088            1  24747     3.09%      0.21
+ 2016           58  24689     3.32%      0.34
+ 2112            3  24686     3.33%      0.36
+ 3008          387  24299     4.86%      0.52
+ 3072            1  24298     4.86%      0.53
+ 3136            1  24297     4.87%      0.54
+ 4032           43  24254     5.03%      0.66
+ 5024           61  24193     5.27%      0.82
+ 6016           61  24132     5.51%      0.97
+ 7008           28  24104     5.62%      1.11
+ 8032           17  24087     5.69%      1.27
+ 9024          246  23841     6.66%      1.43
+ 9088            1  23840     6.66%      1.44
+ 10016          73  23767     6.95%      1.57
+ 11008          15  23752     7.01%      1.71
+ 12032          24  23728     7.10%      1.87
+ 13024           8  23720     7.13%      2.02
+ 14016         143  23577     7.69%      2.18
+ 15008         192  23385     8.46%      2.36
+ 15040           8  23377     8.49%      2.37
+ 15136           2  23375     8.50%      2.38
+ 15232           3  23372     8.51%      2.39
+ 16032         114  23258     8.96%      2.50
+ 17024          18  23240     9.03%      2.66
+ 18016          56  23184     9.25%      2.80
+ 19008          18  23166     9.32%      2.94
+ 20032         126  23040     9.81%      3.09
+ 21024           1  23039     9.82%      3.22
+ 22016         157  22882    10.44%      3.36
+ 22048           4  22878    10.45%      3.37
+ 23008           3  22875    10.46%      3.49
+ 24032          10  22865    10.50%      3.63
+ 25024          18  22847    10.57%      3.76
+ 26016          14  22833    10.63%      3.89
+ 27008          18  22815    10.70%      4.04
+ 28032          44  22771    10.87%      4.17
+ 29024          12  22759    10.92%      4.30
+ 30016           5  22754    10.94%      4.43
+ 31008          11  22743    10.98%      4.57
+ 32032          13  22730    11.03%      4.72
+ 33024          15  22715    11.09%      4.85
+ 34016          23  22692    11.18%      4.99
+ 35008           8  22684    11.21%      5.12
+ 36032          33  22651    11.34%      5.25
+ 37024          14  22637    11.40%      5.38
+ Fault simulation completed: #patterns=38001, CPU time=5.52
+report_summaries
+     Uncollapsed Stuck Fault Summary Report
+ -----------------------------------------------
+ fault class                     code   #faults
+ ------------------------------  ----  ---------
+ Detected                         DT       2887
+   detected_by_simulation         DS      (2551)
+   detected_by_implication        DI       (336)
+ Possibly detected                PT         44
+   not_analyzed-pos_detected      NP        (44)
+ Undetectable                     UD          0
+ ATPG untestable                  AU          0
+ Not detected                     ND      22593
+   not-controlled                 NC      (2410)
+   not-observed                   NO     (20183)
+ -----------------------------------------------
+ total faults                             25524
+ test coverage                            11.40%
+ fault coverage                           11.40%
+ -----------------------------------------------
+            Pattern Summary Report
+ -----------------------------------------------
+ #internal patterns                           0
+ #external patterns (./work/alu/tests/merged_tests.stil)  38001
+     #basic_scan patterns                 38001
+ -----------------------------------------------
+quit
